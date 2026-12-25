@@ -3,10 +3,10 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>MAX AI Studio — Cloud MCP Servers &amp; Offline AI Productivity Engines</title>
-  <meta name="description" content="Production-grade Model Context Protocol (MCP) servers on Apify Store (DocForge MCP, ImageForge MCP, DataForge MCP) and zero-dependency offline automation engines for Claude, Codex, Cursor, n8n, and businesses." />
-  <meta property="og:title" content="MAX AI Studio — Cloud MCP Servers & Offline Productivity Engines" />
-  <meta property="og:description" content="Sub-second MCP servers for Excel, PDF, DOCX, SVG Charts, Sharp Image Processing, OG Cards, QR/Barcodes, PDF/RSS/Sitemap ETL — plus 8 offline business automation kits." />
+  <title>MAX AI Studio — 5 Cloud MCP Servers (25 Tools) &amp; 10 Offline AI Productivity Engines</title>
+  <meta name="description" content="5 production-grade Model Context Protocol (MCP) servers on Apify Store (DocForge, ImageForge, DataForge, SEOForge, FinForge — 25 cloud tools) plus 10 zero-dependency offline AI productivity kits for Claude, Codex, Cursor, n8n, creators, and businesses." />
+  <meta property="og:title" content="MAX AI Studio — 5 Cloud MCP Servers &amp; 10 Offline Productivity Engines" />
+  <meta property="og:description" content="25 sub-second Apify Standby MCP tools across Office Docs, Sharp Images, PDF/RSS/Sitemap ETL, Technical SEO/GEO &amp; Finance/Quant — plus 10 zero-dependency offline Chinese productivity kits." />
   <meta property="og:image" content="https://maudie0308.github.io/max-ai-studio/assets/og-cover.png" />
   <meta property="og:url" content="https://maudie0308.github.io/max-ai-studio/" />
   <meta property="og:type" content="website" />
@@ -24,6 +24,7 @@
       --accent-2: #22d3ee;
       --green: #10b981;
       --gold: #f59e0b;
+      --rose: #f43f5e;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
@@ -34,11 +35,11 @@
       -webkit-font-smoothing: antialiased;
     }
     a { color: inherit; text-decoration: none; }
-    .wrap { width: min(1160px, 92%); margin: 0 auto; }
+    .wrap { width: min(1180px, 92%); margin: 0 auto; }
     header {
       position: sticky; top: 0; z-index: 20;
       backdrop-filter: blur(12px);
-      background: rgba(11, 16, 32, 0.82);
+      background: rgba(11, 16, 32, 0.84);
       border-bottom: 1px solid var(--line);
     }
     .nav {
@@ -72,7 +73,7 @@
       background: linear-gradient(135deg, #f59e0b, #fbbf24);
       border-color: transparent; color: #1c1917; font-weight: 750;
     }
-    .hero { padding: 72px 0 48px; text-align: center; }
+    .hero { padding: 68px 0 44px; text-align: center; }
     .pill {
       display: inline-flex; align-items: center; gap: 8px;
       padding: 6px 16px; border-radius: 999px; font-size: 13px; font-weight: 600;
@@ -82,17 +83,17 @@
     .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--green); box-shadow: 0 0 0 4px rgba(16, 185, 129, 0.25); }
     h1 {
       font-size: clamp(32px, 5vw, 56px); line-height: 1.12; letter-spacing: -1px;
-      font-weight: 850; max-width: 920px; margin: 0 auto 18px;
+      font-weight: 850; max-width: 960px; margin: 0 auto 18px;
     }
     h1 span {
       background: linear-gradient(90deg, #a5b4fc, #38bdf8, #34d399);
       -webkit-background-clip: text; -webkit-text-fill-color: transparent;
     }
-    .hero p { color: var(--muted); font-size: clamp(15px, 2vw, 19px); max-width: 760px; margin: 0 auto 28px; }
-    .hero-cta { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
+    .hero p { color: var(--muted); font-size: clamp(15px, 2vw, 19px); max-width: 800px; margin: 0 auto 28px; }
+    .hero-cta { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
     .stats {
       display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px;
-      margin: 42px auto 0; max-width: 880px;
+      margin: 40px auto 0; max-width: 920px;
     }
     .stat {
       background: rgba(18, 26, 49, 0.85); border: 1px solid var(--line);
@@ -103,8 +104,8 @@
     section { padding: 48px 0; }
     .sec-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; margin-bottom: 24px; flex-wrap: wrap; }
     .sec-head h2 { font-size: clamp(24px, 3vw, 32px); letter-spacing: -0.5px; }
-    .sec-head p { color: var(--muted); font-size: 15px; max-width: 680px; margin-top: 6px; }
-    .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+    .sec-head p { color: var(--muted); font-size: 15px; max-width: 720px; margin-top: 6px; }
+    .grid-mcp { display: grid; grid-template-columns: repeat(auto-fit, minmax(330px, 1fr)); gap: 20px; }
     .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
     .card {
       background: var(--surface); border: 1px solid var(--line);
@@ -112,16 +113,23 @@
       transition: 0.18s ease;
     }
     .card:hover { border-color: rgba(99, 102, 241, 0.55); transform: translateY(-2px); }
-    .card-top { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 12px; }
+    .card-top { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 12px; flex-wrap: wrap; }
     .tag {
       font-size: 12px; font-weight: 700; padding: 4px 10px; border-radius: 999px;
       background: rgba(16, 185, 129, 0.14); color: #34d399; border: 1px solid rgba(16, 185, 129, 0.3);
     }
     .tag-blue { background: rgba(56, 189, 248, 0.14); color: #7dd3fc; border-color: rgba(56, 189, 248, 0.3); }
     .tag-gold { background: rgba(245, 158, 11, 0.14); color: #fcd34d; border-color: rgba(245, 158, 11, 0.3); }
+    .tag-rose { background: rgba(244, 63, 94, 0.14); color: #fda4af; border-color: rgba(244, 63, 94, 0.35); }
     .price { font-weight: 800; color: #fde68a; font-size: 15px; }
     .card h3 { font-size: 20px; margin-bottom: 8px; }
     .card p { font-size: 14px; color: var(--muted); margin-bottom: 14px; }
+    .endpoint {
+      display: block; font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 11.5px; color: #7dd3fc; background: rgba(7, 11, 22, 0.72);
+      border: 1px solid var(--line); border-radius: 8px; padding: 6px 10px;
+      margin-bottom: 14px; overflow-x: auto; white-space: nowrap;
+    }
     .tools { list-style: none; display: flex; flex-direction: column; gap: 6px; margin-bottom: 18px; font-size: 13px; color: #cbd5e1; }
     .tools li code {
       background: rgba(99, 102, 241, 0.18); color: #c7d2fe; padding: 1px 6px; border-radius: 5px; font-size: 12px;
@@ -131,7 +139,7 @@
     .codebox {
       background: #070b16; border: 1px solid var(--line); border-radius: 14px; padding: 18px;
       font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-      font-size: 13px; color: #e2e8f0; overflow-x: auto; position: relative;
+      font-size: 12.5px; color: #e2e8f0; overflow-x: auto; position: relative;
     }
     .copy-btn {
       position: absolute; top: 12px; right: 12px;
@@ -139,6 +147,10 @@
       background: var(--surface-2); border: 1px solid var(--line); color: #cbd5e1; cursor: pointer;
     }
     .copy-btn:hover { border-color: var(--accent-2); color: #fff; }
+    .sub-label {
+      font-size: 13px; font-weight: 700; letter-spacing: 0.6px; text-transform: uppercase;
+      color: var(--accent-2); margin: 28px 0 14px;
+    }
     .banner {
       background: linear-gradient(135deg, #1e1b4b 0%, #312e81 55%, #0f766e 100%);
       border: 1px solid rgba(165, 180, 252, 0.35); border-radius: 22px; padding: 36px;
@@ -151,7 +163,6 @@
       display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap;
     }
     @media (max-width: 920px) {
-      .grid-3 { grid-template-columns: 1fr; }
       .grid-2 { grid-template-columns: 1fr; }
       .stats { grid-template-columns: repeat(2, 1fr); }
     }
@@ -165,9 +176,9 @@
         <span>MAX AI Studio</span>
       </div>
       <nav class="nav-links">
-        <a href="#mcp">Cloud MCP Servers</a>
+        <a href="#mcp">5 Cloud MCPs</a>
         <a href="#quickstart">MCP Quickstart</a>
-        <a href="#offline">Offline Engines (中文套件)</a>
+        <a href="#offline">10 Offline Kits (中文套件)</a>
         <a href="#commercial">Custom &amp; License</a>
         <a href="llms.txt">llms.txt</a>
         <button id="langToggle" class="btn" type="button" style="padding:6px 12px;font-size:13px;">中文 / EN</button>
@@ -177,18 +188,18 @@
 
   <main class="wrap">
     <section class="hero">
-      <div class="pill"><span class="dot"></span><span data-en="Live on Apify Store · Streamable HTTP MCP · Pay-Per-Event" data-zh="已上线 Apify Store · 官方 MCP 协议 · 按成功事件计费">Live on Apify Store · Streamable HTTP MCP · Pay-Per-Event</span></div>
-      <h1 data-en="Deterministic <span>MCP Servers</span> &amp; Offline AI Productivity Engines" data-zh="亚秒级 <span>云端 MCP 工具矩阵</span> 与纯本地离线生产力引擎">Deterministic <span>MCP Servers</span> &amp; Offline AI Productivity Engines</h1>
-      <p data-en="Zero-flake, sub-second cloud tools for Claude, Codex, Cursor, ChatGPT, n8n, and Make — plus 8 zero-dependency offline suites for finance reconciliation, quant research, AI short-drama production, and career acceleration." data-zh="专为 Claude、Codex、Cursor、n8n、Make 打造的零反爬高稳云端 MCP 接口，以及 8 款纯本地离线运行的财务对账、量化回测、AI 短剧锁脸分镜、网文去 AI 味、年终述职 PPT 与简历 ATS 工具套件。">Zero-flake, sub-second cloud tools for Claude, Codex, Cursor, ChatGPT, n8n, and Make — plus 8 zero-dependency offline suites for finance reconciliation, quant research, AI short-drama production, and career acceleration.</p>
+      <div class="pill"><span class="dot"></span><span data-en="5 Live Apify Cloud MCPs · 25 Tools · Streamable HTTP + Pay-Per-Event" data-zh="5 大 Apify 云端 MCP 已上线 · 25 个确定性工具 · 按成功事件计费">5 Live Apify Cloud MCPs · 25 Tools · Streamable HTTP + Pay-Per-Event</span></div>
+      <h1 data-en="Deterministic <span>Cloud MCP Servers</span> &amp; Offline AI Productivity Kits" data-zh="亚秒级 <span>5 大云端 MCP 矩阵</span> 与 10 款纯本地离线生产力引擎">Deterministic <span>Cloud MCP Servers</span> &amp; Offline AI Productivity Kits</h1>
+      <p data-en="Zero-flake, pure-Node cloud tools for Claude, Codex, Cursor, ChatGPT, n8n, and Make — spanning Office docs, Sharp imaging, PDF/RSS/Sitemap ETL, Technical SEO/GEO &amp; Finance/Quant — plus 10 zero-dependency offline suites for Chinese business, finance, career, and creator workflows." data-zh="专为 Claude、Codex、Cursor、n8n、Make 打造的零反爬高稳 5 大云端 MCP（办公出件、图片/条码、PDF/ETL 数据管道、SEO/GEO 体检、金融量化计算），以及 10 款纯本地离线零依赖生产力工具套件（含年底报销数电发票、小红书爆款工作台、年终述职 PPTX、春招简历 ATS 体检等）。">Zero-flake, pure-Node cloud tools for Claude, Codex, Cursor, ChatGPT, n8n, and Make — spanning Office docs, Sharp imaging, PDF/RSS/Sitemap ETL, Technical SEO/GEO &amp; Finance/Quant — plus 10 zero-dependency offline suites for Chinese business, finance, career, and creator workflows.</p>
       <div class="hero-cta">
-        <a class="btn btn-green" href="https://apify.com/juicy_attic/docforge-mcp" target="_blank" rel="noopener">Run DocForge MCP on Apify</a>
-        <a class="btn btn-primary" href="https://apify.com/juicy_attic/imageforge-mcp" target="_blank" rel="noopener">Run ImageForge MCP on Apify</a>
+        <a class="btn btn-green" href="#mcp">Explore All 5 Live MCPs</a>
+        <a class="btn btn-primary" href="#quickstart">Copy 5-Server MCP Config</a>
         <a class="btn btn-gold" href="https://paypal.me/maxmaudie0308" target="_blank" rel="noopener">Commercial License / PayPal</a>
       </div>
       <div class="stats">
-        <div class="stat"><strong>15 Tools</strong><span data-en="Across 3 Cloud MCP Servers" data-zh="3 大云端 MCP 套件">Across 3 Cloud MCP Servers</span></div>
+        <div class="stat"><strong>25 Tools</strong><span data-en="Across 5 Live Apify MCPs" data-zh="5 大云端付费 MCP 套件">Across 5 Live Apify MCPs</span></div>
         <div class="stat"><strong>&lt; 1 sec</strong><span data-en="Pure Node.js Execution" data-zh="纯 Node 亚秒出件">Pure Node.js Execution</span></div>
-        <div class="stat"><strong>8 Engines</strong><span data-en="Zero-Cloud Offline Suites" data-zh="纯本地离线交付套件">Zero-Cloud Offline Suites</span></div>
+        <div class="stat"><strong>10 Kits</strong><span data-en="Zero-Cloud Offline Suites" data-zh="纯本地离线中文套件">Zero-Cloud Offline Suites</span></div>
         <div class="stat"><strong>0% Lock-In</strong><span data-en="Pay-Per-Event · Open Specs" data-zh="按次计费 · 源码透明">Pay-Per-Event · Open Specs</span></div>
       </div>
     </section>
@@ -196,16 +207,17 @@
     <section id="mcp">
       <div class="sec-head">
         <div>
-          <h2 data-en="Cloud MCP Servers (Apify Standby + REST + Batch)" data-zh="云端付费 MCP 矩阵（支持 MCP / REST / 批处理）">Cloud MCP Servers (Apify Standby + REST + Batch)</h2>
-          <p data-en="Plug directly into Claude, Cursor, Codex, or n8n. Never billed on validation errors or failed runs." data-zh="一行配置直连 Claude / Cursor / Codex / n8n，仅成功生成有效文件时计费，失败绝不扣费。">Plug directly into Claude, Cursor, Codex, or n8n. Never billed on validation errors or failed runs.</p>
+          <h2 data-en="5 Live Apify Cloud MCP Servers (25 Cloud Tools)" data-zh="5 大 Apify 云端付费 MCP 矩阵（共 25 个亚秒工具）">5 Live Apify Cloud MCP Servers (25 Cloud Tools)</h2>
+          <p data-en="Streamable HTTP (/mcp), REST (/api/tools/*), OpenAPI 3.1, and Batch Actors. Never billed on validation errors or failed runs." data-zh="原生支持 Streamable HTTP（/mcp）、REST 接口、OpenAPI 3.1 与批处理模式；仅成功交付结果时扣费，报错绝不扣费。">Streamable HTTP (/mcp), REST (/api/tools/*), OpenAPI 3.1, and Batch Actors. Never billed on validation errors or failed runs.</p>
         </div>
       </div>
-      <div class="grid-3">
+      <div class="grid-mcp">
         <article class="card">
           <div>
             <div class="card-top"><span class="tag">LIVE ON APIFY</span><span class="price">$0.008–$0.020 / event</span></div>
             <h3>DocForge MCP</h3>
             <p data-en="Agent-to-Office deliverable pipeline: convert agent JSON, CSV, and Markdown into client-ready Excel, Word, PDF, SVG charts, and reconciled tables." data-zh="AI Agent 办公交付 5 合 1：直接生成带公式 Excel、格式化 Word、主题 PDF、SVG 图表与多表对账报告。">Agent-to-Office deliverable pipeline: convert agent JSON, CSV, and Markdown into client-ready Excel, Word, PDF, SVG charts, and reconciled tables.</p>
+            <code class="endpoint">https://juicy-attic--docforge-mcp.apify.actor/mcp</code>
             <ul class="tools">
               <li><code>generate_excel</code> — Multi-sheet .xlsx with live SUM/AVG formulas &amp; highlights</li>
               <li><code>generate_docx</code> — Executive Word reports from Markdown/sections</li>
@@ -225,6 +237,7 @@
             <div class="card-top"><span class="tag">LIVE ON APIFY</span><span class="price">$0.004–$0.012 / event</span></div>
             <h3>ImageForge MCP</h3>
             <p data-en="Deterministic Sharp image pipeline + visual asset factory for agents, blogs, e-commerce catalogs, and shipping automation." data-zh="云端 Sharp 图片压缩加水印、1200×630 OG 社交封面、定制 QR 二维码与物流/零售条形码工厂。">Deterministic Sharp image pipeline + visual asset factory for agents, blogs, e-commerce catalogs, and shipping automation.</p>
+            <code class="endpoint">https://juicy-attic--imageforge-mcp.apify.actor/mcp</code>
             <ul class="tools">
               <li><code>convert_resize_image</code> — WebP/AVIF/PNG/JPEG, EXIF strip &amp; watermark</li>
               <li><code>generate_og_card</code> — 1200×630 4-theme OG cards with CJK support</li>
@@ -241,9 +254,10 @@
 
         <article class="card">
           <div>
-            <div class="card-top"><span class="tag tag-blue">OPEN CORE · NEW</span><span class="price">Pure Node ETL</span></div>
+            <div class="card-top"><span class="tag">LIVE ON APIFY</span><span class="price">$0.006–$0.012 / event</span></div>
             <h3>DataForge MCP</h3>
-            <p data-en="High-margin data extraction and ETL suite for RAG, n8n, and agent monitoring — zero browser overhead and strict SSRF protection." data-zh="专为 RAG 与自动化流打造的纯 Node 数据管道：PDF 文本提取、Excel/CSV 解析、多表合并去重、RSS 聚合与 Sitemap 抓取。">High-margin data extraction and ETL suite for RAG, n8n, and agent monitoring — zero browser overhead and strict SSRF protection.</p>
+            <p data-en="High-margin data extraction and ETL suite for RAG, n8n, and agent monitoring — zero headless browser overhead and strict SSRF protection." data-zh="专为 RAG 与自动化流打造的纯 Node 数据管道：PDF 文本提取、Excel/CSV 解析、多表合并去重、RSS 聚合与 Sitemap 发现。">High-margin data extraction and ETL suite for RAG, n8n, and agent monitoring — zero headless browser overhead and strict SSRF protection.</p>
+            <code class="endpoint">https://juicy-attic--dataforge-mcp.apify.actor/mcp</code>
             <ul class="tools">
               <li><code>extract_pdf_text</code> — Page-by-page PDF to Markdown &amp; metadata</li>
               <li><code>extract_spreadsheet</code> — Multi-sheet .xlsx/.csv/.tsv typed JSON</li>
@@ -253,8 +267,48 @@
             </ul>
           </div>
           <div class="card-actions">
-            <a class="btn btn-primary" href="https://github.com/maudie0308/dataforge-mcp" target="_blank" rel="noopener">GitHub Repo</a>
-            <a class="btn" href="https://paypal.me/maxmaudie0308" target="_blank" rel="noopener">Self-Host License</a>
+            <a class="btn btn-green" href="https://apify.com/juicy_attic/dataforge-mcp" target="_blank" rel="noopener">Apify Store</a>
+            <a class="btn" href="https://github.com/maudie0308/dataforge-mcp" target="_blank" rel="noopener">GitHub</a>
+          </div>
+        </article>
+
+        <article class="card">
+          <div>
+            <div class="card-top"><span class="tag">LIVE ON APIFY</span><span class="price">$0.006–$0.012 / event</span></div>
+            <h3>SEOForge MCP</h3>
+            <p data-en="Pure-Node technical SEO, GEO/AI search readiness, email deliverability DNS, TLS/OWASP security headers, and broken link auditing with DNS-pinned SSRF defense." data-zh="零浏览器纯 Node 技术 SEO 与安全体检：AI 搜索 GEO/llms.txt 就绪度、SPF/DMARC/BIMI 邮件 DNS、HTTPS/OWASP 响应头评级与死链并发巡检。">Pure-Node technical SEO, GEO/AI search readiness, email deliverability DNS, TLS/OWASP security headers, and broken link auditing with DNS-pinned SSRF defense.</p>
+            <code class="endpoint">https://juicy-attic--seoforge-mcp.apify.actor/mcp</code>
+            <ul class="tools">
+              <li><code>audit_geo_ai_readiness</code> — AI bot robots.txt, /llms.txt, JSON-LD &amp; GEO score</li>
+              <li><code>audit_email_deliverability</code> — MX, SPF (RFC 7208), DMARC, MTA-STS &amp; BIMI</li>
+              <li><code>audit_tls_headers</code> — TLS cert expiry + OWASP headers Grade A–F</li>
+              <li><code>check_broken_links</code> — Bounded concurrent HEAD/GET check (up to 50 URLs)</li>
+              <li><code>generate_llms_txt</code> — Spec-compliant /llms.txt file generator</li>
+            </ul>
+          </div>
+          <div class="card-actions">
+            <a class="btn btn-green" href="https://apify.com/juicy_attic/seoforge-mcp" target="_blank" rel="noopener">Apify Store</a>
+            <a class="btn" href="https://github.com/maudie0308/seoforge-mcp" target="_blank" rel="noopener">GitHub</a>
+          </div>
+        </article>
+
+        <article class="card">
+          <div>
+            <div class="card-top"><span class="tag">LIVE ON APIFY</span><span class="price">$0.004–$0.015 / event</span></div>
+            <h3>FinForge MCP</h3>
+            <p data-en="Deterministic finance, macro &amp; quant analytics for AI agents — zero scraping, zero API keys required, PCI-masked ID validation, and anti-lookahead OHLCV backtesting." data-zh="零爬虫零外部 Key 的确定性金融量化 MCP：欧洲央行汇率换算、世界银行宏观数据、T+1 防未来函数策略回测、SaaS 24 月财务建模与 IBAN/VAT/LEI 校验。">Deterministic finance, macro &amp; quant analytics for AI agents — zero scraping, zero API keys required, PCI-masked ID validation, and anti-lookahead OHLCV backtesting.</p>
+            <code class="endpoint">https://juicy-attic--finforge-mcp.apify.actor/mcp</code>
+            <ul class="tools">
+              <li><code>convert_fx_rates</code> — ECB/Frankfurter FX + historical &amp; bps spread</li>
+              <li><code>fetch_worldbank_macro</code> — World Bank v2 GDP/CPI/Unemployment + YoY</li>
+              <li><code>backtest_ohlcv_strategy</code> — Anti-lookahead T+1 backtest &amp; IS/OOS overfit audit</li>
+              <li><code>model_saas_economics</code> — LTV/CAC, payback, runway &amp; 24-month cohorts</li>
+              <li><code>validate_financial_ids</code> — ISO IBAN, PCI-masked Luhn, EU VAT, LEI &amp; invoices</li>
+            </ul>
+          </div>
+          <div class="card-actions">
+            <a class="btn btn-green" href="https://apify.com/juicy_attic/finforge-mcp" target="_blank" rel="noopener">Apify Store</a>
+            <a class="btn" href="https://github.com/maudie0308/finforge-mcp" target="_blank" rel="noopener">GitHub</a>
           </div>
         </article>
       </div>
@@ -263,8 +317,8 @@
     <section id="quickstart">
       <div class="sec-head">
         <div>
-          <h2 data-en="Connect in 10 Seconds (Claude / Cursor / Codex)" data-zh="10 秒一键接入 Claude / Cursor / Codex">Connect in 10 Seconds (Claude / Cursor / Codex)</h2>
-          <p data-en="Paste into your MCP client config with your free or paid Apify API token." data-zh="复制到任意支持 Streamable HTTP 的 MCP 客户端配置文件即可立即调用。">Paste into your MCP client config with your free or paid Apify API token.</p>
+          <h2 data-en="Connect All 5 MCP Servers in 10 Seconds (Claude / Cursor / Codex)" data-zh="10 秒一键接入全部 5 大云端 MCP（Claude / Cursor / Codex）">Connect All 5 MCP Servers in 10 Seconds (Claude / Cursor / Codex)</h2>
+          <p data-en="Copy-paste into your MCP client config with a single free or paid Apify API token to unlock all 25 tools immediately." data-zh="只需一个 Apify API Token，复制到任意支持 Streamable HTTP 的 MCP 客户端配置文件即可立即解锁 25 个云端工具。">Copy-paste into your MCP client config with a single free or paid Apify API token to unlock all 25 tools immediately.</p>
         </div>
       </div>
       <div class="codebox">
@@ -278,6 +332,18 @@
     "imageforge": {
       "url": "https://juicy-attic--imageforge-mcp.apify.actor/mcp",
       "headers": { "Authorization": "Bearer &lt;YOUR_APIFY_TOKEN&gt;" }
+    },
+    "dataforge": {
+      "url": "https://juicy-attic--dataforge-mcp.apify.actor/mcp",
+      "headers": { "Authorization": "Bearer &lt;YOUR_APIFY_TOKEN&gt;" }
+    },
+    "seoforge": {
+      "url": "https://juicy-attic--seoforge-mcp.apify.actor/mcp",
+      "headers": { "Authorization": "Bearer &lt;YOUR_APIFY_TOKEN&gt;" }
+    },
+    "finforge": {
+      "url": "https://juicy-attic--finforge-mcp.apify.actor/mcp",
+      "headers": { "Authorization": "Bearer &lt;YOUR_APIFY_TOKEN&gt;" }
     }
   }
 }</pre>
@@ -287,51 +353,85 @@
     <section id="offline">
       <div class="sec-head">
         <div>
-          <h2 data-en="Zero-Dependency Offline Business &amp; Creator Engines" data-zh="纯本地离线生产力与创作者工具矩阵（数据零外传）">Zero-Dependency Offline Business &amp; Creator Engines</h2>
-          <p data-en="One-time purchase standalone toolkits &amp; WorkBuddy Skills. Run 100% locally on Mac &amp; Windows with zero monthly subscription fees." data-zh="一次买断、零月费、纯本地双击运行，同步适配腾讯 WorkBuddy 技能商店与 Mac/Windows 独立交付包。">One-time purchase standalone toolkits &amp; WorkBuddy Skills. Run 100% locally on Mac &amp; Windows with zero monthly subscription fees.</p>
+          <h2 data-en="10 Zero-Dependency Offline Chinese Productivity Kits" data-zh="10 款纯本地离线中文生产力与创作者工具矩阵（数据零外传）">10 Zero-Dependency Offline Chinese Productivity Kits</h2>
+          <p data-en="Pure Python 3 stdlib standalone suites &amp; WorkBuddy Skills (9 Paid + 1 Free Auditor). Run 100% locally on Mac &amp; Windows with zero cloud upload and zero monthly fees." data-zh="纯 Python 3 标准库零依赖、一次买断零月费、双击本地运行（9 款付费专业套件 + 1 款免费表格体检钩子），同步适配腾讯 WorkBuddy 技能市场与 Mac/Windows 独立客户交付包。">Pure Python 3 stdlib standalone suites &amp; WorkBuddy Skills (9 Paid + 1 Free Auditor). Run 100% locally on Mac &amp; Windows with zero cloud upload and zero monthly fees.</p>
         </div>
       </div>
+
+      <div class="sub-label" data-en="Peak-Season Featured Kits (New v1.0)" data-zh="年底至春招旺季全新爆款（4 款首发）">Peak-Season Featured Kits (New v1.0)</div>
       <div class="grid-2">
         <article class="card">
           <div>
-            <div class="card-top"><span class="tag tag-gold">FINANCE &amp; OPS</span><span class="price">$15 / ¥68</span></div>
-            <h3>智表对账 Pro · Smart Finance Reconciler</h3>
-            <p>Offline web dashboard + CLI reconciling e-commerce orders against bank statements in 3 seconds. Flags mismatches, missing payouts, unknown inflows &amp; duplicates; exports 4-sheet formula Excel, printable PDF, and Feishu Bitable CSV.</p>
+            <div class="card-top"><span class="tag tag-rose">NEW · PEAK FINANCE</span><span class="price">¥39.9 / $15</span></div>
+            <h3>年底电子发票汇总与差旅合规台账 Pro · Invoice Expense Pro</h3>
+            <p>Batch-parses CSV (UTF-8/GBK), JSON, and Chinese e-invoice XML (数电发票 XML) folders in 3 seconds. Blocks duplicate invoices, audits customizable hotel/meal/transport caps, validates tax IDs, computes exact Decimal deductible VAT, and exports a 4-sheet formula Excel voucher ledger + printable SVG compliance report.</p>
           </div>
         </article>
         <article class="card">
           <div>
-            <div class="card-top"><span class="tag tag-gold">QUANT RESEARCH</span><span class="price">$15 / ¥39.9</span></div>
+            <div class="card-top"><span class="tag tag-rose">NEW · CREATOR GROWTH</span><span class="price">¥29.9 / $12</span></div>
+            <h3>小红书/抖音爆款选题与违禁词矩阵复盘工作台 · XHS Viral Workbench</h3>
+            <p>Computes engagement rate &amp; save-to-like commercial signals across content pillars, auto-generates a weighted 30-day posting calendar (3-sheet Excel with 100+ dynamic formulas), and scans drafts against a 126-term Chinese ad-law &amp; limit-flow lexicon with compliant rewrites.</p>
+          </div>
+        </article>
+        <article class="card">
+          <div>
+            <div class="card-top"><span class="tag tag-rose">NEW · YEAR-END PEAK</span><span class="price">¥29.9 / $12</span></div>
+            <h3>2026 年终述职 PPTX 生成引擎 Pro · Year-End Review Pro</h3>
+            <p>Generates real editable 8-slide 16:9 PowerPoint <code>.pptx</code> decks (3 executive themes, KPI cards, progress charts, STAR achievements, 2027 OKR roadmap), interactive offline HTML slide viewer, and timed 3-minute speech script in 2 seconds.</p>
+          </div>
+        </article>
+        <article class="card">
+          <div>
+            <div class="card-top"><span class="tag tag-rose">NEW · SPRING HIRING</span><span class="price">¥19.9 / $9</span></div>
+            <h3>2027 春招简历 ATS 体检与面试教练 · Resume ATS Coach</h3>
+            <p>Natively parses Word <code>.docx</code>, Markdown, and TXT resumes against target JDs, outputs a 0–100 ATS score, bilingual keyword gap audit, weak-verb STAR rewrite templates, and a tailored 12-question mock interview playbook.</p>
+          </div>
+        </article>
+      </div>
+
+      <div class="sub-label" data-en="Core Business, Quant, Creator &amp; Free Utility Kits" data-zh="核心财务量化、内容创作与免费引流套件（6 款）">Core Business, Quant, Creator &amp; Free Utility Kits</div>
+      <div class="grid-2">
+        <article class="card">
+          <div>
+            <div class="card-top"><span class="tag tag-gold">QUANT RESEARCH</span><span class="price">¥49 / $15</span></div>
             <h3>量化策略回测实验室 Pro · Quant Backtest Lab</h3>
-            <p>5 classic strategies with strict T+1 next-open anti-lookahead fills, commission/stamp-duty/slippage modeling, In-Sample vs Out-of-Sample overfit audit, interactive SVG equity/drawdown dashboard, and 3-sheet Excel trade logs (research &amp; education only).</p>
+            <p>5 classic daily strategies with strict T+1 next-open anti-lookahead fills, commission/stamp-duty/slippage attribution, In-Sample vs Out-of-Sample overfit audit, interactive SVG equity/drawdown dashboard, and 3-sheet Excel trade logs (research &amp; education only).</p>
           </div>
         </article>
         <article class="card">
           <div>
-            <div class="card-top"><span class="tag tag-blue">AI VIDEO &amp; DRAMA</span><span class="price">$12 / ¥29.9</span></div>
+            <div class="card-top"><span class="tag tag-gold">FINANCE &amp; OPS</span><span class="price">¥39 / $15</span></div>
+            <h3>电商财务多表自动对账 Pro · Smart Finance Reconciler</h3>
+            <p>Offline web dashboard + CLI reconciling multi-channel e-commerce orders against bank statements using exact Decimal arithmetic. Flags mismatches, missing payouts, unknown inflows &amp; duplicates; exports 4-sheet formula Excel, printable PDF, and Feishu Bitable CSV.</p>
+          </div>
+        </article>
+        <article class="card">
+          <div>
+            <div class="card-top"><span class="tag tag-blue">AI VIDEO &amp; DRAMA</span><span class="price">¥29.9 / $12</span></div>
             <h3>AI 短剧/漫剧锁脸分镜引擎 · AI Drama Studio</h3>
-            <p>Character visual anchor injection (<code>--cref</code>) across every shot, 3-second hook &amp; tension curve diagnostics, bilingual MJ/Kling/Jimeng prompt CSV, CapCut <code>.srt</code> timeline, and 3-sheet Excel production workbook.</p>
+            <p>9:16 vertical character visual anchor injection (<code>--cref</code>) across every shot, 3-second hook &amp; tension curve diagnostics, bilingual MJ/Kling/Jimeng prompt CSV, CapCut <code>.srt</code> timeline, and 3-sheet Excel production workbook.</p>
           </div>
         </article>
         <article class="card">
           <div>
-            <div class="card-top"><span class="tag tag-blue">YEAR-END PEAK</span><span class="price">$12 / ¥29.9</span></div>
-            <h3>2026 年终述职 PPTX 生成引擎 · Year-End Review Pro</h3>
-            <p>Generates real editable 8-slide 16:9 PowerPoint <code>.pptx</code> decks (KPI cards, progress charts, STAR achievements, 2027 OKR roadmap), offline slide viewer, and timed 3-minute speech script in 2 seconds.</p>
+            <div class="card-top"><span class="tag tag-blue">WEBNOVEL CREATORS</span><span class="price">¥19.9 / $9</span></div>
+            <h3>AI 长篇网文防吃书与去 AI 味工坊 · AI Novel Forge</h3>
+            <p>95+ Chinese AI cliché scanner, rhythm &amp; dialogue ratio diagnostics, Story Bible character/inventory/foreshadowing continuity checker, 0–100 audit score, and token-efficient continuation brief generator.</p>
           </div>
         </article>
         <article class="card">
           <div>
-            <div class="card-top"><span class="tag">WEBNOVEL CREATORS</span><span class="price">$9 / ¥19.9</span></div>
-            <h3>AI 网文去 AI 味与防吃书工坊 · AI Novel Forge</h3>
-            <p>95+ Chinese AI cliché scanner, rhythm &amp; dialogue ratio diagnostics, Story Bible character/inventory/foreshadowing continuity checker, and token-efficient continuation brief generator.</p>
+            <div class="card-top"><span class="tag">LANGUAGE LEARNING</span><span class="price">¥9.9 / $6</span></div>
+            <h3>外语私教与 Anki 记忆闪卡工厂 · Language Coach Anki</h3>
+            <p>Builds standard Anki <code>.tsv</code> decks from bilingual notes or articles, paired with an offline Web Speech pronunciation flashcard, shadowing, and cloze quiz workstation plus A4 printable handouts.</p>
           </div>
         </article>
         <article class="card">
           <div>
-            <div class="card-top"><span class="tag">CAREER &amp; LANGUAGE</span><span class="price">$9 / ¥19.9</span></div>
-            <h3>简历 ATS 体检教练 &amp; 外语 Anki 闪卡工厂</h3>
-            <p>Resume ATS 0–100 JD gap audit with 12-question tailored STAR interview bank (<code>.docx</code>/<code>.md</code>), plus offline Anki <code>.tsv</code> deck builder &amp; Web Speech shadowing/cloze study workstation.</p>
+            <div class="card-top"><span class="tag">FREE UTILITY</span><span class="price">FREE / 免费</span></div>
+            <h3>智能表格体检与清洗助手 · Smart Table Auditor</h3>
+            <p>3-second zero-dependency quality audit and cleaning for CSV/XLSX business tables: flags duplicate primary keys, malformed or negative amounts, missing fields, and whitespace glitches; exports a Markdown report and clean UTF-8 BOM CSV.</p>
           </div>
         </article>
       </div>
@@ -354,9 +454,11 @@
   <footer class="wrap">
     <div>© 2026 MAX AI Studio · Built by <a href="https://github.com/maudie0308" target="_blank" rel="noopener" style="text-decoration:underline;">@maudie0308</a></div>
     <div>
-      <a href="https://apify.com/juicy_attic/docforge-mcp" target="_blank" rel="noopener">DocForge MCP</a> ·
-      <a href="https://apify.com/juicy_attic/imageforge-mcp" target="_blank" rel="noopener">ImageForge MCP</a> ·
-      <a href="https://github.com/maudie0308/dataforge-mcp" target="_blank" rel="noopener">DataForge MCP</a> ·
+      <a href="https://apify.com/juicy_attic/docforge-mcp" target="_blank" rel="noopener">DocForge</a> ·
+      <a href="https://apify.com/juicy_attic/imageforge-mcp" target="_blank" rel="noopener">ImageForge</a> ·
+      <a href="https://apify.com/juicy_attic/dataforge-mcp" target="_blank" rel="noopener">DataForge</a> ·
+      <a href="https://apify.com/juicy_attic/seoforge-mcp" target="_blank" rel="noopener">SEOForge</a> ·
+      <a href="https://apify.com/juicy_attic/finforge-mcp" target="_blank" rel="noopener">FinForge</a> ·
       <a href="https://paypal.me/maxmaudie0308" target="_blank" rel="noopener">PayPal</a>
     </div>
   </footer>
