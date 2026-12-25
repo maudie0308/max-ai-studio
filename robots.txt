@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://maudie0308.github.io/max-ai-studio/sitemap.xml

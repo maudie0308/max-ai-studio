@@ -1,0 +1,25 @@
+# MAX AI Studio — Cloud MCP Servers & Offline Productivity Engines
+
+> Production-grade Model Context Protocol (MCP) servers on Apify Store and zero-dependency offline automation engines for developers, AI agents (Claude, Codex, Cursor, ChatGPT), n8n/Make workflows, and businesses.
+
+## Live Paid Cloud MCP Servers (Apify Store — Pay-Per-Event)
+
+- [DocForge MCP](https://apify.com/juicy_attic/docforge-mcp): Streamable HTTP MCP (`https://juicy-attic--docforge-mcp.apify.actor/mcp`) & Batch Actor. Generates formatted multi-sheet Excel workbooks (`.xlsx`) with live formulas, Word `.docx` reports, themed `.pdf` documents, XSS-safe `.svg` charts, and cross-table financial reconciliations in < 1 second. Pricing: $0.008–$0.020/event. GitHub: https://github.com/maudie0308/docforge-mcp
+- [ImageForge MCP](https://apify.com/juicy_attic/imageforge-mcp): Streamable HTTP MCP (`https://juicy-attic--imageforge-mcp.apify.actor/mcp`) & Batch Actor. Sharp WebP/AVIF/PNG/JPEG convert/resize/watermark, 1200x630 OpenGraph social cover cards, custom PNG/SVG QR codes, retail/shipping barcodes (Code128, EAN-13, UPC-A, DataMatrix, PDF417), and image inspection. Pricing: $0.004–$0.012/event. GitHub: https://github.com/maudie0308/imageforge-mcp
+- [DataForge MCP](https://github.com/maudie0308/dataforge-mcp): Pure-Node PDF text/Markdown extractor, Excel/CSV spreadsheet parser, dataset merge/dedupe/filter ETL, RSS/Atom/JSON feed aggregator, and recursive Sitemap URL extractor with SSRF protection.
+
+## Offline Productivity & AI Automation Engines (Zero Cloud Upload)
+
+- Smart Finance Reconciler Pro (`智表对账 Pro`): Multi-table e-commerce order vs bank statement reconciliation with 4-sheet formula Excel reports, printable PDF, and Feishu Bitable export.
+- Quant Backtest & Overfit Audit Lab (`量化策略回测实验室 Pro`): 5 classic strategies, strict next-open anti-lookahead fills, commission/stamp-duty/slippage modeling, In-Sample vs Out-of-Sample overfit detection, SVG equity/drawdown charts, and 3-sheet Excel trade logs (research & education only).
+- AI Short Drama Storyboard & Character Lock Engine (`AI短剧漫剧锁脸分镜引擎`): Character visual anchor injection (`--cref`), 3-second hook & pacing diagnostics, bilingual MJ/Kling/Jimeng prompts, CapCut `.srt` subtitles, and storyboard HTML board.
+- AI Long-Form Novel Continuity & De-AI Auditor (`AI长篇网文防吃书与去AI味工坊`): 95+ Chinese AI cliché lexicon, Story Bible continuity & foreshadowing checker, token-efficient continuation brief generator.
+- Language Coach & Anki Flashcard Studio (`外语私教与Anki记忆闪卡工厂`): Standard Anki `.tsv` deck builder + offline interactive flashcard/shadowing/cloze quiz web studio with native Web Speech pronunciation.
+- 2026 Year-End Review & Editable PPTX Generator (`2026年终总结与述职PPT生成引擎 Pro`): Pure-stdlib generator producing real editable 8-slide 16:9 PowerPoint `.pptx` decks, interactive HTML viewer, and timed 3-minute speech script.
+- Resume ATS Auditor & JD Interview Coach (`简历ATS体检与JD匹配面试教练`): Parses `.txt`/`.md`/`.docx` resumes against job descriptions, computes 0–100 ATS score, flags unquantified bullets, and generates a tailored 12-question STAR interview guide.
+
+## Commercial Licensing & Custom Workflows
+
+- Direct PayPal Commercial License / Sponsorship: https://paypal.me/maxmaudie0308
+- GitHub Organization / Developer Profile: https://github.com/maudie0308
+- Contact Email: gaojunfeng0308@gmail.com
