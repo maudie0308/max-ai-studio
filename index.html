@@ -3,10 +3,10 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>MAX AI Studio — 5 Cloud MCP Servers (25 Tools) &amp; 10 Offline AI Productivity Engines</title>
-  <meta name="description" content="5 production-grade Model Context Protocol (MCP) servers on Apify Store (DocForge, ImageForge, DataForge, SEOForge, FinForge — 25 cloud tools) plus 10 zero-dependency offline AI productivity kits for Claude, Codex, Cursor, n8n, creators, and businesses." />
-  <meta property="og:title" content="MAX AI Studio — 5 Cloud MCP Servers &amp; 10 Offline Productivity Engines" />
-  <meta property="og:description" content="25 sub-second Apify Standby MCP tools across Office Docs, Sharp Images, PDF/RSS/Sitemap ETL, Technical SEO/GEO &amp; Finance/Quant — plus 10 zero-dependency offline Chinese productivity kits." />
+  <title>MAX AI Studio — 5 Live Cloud MCPs + 1 OSS (30 Tools) &amp; 15 Chinese AI Kits &amp; Services</title>
+  <meta name="description" content="5 live Model Context Protocol (MCP) servers on Apify Store &amp; Official MCP Registry 5/5 (DocForge, ImageForge, DataForge, SEOForge, FinForge — 25 live cloud tools) + 1 open-source self-hostable MCP (LeadForge — 5 tools) and 15 zero-dependency Chinese AI productivity kits &amp; custom services." />
+  <meta property="og:title" content="MAX AI Studio — 5 Live Cloud MCPs + 1 OSS &amp; 15 Chinese AI Kits" />
+  <meta property="og:description" content="25 live Apify Standby MCP tools (Official MCP Registry 5/5) + LeadForge open-source B2B enrichment MCP (30 tools total) plus 15 offline Chinese AI productivity kits &amp; custom services." />
   <meta property="og:image" content="https://maudie0308.github.io/max-ai-studio/assets/og-cover.png" />
   <meta property="og:url" content="https://maudie0308.github.io/max-ai-studio/" />
   <meta property="og:type" content="website" />
@@ -89,7 +89,7 @@
       background: linear-gradient(90deg, #a5b4fc, #38bdf8, #34d399);
       -webkit-background-clip: text; -webkit-text-fill-color: transparent;
     }
-    .hero p { color: var(--muted); font-size: clamp(15px, 2vw, 19px); max-width: 800px; margin: 0 auto 28px; }
+    .hero p { color: var(--muted); font-size: clamp(15px, 2vw, 19px); max-width: 820px; margin: 0 auto 28px; }
     .hero-cta { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
     .stats {
       display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px;
@@ -104,7 +104,7 @@
     section { padding: 48px 0; }
     .sec-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; margin-bottom: 24px; flex-wrap: wrap; }
     .sec-head h2 { font-size: clamp(24px, 3vw, 32px); letter-spacing: -0.5px; }
-    .sec-head p { color: var(--muted); font-size: 15px; max-width: 720px; margin-top: 6px; }
+    .sec-head p { color: var(--muted); font-size: 15px; max-width: 760px; margin-top: 6px; }
     .grid-mcp { display: grid; grid-template-columns: repeat(auto-fit, minmax(330px, 1fr)); gap: 20px; }
     .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
     .card {
@@ -113,15 +113,16 @@
       transition: 0.18s ease;
     }
     .card:hover { border-color: rgba(99, 102, 241, 0.55); transform: translateY(-2px); }
+    .card-oss { border-color: rgba(56, 189, 248, 0.35); background: linear-gradient(180deg, rgba(24, 34, 64, 0.96), var(--surface)); }
     .card-top { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 12px; flex-wrap: wrap; }
     .tag {
-      font-size: 12px; font-weight: 700; padding: 4px 10px; border-radius: 999px;
+      font-size: 11.5px; font-weight: 700; padding: 4px 10px; border-radius: 999px;
       background: rgba(16, 185, 129, 0.14); color: #34d399; border: 1px solid rgba(16, 185, 129, 0.3);
     }
     .tag-blue { background: rgba(56, 189, 248, 0.14); color: #7dd3fc; border-color: rgba(56, 189, 248, 0.3); }
     .tag-gold { background: rgba(245, 158, 11, 0.14); color: #fcd34d; border-color: rgba(245, 158, 11, 0.3); }
     .tag-rose { background: rgba(244, 63, 94, 0.14); color: #fda4af; border-color: rgba(244, 63, 94, 0.35); }
-    .price { font-weight: 800; color: #fde68a; font-size: 15px; }
+    .price { font-weight: 800; color: #fde68a; font-size: 14.5px; }
     .card h3 { font-size: 20px; margin-bottom: 8px; }
     .card p { font-size: 14px; color: var(--muted); margin-bottom: 14px; }
     .endpoint {
@@ -134,8 +135,8 @@
     .tools li code {
       background: rgba(99, 102, 241, 0.18); color: #c7d2fe; padding: 1px 6px; border-radius: 5px; font-size: 12px;
     }
-    .card-actions { display: flex; gap: 10px; flex-wrap: wrap; margin-top: auto; }
-    .card-actions .btn { flex: 1; font-size: 13px; padding: 9px 12px; }
+    .card-actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: auto; }
+    .card-actions .btn { flex: 1 1 auto; font-size: 12.5px; padding: 8px 11px; white-space: nowrap; }
     .codebox {
       background: #070b16; border: 1px solid var(--line); border-radius: 14px; padding: 18px;
       font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
@@ -176,9 +177,9 @@
         <span>MAX AI Studio</span>
       </div>
       <nav class="nav-links">
-        <a href="#mcp">5 Cloud MCPs</a>
+        <a href="#mcp">5 Live MCPs + 1 OSS</a>
         <a href="#quickstart">MCP Quickstart</a>
-        <a href="#offline">10 Offline Kits (中文套件)</a>
+        <a href="#offline">15 Kits &amp; Services (中文套件)</a>
         <a href="#commercial">Custom &amp; License</a>
         <a href="llms.txt">llms.txt</a>
         <button id="langToggle" class="btn" type="button" style="padding:6px 12px;font-size:13px;">中文 / EN</button>
@@ -188,33 +189,34 @@
 
   <main class="wrap">
     <section class="hero">
-      <div class="pill"><span class="dot"></span><span data-en="5 Live Apify Cloud MCPs · 25 Tools · Streamable HTTP + Pay-Per-Event" data-zh="5 大 Apify 云端 MCP 已上线 · 25 个确定性工具 · 按成功事件计费">5 Live Apify Cloud MCPs · 25 Tools · Streamable HTTP + Pay-Per-Event</span></div>
-      <h1 data-en="Deterministic <span>Cloud MCP Servers</span> &amp; Offline AI Productivity Kits" data-zh="亚秒级 <span>5 大云端 MCP 矩阵</span> 与 10 款纯本地离线生产力引擎">Deterministic <span>Cloud MCP Servers</span> &amp; Offline AI Productivity Kits</h1>
-      <p data-en="Zero-flake, pure-Node cloud tools for Claude, Codex, Cursor, ChatGPT, n8n, and Make — spanning Office docs, Sharp imaging, PDF/RSS/Sitemap ETL, Technical SEO/GEO &amp; Finance/Quant — plus 10 zero-dependency offline suites for Chinese business, finance, career, and creator workflows." data-zh="专为 Claude、Codex、Cursor、n8n、Make 打造的零反爬高稳 5 大云端 MCP（办公出件、图片/条码、PDF/ETL 数据管道、SEO/GEO 体检、金融量化计算），以及 10 款纯本地离线零依赖生产力工具套件（含年底报销数电发票、小红书爆款工作台、年终述职 PPTX、春招简历 ATS 体检等）。">Zero-flake, pure-Node cloud tools for Claude, Codex, Cursor, ChatGPT, n8n, and Make — spanning Office docs, Sharp imaging, PDF/RSS/Sitemap ETL, Technical SEO/GEO &amp; Finance/Quant — plus 10 zero-dependency offline suites for Chinese business, finance, career, and creator workflows.</p>
+      <div class="pill"><span class="dot"></span><span data-en="5 Live Apify Cloud MCPs (Official MCP Registry 5/5) + 1 OSS MCP · 30 Tools Total" data-zh="5 大 Apify 云端 MCP（官方 MCP 注册中心 5/5 收录）+ 1 款开源 MCP · 共 30 个确定性工具">5 Live Apify Cloud MCPs (Official MCP Registry 5/5) + 1 OSS MCP · 30 Tools Total</span></div>
+      <h1 data-en="Deterministic <span>Cloud MCP Servers</span> &amp; Offline AI Productivity Kits" data-zh="亚秒级 <span>5 大云端 MCP + 1 款开源 MCP</span> 与 15 款中文生产力套件与定制服务">Deterministic <span>Cloud MCP Servers</span> &amp; Offline AI Productivity Kits</h1>
+      <p data-en="Zero-flake, pure-Node cloud tools for Claude, Codex, Cursor, ChatGPT, n8n, and Make — 5 live Apify Standby MCPs (25 cloud tools with 1-click public examples) plus LeadForge open-source B2B enrichment MCP — alongside 15 offline Chinese AI productivity kits &amp; peak-season custom services." data-zh="专为 Claude、Codex、Cursor、n8n、Make 打造的零反爬高稳 5 大云端付费 MCP（官方 MCP 注册中心 5/5 全收录，25 个云端工具配一键公开示例）与开源自托管 LeadForge MCP，外加 15 款纯本地离线中文生产力套件、9.9 元职场效率体验包及旺季极速定制服务。">Zero-flake, pure-Node cloud tools for Claude, Codex, Cursor, ChatGPT, n8n, and Make — 5 live Apify Standby MCPs (25 cloud tools with 1-click public examples) plus LeadForge open-source B2B enrichment MCP — alongside 15 offline Chinese AI productivity kits &amp; peak-season custom services.</p>
       <div class="hero-cta">
-        <a class="btn btn-green" href="#mcp">Explore All 5 Live MCPs</a>
-        <a class="btn btn-primary" href="#quickstart">Copy 5-Server MCP Config</a>
+        <a class="btn btn-green" href="#mcp">Explore 5 Live MCPs + 1 OSS</a>
+        <a class="btn btn-primary" href="#quickstart">Copy 5-Server Live MCP Config</a>
+        <a class="btn" href="https://registry.modelcontextprotocol.io/v0.1/servers?search=maudie0308" target="_blank" rel="noopener">Official MCP Registry (5/5)</a>
         <a class="btn btn-gold" href="https://paypal.me/maxmaudie0308" target="_blank" rel="noopener">Commercial License / PayPal</a>
       </div>
       <div class="stats">
-        <div class="stat"><strong>25 Tools</strong><span data-en="Across 5 Live Apify MCPs" data-zh="5 大云端付费 MCP 套件">Across 5 Live Apify MCPs</span></div>
-        <div class="stat"><strong>&lt; 1 sec</strong><span data-en="Pure Node.js Execution" data-zh="纯 Node 亚秒出件">Pure Node.js Execution</span></div>
-        <div class="stat"><strong>10 Kits</strong><span data-en="Zero-Cloud Offline Suites" data-zh="纯本地离线中文套件">Zero-Cloud Offline Suites</span></div>
-        <div class="stat"><strong>0% Lock-In</strong><span data-en="Pay-Per-Event · Open Specs" data-zh="按次计费 · 源码透明">Pay-Per-Event · Open Specs</span></div>
+        <div class="stat"><strong>25 Live + 5 OSS</strong><span data-en="30 Pure-Node MCP Tools" data-zh="25 云端实时 + 5 开源工具">30 Pure-Node MCP Tools</span></div>
+        <div class="stat"><strong>5 / 5 Listed</strong><span data-en="Official MCP Registry" data-zh="全球官方 MCP 注册中心收录">Official MCP Registry</span></div>
+        <div class="stat"><strong>15 Kits &amp; Services</strong><span data-en="Chinese Offline Kits &amp; Custom" data-zh="离线中文套件与定制服务">Chinese Offline Kits &amp; Custom</span></div>
+        <div class="stat"><strong>&lt; 1 sec</strong><span data-en="Zero-Browser Execution" data-zh="无浏览器亚秒级出件">Zero-Browser Execution</span></div>
       </div>
     </section>
 
     <section id="mcp">
       <div class="sec-head">
         <div>
-          <h2 data-en="5 Live Apify Cloud MCP Servers (25 Cloud Tools)" data-zh="5 大 Apify 云端付费 MCP 矩阵（共 25 个亚秒工具）">5 Live Apify Cloud MCP Servers (25 Cloud Tools)</h2>
-          <p data-en="Streamable HTTP (/mcp), REST (/api/tools/*), OpenAPI 3.1, and Batch Actors. Never billed on validation errors or failed runs." data-zh="原生支持 Streamable HTTP（/mcp）、REST 接口、OpenAPI 3.1 与批处理模式；仅成功交付结果时扣费，报错绝不扣费。">Streamable HTTP (/mcp), REST (/api/tools/*), OpenAPI 3.1, and Batch Actors. Never billed on validation errors or failed runs.</p>
+          <h2 data-en="5 Live Apify Cloud MCP Servers (25 Cloud Tools · Official MCP Registry 5/5)" data-zh="5 大 Apify 云端实时 MCP 矩阵（25 个云端工具 · 官方注册中心 5/5 收录）">5 Live Apify Cloud MCP Servers (25 Cloud Tools · Official MCP Registry 5/5)</h2>
+          <p data-en="Streamable HTTP (/mcp), REST (/api/tools/*), OpenAPI 3.1, 1-click public Apify Examples, and Batch Actors. Never billed on validation errors or failed runs." data-zh="原生支持 Streamable HTTP（/mcp）、REST 接口、OpenAPI 3.1、一键公开示例任务与批处理模式；仅成功交付结果时扣费，报错绝不扣费。">Streamable HTTP (/mcp), REST (/api/tools/*), OpenAPI 3.1, 1-click public Apify Examples, and Batch Actors. Never billed on validation errors or failed runs.</p>
         </div>
       </div>
       <div class="grid-mcp">
         <article class="card">
           <div>
-            <div class="card-top"><span class="tag">LIVE ON APIFY</span><span class="price">$0.008–$0.020 / event</span></div>
+            <div class="card-top"><span class="tag">LIVE ON APIFY · REGISTRY</span><span class="price">$0.008–$0.020 / event</span></div>
             <h3>DocForge MCP</h3>
             <p data-en="Agent-to-Office deliverable pipeline: convert agent JSON, CSV, and Markdown into client-ready Excel, Word, PDF, SVG charts, and reconciled tables." data-zh="AI Agent 办公交付 5 合 1：直接生成带公式 Excel、格式化 Word、主题 PDF、SVG 图表与多表对账报告。">Agent-to-Office deliverable pipeline: convert agent JSON, CSV, and Markdown into client-ready Excel, Word, PDF, SVG charts, and reconciled tables.</p>
             <code class="endpoint">https://juicy-attic--docforge-mcp.apify.actor/mcp</code>
@@ -228,13 +230,14 @@
           </div>
           <div class="card-actions">
             <a class="btn btn-green" href="https://apify.com/juicy_attic/docforge-mcp" target="_blank" rel="noopener">Apify Store</a>
+            <a class="btn btn-primary" href="https://apify.com/juicy_attic/docforge-mcp/examples/generate-financial-excel-workbook" target="_blank" rel="noopener">1-Click Public Example</a>
             <a class="btn" href="https://github.com/maudie0308/docforge-mcp" target="_blank" rel="noopener">GitHub</a>
           </div>
         </article>
 
         <article class="card">
           <div>
-            <div class="card-top"><span class="tag">LIVE ON APIFY</span><span class="price">$0.004–$0.012 / event</span></div>
+            <div class="card-top"><span class="tag">LIVE ON APIFY · REGISTRY</span><span class="price">$0.004–$0.012 / event</span></div>
             <h3>ImageForge MCP</h3>
             <p data-en="Deterministic Sharp image pipeline + visual asset factory for agents, blogs, e-commerce catalogs, and shipping automation." data-zh="云端 Sharp 图片压缩加水印、1200×630 OG 社交封面、定制 QR 二维码与物流/零售条形码工厂。">Deterministic Sharp image pipeline + visual asset factory for agents, blogs, e-commerce catalogs, and shipping automation.</p>
             <code class="endpoint">https://juicy-attic--imageforge-mcp.apify.actor/mcp</code>
@@ -248,13 +251,14 @@
           </div>
           <div class="card-actions">
             <a class="btn btn-green" href="https://apify.com/juicy_attic/imageforge-mcp" target="_blank" rel="noopener">Apify Store</a>
+            <a class="btn btn-primary" href="https://apify.com/juicy_attic/imageforge-mcp/examples/generate-og-social-card" target="_blank" rel="noopener">1-Click Public Example</a>
             <a class="btn" href="https://github.com/maudie0308/imageforge-mcp" target="_blank" rel="noopener">GitHub</a>
           </div>
         </article>
 
         <article class="card">
           <div>
-            <div class="card-top"><span class="tag">LIVE ON APIFY</span><span class="price">$0.006–$0.012 / event</span></div>
+            <div class="card-top"><span class="tag">LIVE ON APIFY · REGISTRY</span><span class="price">$0.006–$0.012 / event</span></div>
             <h3>DataForge MCP</h3>
             <p data-en="High-margin data extraction and ETL suite for RAG, n8n, and agent monitoring — zero headless browser overhead and strict SSRF protection." data-zh="专为 RAG 与自动化流打造的纯 Node 数据管道：PDF 文本提取、Excel/CSV 解析、多表合并去重、RSS 聚合与 Sitemap 发现。">High-margin data extraction and ETL suite for RAG, n8n, and agent monitoring — zero headless browser overhead and strict SSRF protection.</p>
             <code class="endpoint">https://juicy-attic--dataforge-mcp.apify.actor/mcp</code>
@@ -268,13 +272,14 @@
           </div>
           <div class="card-actions">
             <a class="btn btn-green" href="https://apify.com/juicy_attic/dataforge-mcp" target="_blank" rel="noopener">Apify Store</a>
+            <a class="btn btn-primary" href="https://apify.com/juicy_attic/dataforge-mcp/examples/extract-sitemap-urls-json" target="_blank" rel="noopener">1-Click Public Example</a>
             <a class="btn" href="https://github.com/maudie0308/dataforge-mcp" target="_blank" rel="noopener">GitHub</a>
           </div>
         </article>
 
         <article class="card">
           <div>
-            <div class="card-top"><span class="tag">LIVE ON APIFY</span><span class="price">$0.006–$0.012 / event</span></div>
+            <div class="card-top"><span class="tag">LIVE ON APIFY · REGISTRY</span><span class="price">$0.006–$0.012 / event</span></div>
             <h3>SEOForge MCP</h3>
             <p data-en="Pure-Node technical SEO, GEO/AI search readiness, email deliverability DNS, TLS/OWASP security headers, and broken link auditing with DNS-pinned SSRF defense." data-zh="零浏览器纯 Node 技术 SEO 与安全体检：AI 搜索 GEO/llms.txt 就绪度、SPF/DMARC/BIMI 邮件 DNS、HTTPS/OWASP 响应头评级与死链并发巡检。">Pure-Node technical SEO, GEO/AI search readiness, email deliverability DNS, TLS/OWASP security headers, and broken link auditing with DNS-pinned SSRF defense.</p>
             <code class="endpoint">https://juicy-attic--seoforge-mcp.apify.actor/mcp</code>
@@ -288,13 +293,14 @@
           </div>
           <div class="card-actions">
             <a class="btn btn-green" href="https://apify.com/juicy_attic/seoforge-mcp" target="_blank" rel="noopener">Apify Store</a>
+            <a class="btn btn-primary" href="https://apify.com/juicy_attic/seoforge-mcp/examples/audit-geo-and-llms-txt" target="_blank" rel="noopener">1-Click Public Example</a>
             <a class="btn" href="https://github.com/maudie0308/seoforge-mcp" target="_blank" rel="noopener">GitHub</a>
           </div>
         </article>
 
         <article class="card">
           <div>
-            <div class="card-top"><span class="tag">LIVE ON APIFY</span><span class="price">$0.004–$0.015 / event</span></div>
+            <div class="card-top"><span class="tag">LIVE ON APIFY · REGISTRY</span><span class="price">$0.004–$0.015 / event</span></div>
             <h3>FinForge MCP</h3>
             <p data-en="Deterministic finance, macro &amp; quant analytics for AI agents — zero scraping, zero API keys required, PCI-masked ID validation, and anti-lookahead OHLCV backtesting." data-zh="零爬虫零外部 Key 的确定性金融量化 MCP：欧洲央行汇率换算、世界银行宏观数据、T+1 防未来函数策略回测、SaaS 24 月财务建模与 IBAN/VAT/LEI 校验。">Deterministic finance, macro &amp; quant analytics for AI agents — zero scraping, zero API keys required, PCI-masked ID validation, and anti-lookahead OHLCV backtesting.</p>
             <code class="endpoint">https://juicy-attic--finforge-mcp.apify.actor/mcp</code>
@@ -308,7 +314,27 @@
           </div>
           <div class="card-actions">
             <a class="btn btn-green" href="https://apify.com/juicy_attic/finforge-mcp" target="_blank" rel="noopener">Apify Store</a>
+            <a class="btn btn-primary" href="https://apify.com/juicy_attic/finforge-mcp/examples/backtest-ma-crossover-strategy" target="_blank" rel="noopener">1-Click Public Example</a>
             <a class="btn" href="https://github.com/maudie0308/finforge-mcp" target="_blank" rel="noopener">GitHub</a>
+          </div>
+        </article>
+
+        <article class="card card-oss">
+          <div>
+            <div class="card-top"><span class="tag tag-blue">OPEN SOURCE / SELF-HOSTABLE MCP (APIFY STORE QUEUED)</span><span class="price">Free OSS · v1.0.0</span></div>
+            <h3>LeadForge MCP</h3>
+            <p data-en="Strictly legal, public-website-only B2B domain &amp; lead enrichment for AI agents and RevOps — company contacts &amp; socials, 66 tech signatures, DNS-only email verification, and conversion scoring. Open-source &amp; self-hostable via GitHub today while queued for Apify Store publication." data-zh="合法合规、纯公开网页与 DNS 的 B2B 线索富化 MCP：公司元数据与公开联系/社媒提取、66 种技术栈指纹识别、无 SMTP 探测的企业邮箱 DNS 校验与 B2B 转化就绪度评分。当前通过 GitHub 开源免费自托管（Apify Store 上架排期中）。">Strictly legal, public-website-only B2B domain &amp; lead enrichment for AI agents and RevOps — company contacts &amp; socials, 66 tech signatures, DNS-only email verification, and conversion scoring. Open-source &amp; self-hostable via GitHub today while queued for Apify Store publication.</p>
+            <code class="endpoint">git clone https://github.com/maudie0308/leadforge-mcp &amp;&amp; npm run start:mcp</code>
+            <ul class="tools">
+              <li><code>enrich_company_domain</code> — Homepage + /contact &amp; /about metadata, emails, phones &amp; socials</li>
+              <li><code>detect_tech_stack</code> — 66 commercial web tech signatures across 6 categories</li>
+              <li><code>extract_contacts_batch</code> — Deduplicated public emails &amp; socials across up to 10 domains</li>
+              <li><code>verify_business_email_domain</code> — Live DNS MX/SPF/DMARC corporate check (zero SMTP probing)</li>
+              <li><code>audit_b2b_conversion_signals</code> — 0–100 B2B commercial readiness score &amp; outbound hooks</li>
+            </ul>
+          </div>
+          <div class="card-actions">
+            <a class="btn btn-primary" href="https://github.com/maudie0308/leadforge-mcp" target="_blank" rel="noopener">Self-Host on GitHub (v1.0.0)</a>
           </div>
         </article>
       </div>
@@ -317,8 +343,8 @@
     <section id="quickstart">
       <div class="sec-head">
         <div>
-          <h2 data-en="Connect All 5 MCP Servers in 10 Seconds (Claude / Cursor / Codex)" data-zh="10 秒一键接入全部 5 大云端 MCP（Claude / Cursor / Codex）">Connect All 5 MCP Servers in 10 Seconds (Claude / Cursor / Codex)</h2>
-          <p data-en="Copy-paste into your MCP client config with a single free or paid Apify API token to unlock all 25 tools immediately." data-zh="只需一个 Apify API Token，复制到任意支持 Streamable HTTP 的 MCP 客户端配置文件即可立即解锁 25 个云端工具。">Copy-paste into your MCP client config with a single free or paid Apify API token to unlock all 25 tools immediately.</p>
+          <h2 data-en="Connect All 5 Live Cloud MCP Servers in 10 Seconds (Claude / Cursor / Codex)" data-zh="10 秒一键接入全部 5 大实时云端 MCP（Claude / Cursor / Codex）">Connect All 5 Live Cloud MCP Servers in 10 Seconds (Claude / Cursor / Codex)</h2>
+          <p data-en="Copy-paste into your MCP client config with a single free or paid Apify API token to unlock all 25 live cloud tools immediately. (Self-host LeadForge locally via GitHub.)" data-zh="只需一个 Apify API Token，复制到任意支持 Streamable HTTP 的 MCP 客户端配置文件即可立即解锁 25 个实时云端工具（LeadForge 可从 GitHub 本地免费部署）。">Copy-paste into your MCP client config with a single free or paid Apify API token to unlock all 25 live cloud tools immediately. (Self-host LeadForge locally via GitHub.)</p>
         </div>
       </div>
       <div class="codebox">
@@ -353,44 +379,83 @@
     <section id="offline">
       <div class="sec-head">
         <div>
-          <h2 data-en="10 Zero-Dependency Offline Chinese Productivity Kits" data-zh="10 款纯本地离线中文生产力与创作者工具矩阵（数据零外传）">10 Zero-Dependency Offline Chinese Productivity Kits</h2>
-          <p data-en="Pure Python 3 stdlib standalone suites &amp; WorkBuddy Skills (9 Paid + 1 Free Auditor). Run 100% locally on Mac &amp; Windows with zero cloud upload and zero monthly fees." data-zh="纯 Python 3 标准库零依赖、一次买断零月费、双击本地运行（9 款付费专业套件 + 1 款免费表格体检钩子），同步适配腾讯 WorkBuddy 技能市场与 Mac/Windows 独立客户交付包。">Pure Python 3 stdlib standalone suites &amp; WorkBuddy Skills (9 Paid + 1 Free Auditor). Run 100% locally on Mac &amp; Windows with zero cloud upload and zero monthly fees.</p>
+          <h2 data-en="15 Live Chinese AI Productivity Kits &amp; Custom Services" data-zh="15 款纯本地离线中文生产力套件与旺季极速定制服务（数据零外传）">15 Live Chinese AI Productivity Kits &amp; Custom Services</h2>
+          <p data-en="10 pure-Python zero-dependency offline suites + 1 ¥9.9 impulse starter bundle + 4 peak-season custom services (PPT design, Excel/VBA automation, Coze/Dify/Feishu workflows &amp; private MCP builds). Zero cloud upload and transparent pricing." data-zh="包含 1 款 9.9 元职场效率破冰体验大礼包、4 项高频定制服务（年终 PPT 美化、Excel/VBA 财务自动化、Coze/Dify 与飞书多维表格搭建、私有化 MCP 定制），以及 10 款纯 Python 3 标准库零依赖本地离线工具套件（同步适配 WorkBuddy 与 Mac/Windows 双击交付）。">10 pure-Python zero-dependency offline suites + 1 ¥9.9 impulse starter bundle + 4 peak-season custom services (PPT design, Excel/VBA automation, Coze/Dify/Feishu workflows &amp; private MCP builds). Zero cloud upload and transparent pricing.</p>
         </div>
       </div>
 
-      <div class="sub-label" data-en="Peak-Season Featured Kits (New v1.0)" data-zh="年底至春招旺季全新爆款（4 款首发）">Peak-Season Featured Kits (New v1.0)</div>
+      <div class="sub-label" data-en="New ¥9.9 Starter Bundle &amp; Peak-Season Custom Services (5)" data-zh="全新 9.9 元破冰体验包与旺季高频定制服务（5 项）">New ¥9.9 Starter Bundle &amp; Peak-Season Custom Services (5)</div>
       <div class="grid-2">
         <article class="card">
           <div>
-            <div class="card-top"><span class="tag tag-rose">NEW · PEAK FINANCE</span><span class="price">¥39.9 / $15</span></div>
+            <div class="card-top"><span class="tag tag-rose">NEW · ¥9.9 STARTER BUNDLE</span><span class="price">¥9.9</span></div>
+            <h3>职场 AI 效率体验大礼包 v1.0 · Starter Productivity Bundle</h3>
+            <p>Honest, ready-to-edit 13-file starter bundle: editable 8-slide 16:9 year-end PPTX + 3-min speech script, 4-sheet formula reimbursement Excel, 30-day content calendar Excel, ATS resume sample + 12-question STAR interview checklist, plus a browser-ready offline KPI calculator &amp; sprint checklist tool.</p>
+          </div>
+        </article>
+        <article class="card">
+          <div>
+            <div class="card-top"><span class="tag tag-gold">CUSTOM SERVICE · PPT</span><span class="price">¥49+</span></div>
+            <h3>2026 年终总结 PPT 排版美化定制代做 · Executive PPT Redesign</h3>
+            <p>1-on-1 executive presentation redesign for year-end reviews, promotions, and department readouts: visual hierarchy cleanup, KPI cards, actual-vs-target charts, STAR achievement slides, 2027 OKR roadmaps, delivered as 16:9 editable PPTX + HD PDF with same-day rush options.</p>
+          </div>
+        </article>
+        <article class="card">
+          <div>
+            <div class="card-top"><span class="tag tag-gold">CUSTOM SERVICE · EXCEL &amp; VBA</span><span class="price">¥29+</span></div>
+            <h3>Excel 复杂公式 / VBA / 财务对账脚本定制 · Spreadsheet &amp; VBA</h3>
+            <p>Custom XLOOKUP/SUMIFS/dynamic array formulas, multi-file VBA/Power Query merging &amp; reconciliation macros, and 100% offline double-click Python data-cleaning scripts built with exact decimal arithmetic for finance &amp; ops teams.</p>
+          </div>
+        </article>
+        <article class="card">
+          <div>
+            <div class="card-top"><span class="tag tag-gold">CUSTOM SERVICE · AI WORKFLOW</span><span class="price">¥99+</span></div>
+            <h3>AI 工作流 Coze / Dify &amp; 飞书多维表格搭建 · Workflow Automation</h3>
+            <p>1–3 day rapid delivery of Coze/Dify RAG bots, Feishu Bitable CRM &amp; e-commerce dashboards, automated group alerts, and PDF/invoice-to-table extraction pipelines with full handoff of configs, prompts, and docs.</p>
+          </div>
+        </article>
+        <article class="card">
+          <div>
+            <div class="card-top"><span class="tag tag-blue">CUSTOM SERVICE · PRIVATE MCP</span><span class="price">$19–$299+ / ¥199+</span></div>
+            <h3>私有化 MCP 服务器与企业源码授权 · Private MCP &amp; Licensing</h3>
+            <p>Custom Apify Actors, private Streamable HTTP MCP servers for Claude/Cursor/Codex, automated Office/PDF/chart pipelines, and commercial source licensing with 24–72h turnaround.</p>
+          </div>
+        </article>
+      </div>
+
+      <div class="sub-label" data-en="Peak-Season Offline Engines (4)" data-zh="年底至春招旺季离线引擎（4 款）">Peak-Season Offline Engines (4)</div>
+      <div class="grid-2">
+        <article class="card">
+          <div>
+            <div class="card-top"><span class="tag tag-rose">PEAK FINANCE</span><span class="price">¥39.9 / $15</span></div>
             <h3>年底电子发票汇总与差旅合规台账 Pro · Invoice Expense Pro</h3>
             <p>Batch-parses CSV (UTF-8/GBK), JSON, and Chinese e-invoice XML (数电发票 XML) folders in 3 seconds. Blocks duplicate invoices, audits customizable hotel/meal/transport caps, validates tax IDs, computes exact Decimal deductible VAT, and exports a 4-sheet formula Excel voucher ledger + printable SVG compliance report.</p>
           </div>
         </article>
         <article class="card">
           <div>
-            <div class="card-top"><span class="tag tag-rose">NEW · CREATOR GROWTH</span><span class="price">¥29.9 / $12</span></div>
+            <div class="card-top"><span class="tag tag-rose">CREATOR GROWTH</span><span class="price">¥29.9 / $12</span></div>
             <h3>小红书/抖音爆款选题与违禁词矩阵复盘工作台 · XHS Viral Workbench</h3>
             <p>Computes engagement rate &amp; save-to-like commercial signals across content pillars, auto-generates a weighted 30-day posting calendar (3-sheet Excel with 100+ dynamic formulas), and scans drafts against a 126-term Chinese ad-law &amp; limit-flow lexicon with compliant rewrites.</p>
           </div>
         </article>
         <article class="card">
           <div>
-            <div class="card-top"><span class="tag tag-rose">NEW · YEAR-END PEAK</span><span class="price">¥29.9 / $12</span></div>
+            <div class="card-top"><span class="tag tag-rose">YEAR-END PEAK</span><span class="price">¥29.9 / $12</span></div>
             <h3>2026 年终述职 PPTX 生成引擎 Pro · Year-End Review Pro</h3>
             <p>Generates real editable 8-slide 16:9 PowerPoint <code>.pptx</code> decks (3 executive themes, KPI cards, progress charts, STAR achievements, 2027 OKR roadmap), interactive offline HTML slide viewer, and timed 3-minute speech script in 2 seconds.</p>
           </div>
         </article>
         <article class="card">
           <div>
-            <div class="card-top"><span class="tag tag-rose">NEW · SPRING HIRING</span><span class="price">¥19.9 / $9</span></div>
+            <div class="card-top"><span class="tag tag-rose">SPRING HIRING</span><span class="price">¥19.9 / $9</span></div>
             <h3>2027 春招简历 ATS 体检与面试教练 · Resume ATS Coach</h3>
             <p>Natively parses Word <code>.docx</code>, Markdown, and TXT resumes against target JDs, outputs a 0–100 ATS score, bilingual keyword gap audit, weak-verb STAR rewrite templates, and a tailored 12-question mock interview playbook.</p>
           </div>
         </article>
       </div>
 
-      <div class="sub-label" data-en="Core Business, Quant, Creator &amp; Free Utility Kits" data-zh="核心财务量化、内容创作与免费引流套件（6 款）">Core Business, Quant, Creator &amp; Free Utility Kits</div>
+      <div class="sub-label" data-en="Core Business, Quant, Creator &amp; Free Utility Kits (6)" data-zh="核心财务量化、内容创作与免费引流套件（6 款）">Core Business, Quant, Creator &amp; Free Utility Kits (6)</div>
       <div class="grid-2">
         <article class="card">
           <div>
@@ -459,6 +524,7 @@
       <a href="https://apify.com/juicy_attic/dataforge-mcp" target="_blank" rel="noopener">DataForge</a> ·
       <a href="https://apify.com/juicy_attic/seoforge-mcp" target="_blank" rel="noopener">SEOForge</a> ·
       <a href="https://apify.com/juicy_attic/finforge-mcp" target="_blank" rel="noopener">FinForge</a> ·
+      <a href="https://github.com/maudie0308/leadforge-mcp" target="_blank" rel="noopener">LeadForge (OSS)</a> ·
       <a href="https://paypal.me/maxmaudie0308" target="_blank" rel="noopener">PayPal</a>
     </div>
   </footer>
