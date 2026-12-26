@@ -1,0 +1,956 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SubtitleKnife Studio — Free Local Bilingual SRT/ASS/VTT Timeline Workbench | 字幕快刀 · MAX AI Studio</title>
+  <meta name="description" content="100% local zero-upload bilingual subtitle editor: millisecond timeline shift &amp; FPS stretch, dual-track SRT/VTT merge, CPS speed audit, ASS styling &amp; clean script export." />
+  <link rel="canonical" href="https://maudie0308.github.io/max-ai-studio/demos/subtitle-knife/" />
+  <meta property="og:title" content="SubtitleKnife Studio — 100% Local Bilingual SRT/ASS/VTT Workbench | MAX AI Studio" />
+  <meta property="og:description" content="Sync, merge, style bilingual SRT/ASS/VTT subtitles and wash clean spoken scripts 100% locally in your browser with zero cloud upload." />
+  <meta property="og:url" content="https://maudie0308.github.io/max-ai-studio/demos/subtitle-knife/" />
+  <meta property="og:image" content="https://maudie0308.github.io/max-ai-studio/assets/og-cover.png" />
+  <meta property="og:type" content="website" />
+  <style>:root{--bg: #090d16;--surface: #111827;--surface-2: #161f32;--surface-3: #1c2840;--border: #25334d;--border-hi: #344a70;--text: #f1f5f9;--text-2: #cbd5e1;--muted: #8b9bb4;--cyan: #22d3ee;--cyan-strong: #06b6d4;--amber: #f59e0b;--amber-soft: #fcd34d;--green: #10b981;--red: #f43f5e;--font-ui: "PingFang SC", -apple-system, BlinkMacSystemFont, "Microsoft YaHei", "Segoe UI", sans-serif;--font-mono: ui-monospace, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace}*{box-sizing:border-box;margin:0;padding:0}html,body{height:100%;background:var(--bg);color:var(--text);font-family:var(--font-ui);font-size:13px;line-height:1.45;-webkit-font-smoothing:antialiased}.mono{font-family:var(--font-mono)}.hidden{display:none!important}.app-shell{display:flex;flex-direction:column;height:100vh;overflow:hidden}.topbar{height:52px;padding:0 16px;background:linear-gradient(180deg,#0f172a,#0b1120);border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;gap:12px;flex-shrink:0}.brand{display:flex;align-items:center;gap:10px;min-width:0}.brand-icon{width:32px;height:32px;border-radius:8px;background:linear-gradient(135deg,#0891b2,#22d3ee);color:#06131c;display:flex;align-items:center;justify-content:center;box-shadow:0 0 16px #22d3ee40;flex-shrink:0}.brand-text{display:flex;align-items:baseline;gap:8px;white-space:nowrap}.brand-name{font-size:16px;font-weight:700;letter-spacing:.4px;color:#fff}.brand-sub{font-size:12px;color:var(--muted)}.pill{font-size:11px;padding:3px 9px;border-radius:999px;font-weight:600;white-space:nowrap}.pill-offline{background:#10b98124;color:#34d399;border:1px solid rgba(16,185,129,.32)}.topbar-actions{display:flex;align-items:center;gap:7px;flex-shrink:0}.export-group{display:flex;align-items:center;gap:5px;padding-left:8px;border-left:1px solid var(--border)}.btn{display:inline-flex;align-items:center;justify-content:center;gap:5px;height:31px;padding:0 11px;border-radius:7px;font-size:12px;font-weight:600;font-family:var(--font-ui);border:1px solid transparent;cursor:pointer;transition:all .15s ease;white-space:nowrap;color:var(--text)}.btn:disabled{opacity:.42;cursor:not-allowed}.btn-primary{background:linear-gradient(135deg,#0891b2,#06b6d4);color:#04131c;border-color:#22d3ee73}.btn-primary:hover:not(:disabled){filter:brightness(1.1)}.btn-amber{background:linear-gradient(135deg,#d97706,#f59e0b);color:#160c02;border-color:#fcd34d66}.btn-amber:hover:not(:disabled){filter:brightness(1.08)}.btn-secondary{background:var(--surface-2);border-color:var(--border-hi);color:var(--text)}.btn-secondary:hover:not(:disabled){background:var(--surface-3);border-color:var(--cyan-strong)}.btn-outline{background:transparent;border-color:var(--border-hi);color:var(--text-2)}.btn-outline:hover:not(:disabled){border-color:var(--cyan);color:#fff}.btn-ghost{background:transparent;color:var(--muted)}.btn-ghost:hover:not(:disabled){color:#fff;background:#ffffff0f}.btn-xs{height:25px;padding:0 8px;border-radius:5px;font-size:11px;font-weight:600;font-family:var(--font-ui);background:var(--surface-2);border:1px solid var(--border);color:var(--text-2);cursor:pointer;display:inline-flex;align-items:center;gap:4px;white-space:nowrap}.btn-xs:hover{border-color:var(--cyan);color:#fff}.btn-xs.active{background:#06b6d433;border-color:var(--cyan);color:var(--cyan)}.btn-xs-primary{background:#06b6d438;border-color:#22d3ee80;color:#67e8f9}.btn-xs-primary:hover{background:#06b6d459;color:#fff}.btn-xs-amber{background:#f59e0b2e;border-color:#f59e0b73;color:#fcd34d}.btn-xs-outline{background:transparent;border-color:var(--border-hi);color:var(--cyan)}.input-std,.input-search,.input-xs,.select-xs{background:#0b1220;border:1px solid var(--border);color:var(--text);border-radius:6px;font-family:var(--font-ui);outline:none;transition:border-color .15s}.input-std:focus,.input-search:focus,.input-xs:focus,.select-xs:focus{border-color:var(--cyan)}.input-std{height:32px;padding:0 10px;font-size:12px;width:100%}.input-search{height:27px;padding:0 10px;font-size:12px;width:100%}.input-xs{height:25px;padding:0 6px;font-size:11px;width:66px;text-align:right}.select-xs{height:25px;padding:0 7px;font-size:11px;cursor:pointer}.input-color{width:100%;height:32px;padding:2px;background:#0b1220;border:1px solid var(--border);border-radius:6px;cursor:pointer}.module-nav{height:40px;padding:0 16px;background:#0d1424;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:4px;flex-shrink:0}.nav-tab{height:30px;padding:0 11px;border-radius:6px;border:1px solid transparent;background:transparent;color:var(--muted);font-family:var(--font-ui);font-size:12px;font-weight:600;cursor:pointer;display:inline-flex;align-items:center;gap:6px;white-space:nowrap;transition:all .15s}.nav-tab:hover{color:var(--text);background:#ffffff0a}.nav-tab.active{background:#06b6d429;border-color:#22d3ee6b;color:#e0f2fe}.tab-idx{font-family:var(--font-mono);font-size:10px;color:var(--cyan);opacity:.85}.nav-meta{margin-left:auto;font-size:11px;color:var(--muted);background:#ffffff08;border:1px solid var(--border);padding:3px 9px;border-radius:5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:300px}.workspace{flex:1;min-height:0;padding:12px 14px;overflow:hidden}.tab-panel{display:none;height:100%;min-height:0}.tab-panel.active{display:block}.card{background:var(--surface);border:1px solid var(--border);border-radius:10px;display:flex;flex-direction:column;min-height:0}.pad-card{padding:14px 16px;overflow-y:auto}.card-head{padding:9px 12px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;gap:8px;flex-shrink:0}.card-title{display:flex;align-items:center;gap:7px;font-size:12.5px;font-weight:700;color:#fff}.card-head-lg{margin-bottom:12px}.card-head-lg h3{font-size:14px;font-weight:700;color:#fff;margin-bottom:3px}.card-head-lg p{font-size:12px;color:var(--muted)}.dot{width:8px;height:8px;border-radius:50%;flex-shrink:0}.dot-cyan{background:var(--cyan);box-shadow:0 0 8px var(--cyan)}.dot-amber{background:var(--amber);box-shadow:0 0 8px var(--amber)}.badge-muted{font-size:11px;font-weight:600;padding:2px 7px;border-radius:999px;background:var(--surface-3);color:var(--text-2)}.editor-grid{display:grid;grid-template-columns:minmax(0,1.38fr) minmax(420px,1fr);gap:12px;height:100%;min-height:0}.editor-left{display:flex;flex-direction:column;gap:8px;min-height:0}.editor-right{display:flex;flex-direction:column;gap:10px;min-height:0}.stats-shift-bar{display:flex;align-items:center;justify-content:space-between;gap:8px;background:var(--surface);border:1px solid var(--border);border-radius:9px;padding:7px 10px;flex-wrap:wrap}.kpi-strip{display:flex;align-items:center;gap:8px}.kpi-chip{display:flex;align-items:baseline;gap:5px;padding:3px 8px;background:#0c1322;border:1px solid var(--border);border-radius:6px}.kpi-label{font-size:11px;color:var(--muted)}.kpi-val{font-size:12.5px;color:#fff;font-weight:700}.kpi-warn .kpi-val{color:var(--amber-soft)}.kpi-cyan .kpi-val{color:var(--cyan)}.quick-shift-bar{display:flex;align-items:center;gap:4px}.qs-label{font-size:11px;color:var(--muted);font-weight:600;margin-right:2px}.qs-unit{font-size:11px;color:var(--muted)}.cue-toolbar{display:flex;align-items:center;gap:8px;background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:6px 10px}.search-wrap{flex:1;min-width:140px}.filter-pills{display:flex;gap:3px}.fp{height:25px;padding:0 9px;border-radius:5px;border:1px solid var(--border);background:transparent;color:var(--muted);font-family:var(--font-ui);font-size:11px;font-weight:600;cursor:pointer}.fp.active{background:#06b6d42e;border-color:var(--cyan);color:#e0f2fe}.toolbar-shortcuts{display:flex;gap:5px}.cue-table-wrap{flex:1;min-height:0;overflow-y:auto;background:var(--surface);border:1px solid var(--border);border-radius:10px}.cue-table{width:100%;border-collapse:collapse;table-layout:fixed}.cue-table thead th{position:sticky;top:0;z-index:2;background:#131c2e;color:var(--muted);font-size:11px;font-weight:700;text-align:left;padding:8px;border-bottom:1px solid var(--border)}.col-sel{width:28px;text-align:center!important}.col-id{width:34px;text-align:center!important}.col-time{width:120px}.col-text{width:auto}.col-meta{width:108px}.cue-row{border-bottom:1px solid rgba(37,51,77,.65);transition:background .12s;cursor:pointer}.cue-row:hover{background:#22d3ee0d}.cue-row.active{background:#06b6d421;box-shadow:inset 3px 0 0 var(--cyan)}.cue-row.modified{background:#f59e0b0f}.cue-row.active.modified{background:#06b6d426}.cue-row td{padding:6px 8px;vertical-align:top}.td-sel input[type=checkbox],.col-sel input[type=checkbox]{accent-color:var(--cyan);cursor:pointer;opacity:.78}.td-sel input[type=checkbox]:checked,.col-sel input[type=checkbox]:checked{opacity:1}.td-sel,.td-id{text-align:center;padding-top:9px!important}.td-id{font-family:var(--font-mono);font-size:11px;color:var(--muted);font-weight:600}.time-stack{display:flex;flex-direction:column;gap:3px}.time-input{width:106px;height:22px;padding:0 5px;background:#0a101d;border:1px solid rgba(37,51,77,.85);border-radius:4px;color:#94a3b8;font-family:var(--font-mono);font-size:11px;outline:none}.time-input:focus{border-color:var(--cyan);color:#fff}.time-dur{font-size:10px;color:#64748b;font-family:var(--font-mono)}.cue-text-edit{width:100%;min-height:46px;background:transparent;border:1px solid transparent;border-radius:5px;color:var(--text);font-family:var(--font-ui);font-size:12.5px;line-height:1.48;padding:3px 6px;resize:none;outline:none;overflow:hidden;display:block}.cue-text-edit:hover{border-color:#344a70b3;background:#090d1659}.cue-text-edit:focus{border-color:var(--cyan);background:#0a101d}.bilingual-preview-lines{display:flex;flex-direction:column;gap:2px}.b-cn{color:#f8fafc;font-weight:500;font-size:12.5px}.b-en{color:#fbbf24;opacity:.92;font-size:11.5px}.meta-stack{display:flex;flex-direction:column;gap:4px;align-items:flex-start}.tag{display:inline-block;font-size:10.5px;font-weight:700;padding:1px 6px;border-radius:4px;line-height:1.45;white-space:nowrap}.tag-ok{background:#10b98124;color:#34d399;border:1px solid rgba(16,185,129,.25)}.tag-warn{background:#f59e0b29;color:#fcd34d;border:1px solid rgba(245,158,11,.35)}.tag-danger{background:#f43f5e2e;color:#fda4af;border:1px solid rgba(244,63,94,.4)}.tag-mod{background:#22d3ee26;color:#67e8f9;border:1px solid rgba(34,211,238,.3)}.preview-card{flex-shrink:0}.stage-box{position:relative;width:100%;aspect-ratio:16 / 9;max-height:285px;background:#050810;overflow:hidden;display:flex;align-items:center;justify-content:center}.stage-tall{max-height:330px;border-radius:8px;border:1px solid var(--border)}.stage-video{width:100%;height:100%;object-fit:contain;background:#000}.stage-backdrop{position:absolute;top:0;right:0;bottom:0;left:0;background:radial-gradient(ellipse at 50% 35%,#16243d,#090f1c 62%,#050810);display:flex;flex-direction:column;justify-content:space-between;padding:10px 12px}.stage-cinema-grad{background:radial-gradient(circle at 30% 25%,rgba(6,182,212,.16),transparent 45%),radial-gradient(circle at 75% 35%,rgba(245,158,11,.12),transparent 45%),linear-gradient(180deg,#0d1628,#060a14)}.stage-grid{position:absolute;top:0;right:0;bottom:0;left:0;background-image:linear-gradient(rgba(148,163,184,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(148,163,184,.05) 1px,transparent 1px);background-size:28px 28px;pointer-events:none}.stage-hud-top{position:relative;z-index:2;display:flex;justify-content:space-between;align-items:center}.hud-tag{font-size:10.5px;padding:2px 7px;border-radius:4px;background:#0f172ac7;border:1px solid rgba(56,189,248,.28);color:#7dd3fc}.hud-tc{font-size:11px;padding:2px 7px;border-radius:4px;background:#0f172acc;color:#e2e8f0;border:1px solid rgba(148,163,184,.25)}.stage-center-hint{position:relative;z-index:2;text-align:center;margin:16px auto auto;padding:7px 14px;max-width:88%;border-radius:8px;background:#0f172a8c;border:1px solid rgba(148,163,184,.14)}.hint-title{display:block;font-size:11.5px;color:#94a3b8;font-weight:600}.hint-sub{display:block;font-size:10.5px;color:#64748b;margin-top:2px}.stage-sub-overlay{position:absolute;left:4%;right:4%;bottom:12px;z-index:4;display:flex;flex-direction:column;align-items:center;gap:3px;text-align:center;pointer-events:none}.ass-line-primary,.ass-line-secondary{max-width:96%;white-space:pre-wrap;word-break:break-word;line-height:1.32}.transport-bar{padding:8px 10px;border-top:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;gap:8px;background:#0d1424;border-radius:0 0 10px 10px}.transport-left{display:flex;align-items:center;gap:5px}.transport-right{font-size:11px;color:var(--muted)}.diff-card{flex:1;min-height:0}.diff-actions{display:flex;align-items:center;gap:4px}.diff-body{flex:1;min-height:0;overflow-y:auto;padding:8px 10px;display:flex;flex-direction:column;gap:8px}.diff-empty{color:var(--muted);font-size:12px;padding:20px 10px;text-align:center}.diff-item{background:#0c1322;border:1px solid var(--border);border-radius:7px;padding:7px 9px}.diff-item-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:5px;font-size:11px;color:var(--muted)}.diff-side-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}.diff-pane{background:#090e1a;border:1px solid rgba(37,51,77,.7);border-radius:5px;padding:5px 7px;font-size:11.5px;line-height:1.5;white-space:pre-wrap;word-break:break-word}.diff-pane-label{display:block;font-size:10px;color:var(--muted);margin-bottom:2px;font-weight:700}.diff-del{background:#f43f5e40;color:#fda4af;text-decoration:line-through;border-radius:2px;padding:0 2px}.diff-ins{background:#10b98142;color:#6ee7b7;border-radius:2px;padding:0 2px;font-weight:600}.two-col-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;height:100%;min-height:0}.form-row{margin-bottom:11px}.form-row>label,.fps-grid label,.anchor-fields label,.wrap-controls-grid label,.ass-tuner-grid label,.ai-config-grid label{display:block;font-size:11.5px;font-weight:600;color:var(--text-2);margin-bottom:5px}.radio-row{display:flex;gap:10px;flex-wrap:wrap}.radio-pill{display:inline-flex;align-items:center;gap:6px;padding:6px 10px;background:#0b1220;border:1px solid var(--border);border-radius:6px;cursor:pointer;font-size:12px}.input-action-row{display:flex;gap:8px}.preset-chips{display:flex;align-items:center;flex-wrap:wrap;gap:6px}.chip-label{font-size:11.5px;color:var(--muted)}.divider{height:1px;background:var(--border);margin:16px 0}.fps-grid{display:grid;grid-template-columns:1fr 1fr auto;gap:8px;align-items:end}.anchor-box{background:#0c1322;border:1px solid var(--border);border-radius:8px;padding:10px 12px;margin-bottom:10px}.anchor-title{font-size:12px;font-weight:700;color:var(--cyan);margin-bottom:8px}.anchor-fields{display:grid;grid-template-columns:1fr 1fr;gap:10px}.stretch-preview-box{background:#06b6d41a;border:1px solid rgba(34,211,238,.3);border-radius:7px;padding:9px 12px;font-size:12px;color:#cffafe;margin-bottom:10px}.action-row-end{display:flex;justify-content:flex-end;gap:8px}.action-row-start{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.muted-note{font-size:11.5px;color:var(--muted)}.sub-label{font-size:11.5px;color:var(--text-2);font-weight:600;margin-bottom:6px}.sample-code-list{background:#0a101d;border:1px solid var(--border);border-radius:7px;padding:8px 10px;font-size:11px;line-height:1.6;color:#94a3b8;white-space:pre-wrap}.dual-paste-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.paste-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:6px;font-size:11.5px;font-weight:600;color:var(--text-2)}.code-area{width:100%;background:#0a101d;border:1px solid var(--border);border-radius:7px;color:var(--text);font-family:var(--font-mono);font-size:11.5px;line-height:1.5;padding:8px 10px;resize:vertical;outline:none}.code-area:focus{border-color:var(--cyan)}.merge-controls{display:flex;align-items:center;gap:8px;margin-top:12px;flex-wrap:wrap}.inline-field{display:inline-flex;align-items:center;gap:6px;font-size:12px;color:var(--text-2)}.info-banner{margin-top:10px;padding:8px 12px;border-radius:7px;background:#10b9811f;border:1px solid rgba(16,185,129,.35);color:#6ee7b7;font-size:12px}.op-card-row{display:grid;grid-template-columns:1fr 1.3fr;gap:10px}.op-box{background:#0c1322;border:1px solid var(--border);border-radius:8px;padding:12px}.op-box h4{font-size:13px;color:#fff;margin-bottom:4px}.op-box p{font-size:11.5px;color:var(--muted);margin-bottom:10px}.btn-row{display:flex;gap:6px;flex-wrap:wrap}.wrap-controls-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.check-wrap{grid-column:1 / -1}.checkbox-label{display:inline-flex!important;align-items:center;gap:6px;cursor:pointer;margin-bottom:0!important}.preset-cards{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px}.preset-card{background:#0c1322;border:1px solid var(--border);border-radius:8px;padding:9px 10px;cursor:pointer;text-align:left;transition:all .15s}.preset-card:hover{border-color:var(--cyan-strong)}.preset-card.active{background:#06b6d424;border-color:var(--cyan)}.preset-card-title{font-size:12px;font-weight:700;color:#fff;display:block;margin-bottom:3px}.preset-card-desc{font-size:11px;color:var(--muted);display:block}.ass-tuner-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}.style-preview-nav{display:flex;align-items:center;gap:8px;margin-top:10px}.ai-config-grid{display:grid;grid-template-columns:.7fr 1.15fr 1.15fr;gap:8px}.ai-blocks-list{margin-top:12px;display:flex;flex-direction:column;gap:9px}.ai-block-card{background:#0c1322;border:1px solid var(--border);border-radius:8px;padding:9px 11px}.ai-block-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:6px}.ai-block-title{font-size:12px;font-weight:700;color:#e2e8f0}.ai-block-preview{background:#080d18;border:1px solid rgba(37,51,77,.7);border-radius:5px;padding:6px 8px;font-size:11px;color:#94a3b8;max-height:92px;overflow-y:auto;white-space:pre-wrap}.validation-box{margin-top:10px;padding:10px 12px;border-radius:7px;background:#0c1322;border:1px solid var(--border);font-size:12px;line-height:1.55}.validation-box.ok{background:#10b9811f;border-color:#10b98166;color:#6ee7b7}.validation-box.warn{background:#f59e0b1f;border-color:#f59e0b73;color:#fde68a}.validation-box.err{background:#f43f5e1f;border-color:#f43f5e73;color:#fda4af}.inject-controls{margin-top:12px;display:flex;align-items:flex-end;gap:8px}.inject-mode-wrap{flex:1}.inject-mode-wrap label{display:block;font-size:11.5px;font-weight:600;color:var(--text-2);margin-bottom:5px}.wash-grid{display:grid;grid-template-columns:330px minmax(0,1fr);gap:12px;height:100%;min-height:0}.wash-mode-list{display:flex;flex-direction:column;gap:7px}.wash-mode-btn{text-align:left;padding:9px 11px;border-radius:8px;background:#0c1322;border:1px solid var(--border);color:var(--text);cursor:pointer;font-family:var(--font-ui)}.wash-mode-btn strong{display:block;font-size:12.5px;margin-bottom:2px}.wash-mode-btn span{display:block;font-size:11px;color:var(--muted)}.wash-mode-btn.active{background:#06b6d424;border-color:var(--cyan)}.wash-main{padding:0;overflow:hidden}.wash-textarea{flex:1;width:100%;background:#0a101d;border:none;color:#e2e8f0;font-family:var(--font-ui);font-size:13.5px;line-height:1.75;padding:16px 20px;resize:none;outline:none}.drop-overlay{position:fixed;top:0;right:0;bottom:0;left:0;background:#090d16d6;-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);z-index:90;display:flex;align-items:center;justify-content:center}.drop-box{padding:36px 52px;border-radius:14px;border:2px dashed var(--cyan);background:#111827f2;text-align:center}.drop-title{font-size:18px;font-weight:700;color:#fff;margin-bottom:8px}.drop-sub{font-size:12.5px;color:var(--muted)}.toast-container{position:fixed;bottom:16px;right:16px;z-index:99;display:flex;flex-direction:column;gap:8px;pointer-events:none}.toast{background:#131e33;border:1px solid var(--cyan);color:#f8fafc;padding:9px 14px;border-radius:8px;font-size:12px;font-weight:600;box-shadow:0 10px 28px #00000073}.toast.err{border-color:var(--red);color:#fecdd3}.toast.warn{border-color:var(--amber);color:#fef3c7}::-webkit-scrollbar{width:7px;height:7px}::-webkit-scrollbar-track{background:transparent}::-webkit-scrollbar-thumb{background:#26344d;border-radius:4px}::-webkit-scrollbar-thumb:hover{background:#384e73}
+</style>
+  <style>body{display:flex;flex-direction:column;height:100vh;overflow:hidden}.app-shell{flex:1;min-height:0;height:auto!important}.max-demo-bar{flex-shrink:0;background:linear-gradient(90deg,#0b1020 0%,#172554 55%,#064e3b 100%);border-bottom:1px solid rgba(56,189,248,.32);color:#e2e8f0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;font-size:12px;line-height:1.4;padding:5px 14px;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;z-index:60;position:relative}.max-demo-left,.max-demo-right{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.max-demo-home{color:#fff;font-weight:750;text-decoration:none;display:inline-flex;align-items:center;gap:5px;padding:2px 9px;border-radius:6px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.16)}.max-demo-home:hover{background:rgba(255,255,255,.18)}.max-demo-badge{background:rgba(16,185,129,.18);border:1px solid rgba(52,211,153,.4);color:#6ee7b7;font-weight:700;padding:2px 8px;border-radius:999px;font-size:11px;white-space:nowrap}.max-demo-copy{color:#cbd5e1;font-size:12px}.max-demo-link{color:#e2e8f0;text-decoration:none;font-weight:650;padding:2px 9px;border-radius:6px;border:1px solid rgba(148,163,184,.28);background:rgba(15,23,42,.65);white-space:nowrap;transition:.15s}.max-demo-link:hover{border-color:#38bdf8;color:#fff}.max-demo-cta{background:linear-gradient(135deg,#059669,#10b981);border-color:transparent;color:#022c22;font-weight:800}.max-demo-cta:hover{filter:brightness(1.08);color:#022c22}.max-demo-cyan{background:linear-gradient(135deg,#0284c7,#38bdf8);border-color:transparent;color:#082f49;font-weight:800}.max-demo-cyan:hover{filter:brightness(1.08);color:#082f49}.max-demo-gold{background:linear-gradient(135deg,#f59e0b,#fbbf24);border-color:transparent;color:#1c1917;font-weight:800}.max-demo-gold:hover{filter:brightness(1.06);color:#1c1917}.max-demo-lic{color:#94a3b8;text-decoration:underline;font-size:11.5px;white-space:nowrap}.max-demo-lic:hover{color:#e2e8f0}</style>
+</head>
+<body>
+  <div id="max-studio-banner" class="max-demo-bar" role="region" aria-label="MAX AI Studio">
+    <div class="max-demo-left">
+      <a class="max-demo-home" href="https://maudie0308.github.io/max-ai-studio/">← MAX AI Studio</a>
+      <span class="max-demo-badge">FREE LOCAL DEMO · 零上传</span>
+      <span class="max-demo-copy">Automate AI Agent workflows with 5 Live Apify Cloud MCPs (25 tools):</span>
+    </div>
+    <div class="max-demo-right">
+      <a class="max-demo-link max-demo-cta" href="https://maudie0308.github.io/max-ai-studio/#mcp">5 Live Apify MCPs →</a>
+      <a class="max-demo-link" href="https://maudie0308.github.io/max-ai-studio/#desktop-kits">Offline Pro Kits</a>
+      <a class="max-demo-link max-demo-gold" href="https://paypal.me/maxmaudie0308" target="_blank" rel="noopener">Pro Kit / PayPal</a>
+      <a class="max-demo-lic" href="./THIRD_PARTY_LICENSES.txt" target="_blank" rel="noopener">Licenses</a>
+    </div>
+  </div>
+  <div id="app" class="app-shell">
+    <!-- Top Studio Header -->
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-icon" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="2" y="4" width="20" height="16" rx="2.5"></rect>
+            <path d="M6 12h7"></path>
+            <path d="M6 16h12"></path>
+            <path d="M16 8l2 2-2 2"></path>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <span class="brand-name">字幕快刀</span>
+          <span class="brand-sub">双语 SRT / ASS / VTT 离线精修工作台</span>
+        </div>
+        <span class="pill pill-offline">100% 纯本地离线 · 零上传</span>
+      </div>
+
+      <div class="topbar-actions">
+        <label class="btn btn-secondary" title="支持拖入或选择 .srt / .vtt / .ass 文件（自动识别 UTF-8 与 GBK 编码）">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+          导入字幕
+          <input type="file" id="input-sub-file" accept=".srt,.vtt,.ass,.ssa,.txt" hidden>
+        </label>
+        <label class="btn btn-secondary" title="加载本地 MP4/WebM/MP3/WAV/M4A 音视频，点击字幕即刻精准跳转">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+          加载音视频
+          <input type="file" id="input-media-file" accept="video/*,audio/*" hidden>
+        </label>
+        <button id="btn-undo" class="btn btn-ghost" disabled title="撤销上一步批量修改">撤销</button>
+        <button id="btn-load-demo" class="btn btn-ghost" title="重置为内置双语播客示例">重置示例</button>
+        <div class="export-group">
+          <button id="btn-export-srt" class="btn btn-outline" title="导出标准 SRT">SRT</button>
+          <button id="btn-export-vtt" class="btn btn-outline" title="导出标准 WebVTT">VTT</button>
+          <button id="btn-export-ass" class="btn btn-amber" title="导出影视级双语 ASS 特效样式字幕">导出 ASS</button>
+          <button id="btn-export-zip" class="btn btn-primary" title="一键打包导出 SRT + VTT + ASS + 拆分单语 + 口播稿 ZIP">打包 ZIP</button>
+        </div>
+      </div>
+    </header>
+
+    <!-- 6-Module Navigation Strip -->
+    <nav class="module-nav" role="tablist" aria-label="功能模块导航">
+      <button class="nav-tab active" data-tab="editor" role="tab" aria-selected="true">
+        <span class="tab-idx">01</span>
+        <span>校对与 Diff</span>
+      </button>
+      <button class="nav-tab" data-tab="timeline" role="tab" aria-selected="false">
+        <span class="tab-idx">02</span>
+        <span>时间轴平移与变速</span>
+      </button>
+      <button class="nav-tab" data-tab="bilingual" role="tab" aria-selected="false">
+        <span class="tab-idx">03</span>
+        <span>双语合并 / 拆分</span>
+      </button>
+      <button class="nav-tab" data-tab="style" role="tab" aria-selected="false">
+        <span class="tab-idx">04</span>
+        <span>智能断行与 ASS 样式</span>
+      </button>
+      <button class="nav-tab" data-tab="ai" role="tab" aria-selected="false">
+        <span class="tab-idx">05</span>
+        <span>AI 翻译分块与回填</span>
+      </button>
+      <button class="nav-tab" data-tab="wash" role="tab" aria-selected="false">
+        <span class="tab-idx">06</span>
+        <span>口播稿与播客洗稿</span>
+      </button>
+      <div class="nav-meta" id="file-meta-badge">示例：01_科技播客_中英双语示例.srt · UTF-8</div>
+    </nav>
+
+    <!-- Main Content Viewport -->
+    <main class="workspace">
+      <!-- ==================== MODULE 1: EDITOR + LIVE ASS/VIDEO + DIFF ==================== -->
+      <section class="tab-panel active" id="panel-editor">
+        <div class="editor-grid">
+          <!-- Left: KPI + Quick Shift + Search + Bilingual Cue Table -->
+          <div class="editor-left">
+            <!-- Compact Metrics & Quick Shift Strip -->
+            <div class="stats-shift-bar">
+              <div class="kpi-strip">
+                <div class="kpi-chip">
+                  <span class="kpi-label">总句数</span>
+                  <strong class="kpi-val" id="stat-total">0</strong>
+                </div>
+                <div class="kpi-chip">
+                  <span class="kpi-label">总时长</span>
+                  <strong class="kpi-val mono" id="stat-duration">00:00</strong>
+                </div>
+                <div class="kpi-chip">
+                  <span class="kpi-label">平均语速</span>
+                  <strong class="kpi-val" id="stat-cps">0.0 字/秒</strong>
+                </div>
+                <div class="kpi-chip kpi-warn">
+                  <span class="kpi-label">待修告警</span>
+                  <strong class="kpi-val" id="stat-warnings">0</strong>
+                </div>
+                <div class="kpi-chip kpi-cyan">
+                  <span class="kpi-label">已修订</span>
+                  <strong class="kpi-val" id="stat-modified">0</strong>
+                </div>
+              </div>
+
+              <!-- Inline Quick Timeline Shift Controls -->
+              <div class="quick-shift-bar" title="毫秒级快速整体平移当前时间轴">
+                <span class="qs-label">快捷平移</span>
+                <button class="btn-xs" data-quick-shift="-500">-500ms</button>
+                <button class="btn-xs" data-quick-shift="-100">-100ms</button>
+                <input type="number" id="quick-shift-input" class="input-xs mono" value="500" step="50" aria-label="平移毫秒数">
+                <span class="qs-unit">ms</span>
+                <button id="btn-quick-shift-apply" class="btn-xs btn-xs-primary">平移</button>
+                <button class="btn-xs" data-quick-shift="500">+500ms</button>
+              </div>
+            </div>
+
+            <!-- Filter & Quick Operations Toolbar -->
+            <div class="cue-toolbar">
+              <div class="search-wrap">
+                <input type="text" id="cue-search" class="input-search" placeholder="搜索中英字幕关键词或编号...">
+              </div>
+              <div class="filter-pills" id="cue-filter-group">
+                <button class="fp active" data-filter="all">全部</button>
+                <button class="fp" data-filter="warn">仅告警</button>
+                <button class="fp" data-filter="modified">仅已修改</button>
+              </div>
+              <div class="toolbar-shortcuts">
+                <button id="btn-quick-swap" class="btn-xs" title="一键上下互换中英顺序">上下互换</button>
+                <button id="btn-quick-wrap" class="btn-xs" title="按默认 18 字智能中文标点断行">一键断行</button>
+                <button id="btn-add-cue" class="btn-xs btn-xs-outline">+ 新增句</button>
+              </div>
+            </div>
+
+            <!-- Cue List Table -->
+            <div class="cue-table-wrap">
+              <table class="cue-table">
+                <thead>
+                  <tr>
+                    <th class="col-sel"><input type="checkbox" id="chk-select-all" title="全选/取消勾选"></th>
+                    <th class="col-id">#</th>
+                    <th class="col-time">时间码（起 / 止）</th>
+                    <th class="col-text">双语字幕内容（直接在线编辑，点击行联动预览）</th>
+                    <th class="col-meta">语速与质检</th>
+                  </tr>
+                </thead>
+                <tbody id="cue-tbody"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- Right: Live Video/Audio + Cinema ASS Preview + jsdiff Diff Panel -->
+          <div class="editor-right">
+            <!-- Cinema Preview & Local Media Player -->
+            <div class="card preview-card">
+              <div class="card-head">
+                <div class="card-title">
+                  <span class="dot dot-cyan"></span>
+                  <span>本地视频联动 &amp; 影视 ASS 实时预览</span>
+                </div>
+                <select id="preview-preset-select" class="select-xs" aria-label="快速切换 ASS 预览预设"></select>
+              </div>
+
+              <div class="stage-box" id="cinema-stage">
+                <video id="media-video" class="stage-video hidden" playsinline></video>
+                <audio id="media-audio" class="hidden"></audio>
+
+                <!-- Sleek cinema stage backdrop when no video is loaded -->
+                <div id="stage-placeholder" class="stage-backdrop">
+                  <div class="stage-grid"></div>
+                  <div class="stage-hud-top">
+                    <span class="hud-tag">1920×1080 · ASS 实时渲染台</span>
+                    <span class="hud-tc mono" id="stage-timecode">00:00:01,200</span>
+                  </div>
+                  <div class="stage-center-hint" id="stage-audio-banner">
+                    <span class="hint-title">当前未加载视频 · 已启用 16:9 影视 ASS 实时渲染屏</span>
+                    <span class="hint-sub">点击「加载音视频」或拖入 MP4/MP3，点选左侧字幕即刻精准跳转</span>
+                  </div>
+                </div>
+
+                <!-- Live Styled Subtitle Overlay -->
+                <div id="stage-subtitle-overlay" class="stage-sub-overlay"></div>
+              </div>
+
+              <!-- Media Transport Controls -->
+              <div class="transport-bar">
+                <div class="transport-left">
+                  <button id="btn-play-toggle" class="btn-xs btn-xs-primary" title="播放/暂停（或模拟逐句试看）">播放预览</button>
+                  <button id="btn-prev-cue" class="btn-xs" title="上一句">上一句</button>
+                  <button id="btn-next-cue" class="btn-xs" title="下一句">下一句</button>
+                  <select id="playback-rate" class="select-xs" title="倍速播放">
+                    <option value="0.75">0.75x</option>
+                    <option value="1" selected>1.0x</option>
+                    <option value="1.25">1.25x</option>
+                    <option value="1.5">1.5x</option>
+                  </select>
+                </div>
+                <div class="transport-right mono" id="media-status-label">就绪 · 点击字幕行跳转</div>
+              </div>
+            </div>
+
+            <!-- Live jsdiff (BSD-3-Clause) Proofreading Diff Card -->
+            <div class="card diff-card">
+              <div class="card-head">
+                <div class="card-title">
+                  <span class="dot dot-amber"></span>
+                  <span>逐字校对 Diff 对比</span>
+                  <span class="badge-muted" id="diff-summary-badge">0 处差异</span>
+                </div>
+                <div class="diff-actions">
+                  <button class="btn-xs active" id="btn-diff-side">并排</button>
+                  <button class="btn-xs" id="btn-diff-inline">行内</button>
+                  <button class="btn-xs" id="btn-diff-reset" title="恢复全部字幕为原始基准稿">还原原稿</button>
+                  <button class="btn-xs" id="btn-diff-rebase" title="将当前版本设为新的对比基准">设为基准</button>
+                </div>
+              </div>
+              <div id="diff-container" class="diff-body"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== MODULE 2: TIMELINE SHIFT & DRIFT STRETCH ==================== -->
+      <section class="tab-panel" id="panel-timeline">
+        <div class="two-col-grid">
+          <!-- Card 2A: Millisecond Shift -->
+          <div class="card pad-card">
+            <div class="card-head-lg">
+              <h3>毫秒级时间轴整体 / 局部平移</h3>
+              <p>解决全片字幕统一偏快或偏慢（正数延后，负数提前）。支持针对全部字幕或左侧勾选的部分字幕精准平移。</p>
+            </div>
+
+            <div class="form-row">
+              <label>平移范围</label>
+              <div class="radio-row">
+                <label class="radio-pill"><input type="radio" name="shift-scope" value="all" checked> 全部字幕（<span id="tl-all-count">0</span> 句）</label>
+                <label class="radio-pill"><input type="radio" name="shift-scope" value="selected"> 仅已勾选字幕（<span id="tl-sel-count">0</span> 句）</label>
+              </div>
+            </div>
+
+            <div class="form-row">
+              <label for="tl-shift-ms">自定义平移量（毫秒 ms）</label>
+              <div class="input-action-row">
+                <input type="number" id="tl-shift-ms" class="input-std mono" value="1250" step="50">
+                <button id="btn-tl-shift-apply" class="btn btn-primary">立即执行平移</button>
+              </div>
+            </div>
+
+            <div class="preset-chips">
+              <span class="chip-label">常用快捷档：</span>
+              <button class="btn-xs" data-tl-preset="-2000">-2.0s</button>
+              <button class="btn-xs" data-tl-preset="-800">-800ms</button>
+              <button class="btn-xs" data-tl-preset="-300">-300ms</button>
+              <button class="btn-xs" data-tl-preset="300">+300ms</button>
+              <button class="btn-xs" data-tl-preset="800">+800ms</button>
+              <button class="btn-xs" data-tl-preset="1250">+1250ms</button>
+              <button class="btn-xs" data-tl-preset="2000">+2.0s</button>
+            </div>
+
+            <div class="divider"></div>
+
+            <div class="card-head-lg">
+              <h3>帧率转换与时间轴重叠一键修复</h3>
+              <p>不同片源帧率（如电影 23.976fps 与 PAL 25fps）会导致越往后越不同步，一键按比例换算。</p>
+            </div>
+
+            <div class="fps-grid">
+              <div>
+                <label for="fps-from">原字幕帧率 (FPS)</label>
+                <input type="number" id="fps-from" class="input-std mono" value="23.976" step="0.001">
+              </div>
+              <div>
+                <label for="fps-to">目标视频帧率 (FPS)</label>
+                <input type="number" id="fps-to" class="input-std mono" value="25.000" step="0.001">
+              </div>
+              <div class="fps-btn-wrap">
+                <button id="btn-fps-apply" class="btn btn-secondary">帧率变速换算</button>
+              </div>
+            </div>
+
+            <div class="preset-chips" style="margin-top:10px;">
+              <button class="btn-xs" data-fps-pair="23.976,25">23.976 → 25</button>
+              <button class="btn-xs" data-fps-pair="25,23.976">25 → 23.976</button>
+              <button class="btn-xs" data-fps-pair="23.976,24">23.976 → 24</button>
+              <button class="btn-xs" data-fps-pair="29.97,25">29.97 → 25</button>
+              <button id="btn-fix-overlaps" class="btn-xs btn-xs-amber">修复全部时间轴重叠（保留 40ms 间隔）</button>
+            </div>
+          </div>
+
+          <!-- Card 2B: 2-Point Anchor Linear Drift Stretch -->
+          <div class="card pad-card">
+            <div class="card-head-lg">
+              <h3>双锚点线性变速拉伸（拯救渐进式音画漂移）</h3>
+              <p>只需确认片头第 1 句与片尾最后 1 句在视频中的真实出现时间，算法按线性仿射方程自动重算中间全部时间轴。</p>
+            </div>
+
+            <div class="anchor-box">
+              <div class="anchor-title">锚点 1（片头参考句）</div>
+              <div class="anchor-fields">
+                <div>
+                  <label for="anchor-orig-1">当前字幕时间</label>
+                  <input type="text" id="anchor-orig-1" class="input-std mono" value="00:00:01,200">
+                </div>
+                <div>
+                  <label for="anchor-target-1">视频实际出现时间</label>
+                  <input type="text" id="anchor-target-1" class="input-std mono" value="00:00:01,500">
+                </div>
+              </div>
+            </div>
+
+            <div class="anchor-box">
+              <div class="anchor-title">锚点 2（片尾参考句）</div>
+              <div class="anchor-fields">
+                <div>
+                  <label for="anchor-orig-2">当前字幕时间</label>
+                  <input type="text" id="anchor-orig-2" class="input-std mono" value="00:01:24,000">
+                </div>
+                <div>
+                  <label for="anchor-target-2">视频实际出现时间</label>
+                  <input type="text" id="anchor-target-2" class="input-std mono" value="00:01:28,200">
+                </div>
+              </div>
+            </div>
+
+            <div class="stretch-preview-box" id="stretch-calc-preview">
+              计算预览：变速系数 <strong>1.0471x</strong> · 零点偏移 <strong>+243ms</strong>
+            </div>
+
+            <div class="action-row-end">
+              <button id="btn-fill-anchors" class="btn btn-secondary">自动填入首尾句时间</button>
+              <button id="btn-stretch-apply" class="btn btn-primary">应用双锚点线性拉伸</button>
+            </div>
+
+            <div class="divider"></div>
+            <div class="mini-timeline-preview">
+              <div class="sub-label">当前时间轴首尾抽样预览（实时随修改更新）</div>
+              <div id="tl-sample-list" class="sample-code-list mono"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== MODULE 3: BILINGUAL MERGE / SPLIT / SWAP ==================== -->
+      <section class="tab-panel" id="panel-bilingual">
+        <div class="two-col-grid">
+          <!-- Card 3A: Merge CN + EN -->
+          <div class="card pad-card">
+            <div class="card-head-lg">
+              <h3>独立中英双轨按时间戳重叠度智能合并</h3>
+              <p>分别导入或粘贴中文轨与英文轨 SRT/VTT/ASS，即使两条轨起止时间存在几百毫秒偏差，也能按最大重叠度精准配对合并。</p>
+            </div>
+
+            <div class="dual-paste-grid">
+              <div class="paste-col">
+                <div class="paste-head">
+                  <span>主轨（上行，如中文 SRT）</span>
+                  <label class="btn-xs">导入文件<input type="file" id="input-merge-top" accept=".srt,.vtt,.ass,.txt" hidden></label>
+                </div>
+                <textarea id="merge-top-text" class="code-area" rows="9" placeholder="粘贴或导入上行主轨字幕..."></textarea>
+              </div>
+              <div class="paste-col">
+                <div class="paste-head">
+                  <span>副轨（下行，如英文 SRT）</span>
+                  <label class="btn-xs">导入文件<input type="file" id="input-merge-bottom" accept=".srt,.vtt,.ass,.txt" hidden></label>
+                </div>
+                <textarea id="merge-bottom-text" class="code-area" rows="9" placeholder="粘贴或导入下行副轨字幕..."></textarea>
+              </div>
+            </div>
+
+            <div class="merge-controls">
+              <label class="inline-field">
+                最大匹配容差(ms)
+                <input type="number" id="merge-tolerance" class="input-xs mono" value="600" min="0" max="5000" step="100">
+              </label>
+              <button id="btn-load-merge-demo" class="btn btn-ghost">载入合并示例双轨</button>
+              <button id="btn-run-merge" class="btn btn-primary">智能合并并载入工作台</button>
+            </div>
+            <div id="merge-result-banner" class="info-banner hidden"></div>
+          </div>
+
+          <!-- Card 3B: Split & Swap -->
+          <div class="card pad-card">
+            <div class="card-head-lg">
+              <h3>当前双语字幕一键拆分与上下互换</h3>
+              <p>智能识别中文与英文行，支持一键互换“上中下英 / 上英下中”，或无损拆分为独立纯中文 SRT 与纯英文 SRT 分别下载。</p>
+            </div>
+
+            <div class="op-card-row">
+              <div class="op-box">
+                <h4>双语上下顺序一键互换</h4>
+                <p>将当前工作台所有双语字幕快速切换为「上英下中」或「上中下英」。</p>
+                <button id="btn-bilingual-swap" class="btn btn-amber">立即上下互换</button>
+              </div>
+              <div class="op-box">
+                <h4>无损拆分独立中英单轨</h4>
+                <p>自动分离中文轨与英文轨，支持单独导出或打包成双轨 ZIP 归档。</p>
+                <div class="btn-row">
+                  <button id="btn-split-preview" class="btn btn-primary">执行拆分预览</button>
+                  <button id="btn-split-dl-cn" class="btn btn-secondary">下载纯中文 SRT</button>
+                  <button id="btn-split-dl-en" class="btn btn-secondary">下载纯英文 SRT</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="dual-paste-grid" style="margin-top:14px;">
+              <div class="paste-col">
+                <div class="paste-head">
+                  <span>拆分结果 · 纯中文轨（<span id="split-cn-count">0</span> 句）</span>
+                </div>
+                <textarea id="split-cn-preview" class="code-area" rows="8" readonly></textarea>
+              </div>
+              <div class="paste-col">
+                <div class="paste-head">
+                  <span>拆分结果 · 纯英文轨（<span id="split-en-count">0</span> 句）</span>
+                </div>
+                <textarea id="split-en-preview" class="code-area" rows="8" readonly></textarea>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== MODULE 4: SMART WRAP & CINEMA ASS STYLE ==================== -->
+      <section class="tab-panel" id="panel-style">
+        <div class="two-col-grid">
+          <!-- Card 4A: Smart Chinese Wrap & ASS Parameter Tuner -->
+          <div class="card pad-card">
+            <div class="card-head-lg">
+              <h3>中文长句标点智能断行引擎</h3>
+              <p>按单行最大字数结合中文标点与视觉平衡自动折行，避免单字孤行与标点出现在行首。</p>
+            </div>
+
+            <div class="wrap-controls-grid">
+              <div>
+                <label for="wrap-max-cjk">中文单行最大字数</label>
+                <input type="number" id="wrap-max-cjk" class="input-std mono" value="18" min="8" max="40">
+              </div>
+              <div>
+                <label for="wrap-max-latin">英文单行最大字符数</label>
+                <input type="number" id="wrap-max-latin" class="input-std mono" value="44" min="20" max="80">
+              </div>
+              <div class="check-wrap">
+                <label class="checkbox-label">
+                  <input type="checkbox" id="wrap-strip-punct"> 去除折行末尾逗号/句号（影视规范）
+                </label>
+              </div>
+            </div>
+            <div class="action-row-start" style="margin-top:12px;">
+              <button id="btn-apply-smart-wrap" class="btn btn-primary">一键对全部字幕执行智能断行</button>
+              <span class="muted-note" id="wrap-status-note">提示：断行操作可随时点击顶部「撤销」恢复</span>
+            </div>
+
+            <div class="divider"></div>
+
+            <div class="card-head-lg">
+              <h3>影视级双语 ASS 特效样式定制</h3>
+              <p>选择内置影视预设或微调字号、颜色与描边，右侧实时所见即所得，导出后可直接拖入剪辑软件或播放器。</p>
+            </div>
+
+            <div class="preset-cards" id="ass-preset-grid"></div>
+
+            <div class="ass-tuner-grid">
+              <div>
+                <label for="ass-primary-size">主轨字号 (1080p)</label>
+                <input type="number" id="ass-primary-size" class="input-std mono" value="62" min="24" max="96">
+              </div>
+              <div>
+                <label for="ass-secondary-size">副轨字号 (1080p)</label>
+                <input type="number" id="ass-secondary-size" class="input-std mono" value="38" min="18" max="72">
+              </div>
+              <div>
+                <label for="ass-primary-color">主轨字体颜色</label>
+                <input type="color" id="ass-primary-color" class="input-color" value="#FFFFFF">
+              </div>
+              <div>
+                <label for="ass-secondary-color">副轨字体颜色</label>
+                <input type="color" id="ass-secondary-color" class="input-color" value="#FFCC66">
+              </div>
+              <div>
+                <label for="ass-outline">描边粗细</label>
+                <input type="number" id="ass-outline" class="input-std mono" value="3" min="0" max="14" step="0.5">
+              </div>
+              <div>
+                <label for="ass-marginv">底边距 MarginV</label>
+                <input type="number" id="ass-marginv" class="input-std mono" value="64" min="10" max="240">
+              </div>
+            </div>
+          </div>
+
+          <!-- Card 4B: Large Live 16:9 ASS Preview & Generated Code Inspector -->
+          <div class="card pad-card">
+            <div class="card-head-lg">
+              <h3>16:9 影视画面实时预览 &amp; ASS 脚本源码</h3>
+              <p>切换下方任意示例句实时核对排版视觉层级，支持一键导出 `.ass`、`.srt`、`.vtt` 或全套 `.zip`。</p>
+            </div>
+
+            <div class="stage-box stage-tall">
+              <div class="stage-backdrop stage-cinema-grad">
+                <div class="stage-grid"></div>
+                <div class="stage-hud-top">
+                  <span class="hud-tag">PlayRes 1920×1080 · ScaledBorderAndShadow</span>
+                  <span class="hud-tc mono" id="style-stage-tc">00:00:01.20</span>
+                </div>
+              </div>
+              <div id="style-subtitle-overlay" class="stage-sub-overlay"></div>
+            </div>
+
+            <div class="style-preview-nav">
+              <button id="btn-style-prev" class="btn-xs">上一句预览</button>
+              <span class="mono muted-note" id="style-cue-indicator">第 1 / 18 句</span>
+              <button id="btn-style-next" class="btn-xs">下一句预览</button>
+              <button id="btn-style-export-ass" class="btn btn-amber" style="margin-left:auto;">导出当前样式 .ASS</button>
+            </div>
+
+            <div style="margin-top:12px;">
+              <div class="paste-head"><span>实时生成的 ASS 源码片段（前 24 行预览）</span></div>
+              <textarea id="ass-code-preview" class="code-area mono" rows="11" readonly></textarea>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== MODULE 5: ZERO-API-KEY AI TRANSLATION CHUNKER ==================== -->
+      <section class="tab-panel" id="panel-ai">
+        <div class="two-col-grid">
+          <!-- Card 5A: Smart Numbered Chunker -->
+          <div class="card pad-card">
+            <div class="card-head-lg">
+              <h3>第 1 步：零 API Key 防串行分块器</h3>
+              <p>无需购买付费 API！自动将数百句字幕切成带 `[0001]` 编号与防串行提示词的批次，一键复制粘贴给任意免费网页大模型翻译。</p>
+            </div>
+
+            <div class="ai-config-grid">
+              <div>
+                <label for="ai-chunk-size">每批句数</label>
+                <input type="number" id="ai-chunk-size" class="input-std mono" value="50" min="5" max="200">
+              </div>
+              <div>
+                <label for="ai-source-track">提取源轨</label>
+                <select id="ai-source-track" class="input-std">
+                  <option value="en">仅提取英文轨（适合英译中）</option>
+                  <option value="cn">仅提取中文轨（适合中译英 / 润色）</option>
+                  <option value="all">全部正文</option>
+                </select>
+              </div>
+              <div>
+                <label for="ai-direction">任务模板</label>
+                <select id="ai-direction" class="input-std">
+                  <option value="en2zh">英译中（影视口语化）</option>
+                  <option value="zh2en">中译英（地道自然）</option>
+                  <option value="polish_zh">中文去口癖精修润色</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-row" style="margin-top:10px;">
+              <label for="ai-glossary">可选专有名词术语表（每行一条，如 Timeline=时间轴）</label>
+              <input type="text" id="ai-glossary" class="input-std" placeholder="例如：CPS=每秒阅读字数；ASS=特效字幕格式；Workflow=工作流">
+            </div>
+
+            <div class="action-row-start" style="margin-top:10px;">
+              <button id="btn-ai-generate" class="btn btn-primary">生成防串行翻译分块</button>
+              <span class="muted-note" id="ai-blocks-summary">当前共 1 批</span>
+            </div>
+
+            <div id="ai-blocks-list" class="ai-blocks-list"></div>
+          </div>
+
+          <!-- Card 5B: 100% Index Validator & Injector -->
+          <div class="card pad-card">
+            <div class="card-head-lg">
+              <h3>第 2 步：100% 编号对齐校验与一键回填</h3>
+              <p>将网页大模型返回的 `[0001] ...` 译文粘贴到下方，系统自动校验缺号、重号与越界编号，确认无误后一键注入双语时间轴。</p>
+            </div>
+
+            <div class="paste-head">
+              <span>粘贴模型翻译输出（支持单批回填或全批合并粘贴）</span>
+              <button id="btn-ai-fill-sample" class="btn-xs">填入 5 句模拟译文试测</button>
+            </div>
+            <textarea id="ai-paste-input" class="code-area mono" rows="12" placeholder="[0001] 第一句译文...&#10;[0002] 第二句译文..."></textarea>
+
+            <div id="ai-validation-report" class="validation-box">
+              等待粘贴译文进行编号对齐校验...
+            </div>
+
+            <div class="inject-controls">
+              <div class="inject-mode-wrap">
+                <label for="ai-inject-mode">回填方式</label>
+                <select id="ai-inject-mode" class="input-std">
+                  <option value="replace">直接替换为译文（适合校对/润色）</option>
+                  <option value="prepend_above">译文置顶 + 原轨在下（合成上中下英双语）</option>
+                  <option value="append_below">原轨置顶 + 译文在下（合成上英下中双语）</option>
+                </select>
+              </div>
+              <button id="btn-ai-validate" class="btn btn-secondary">校验编号</button>
+              <button id="btn-ai-inject" class="btn btn-primary" disabled>精准回填到时间轴</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== MODULE 6: SUBTITLE WASH TO SCRIPT / NOTES / ARTICLE ==================== -->
+      <section class="tab-panel" id="panel-wash">
+        <div class="wash-grid">
+          <div class="card pad-card wash-sidebar">
+            <div class="card-head-lg">
+              <h3>字幕一键洗稿配置</h3>
+              <p>去除冗余时间码，智能合并零散断句，将一条视频字幕秒变可发布的口播稿、播客笔记或干货文章。</p>
+            </div>
+
+            <div class="form-row">
+              <label>洗稿输出形态</label>
+              <div class="wash-mode-list" id="wash-mode-group">
+                <button class="wash-mode-btn active" data-wash-mode="script">
+                  <strong>纯文本口播稿</strong>
+                  <span>去时间码、按停顿智能分段，流畅可读</span>
+                </button>
+                <button class="wash-mode-btn" data-wash-mode="podcast_notes">
+                  <strong>带时间戳播客笔记</strong>
+                  <span>自动生成 [MM:SS] 章节目录与逐段要点</span>
+                </button>
+                <button class="wash-mode-btn" data-wash-mode="article">
+                  <strong>结构化干货笔记文章</strong>
+                  <span>含核心速览、编号小节与高光金句摘录</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="form-row">
+              <label for="wash-lang">提取语言轨</label>
+              <select id="wash-lang" class="input-std">
+                <option value="cn">仅提取中文轨</option>
+                <option value="en">仅提取英文轨</option>
+                <option value="both">中英双语对照</option>
+              </select>
+            </div>
+
+            <div class="form-row">
+              <label for="wash-title">文稿标题</label>
+              <input type="text" id="wash-title" class="input-std" value="独立创作者离线效率工作流精要">
+            </div>
+
+            <div class="form-row">
+              <label for="wash-interval">章节时间戳聚合间隔（秒）</label>
+              <input type="number" id="wash-interval" class="input-std mono" value="25" min="10" max="300" step="5">
+            </div>
+
+            <button id="btn-wash-run" class="btn btn-primary" style="width:100%;margin-top:8px;">刷新生成洗稿成文</button>
+          </div>
+
+          <div class="card pad-card wash-main">
+            <div class="card-head">
+              <div class="card-title">
+                <span class="dot dot-cyan"></span>
+                <span>实时洗稿成文预览</span>
+                <span class="badge-muted" id="wash-stats-badge">0 字 · 0 段</span>
+              </div>
+              <div class="btn-row">
+                <button id="btn-wash-copy" class="btn btn-secondary">一键复制全文</button>
+                <button id="btn-wash-export-txt" class="btn btn-outline">导出 .TXT</button>
+                <button id="btn-wash-export-md" class="btn btn-primary">导出 .MD</button>
+              </div>
+            </div>
+            <textarea id="wash-output" class="wash-textarea" spellcheck="false"></textarea>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Global Drag-and-Drop Overlay -->
+    <div id="drop-overlay" class="drop-overlay hidden">
+      <div class="drop-box">
+        <div class="drop-title">松开鼠标即可本地离线导入</div>
+        <div class="drop-sub">支持 .srt / .vtt / .ass 字幕文件，或 .mp4 / .webm / .mp3 / .wav 音视频文件（0 字节上传云端）</div>
+      </div>
+    </div>
+
+    <!-- Toast Notification Stack -->
+    <div id="toast-container" class="toast-container" aria-live="polite"></div>
+  </div>
+
+  <script>(()=>{var at=(n,e,r)=>()=>{if(r)throw r[0];try{return n&&(e=n(n=0)),e}catch(t){throw r=[t],t}};var hn=(n,e)=>()=>{try{return e||n((e={exports:{}}).exports,e),e.exports}catch(r){throw e=0,r}};function At(n){if(++pn%10==0&&Date.now()-pe>=50){pe=Date.now(),setTimeout(n,0);return}let{port1:e,port2:r}=new MessageChannel;e.onmessage=()=>{e.close(),n()},r.postMessage(void 0)}var pn,pe,ge=at(()=>{pn=0,pe=0});var St,ve=at(()=>{ge();St=class n{diff(e,r,t={}){let s;typeof t=="function"?(s=t,t={}):"callback"in t&&(s=t.callback);let i=this.castInput(e,t),a=this.castInput(r,t),o=this.removeEmpty(this.tokenize(i,t)),f=this.removeEmpty(this.tokenize(a,t));return this.diffWithOptionsObj(o,f,t,s)}diffWithOptionsObj(e,r,t,s){var i;let a=k=>{let w=[];for(let F=k;F;){let G=F.previousComponent;delete F.previousComponent,w.push(F),F=G}w.reverse(),v&&(w=this.expandDiscarded(w,v,t));let z=this.buildValues(w,r,e);if(z=this.postProcess(z,t),s){At(function(){s(z)});return}else return z},o=1,f=e.length+r.length;t.maxEditLength!=null&&(f=Math.min(f,t.maxEditLength));let d=(i=t.timeout)!==null&&i!==void 0?i:1/0,u=Date.now()+d,p=e.map(k=>this.normalizeToken(k,t)),h=r.map(k=>this.normalizeToken(k,t)),v=this.buildDiscardPlan(e,r,p,h,t),m=v?v.discard.oldSkNorm:p,g=v?v.discard.newSkNorm:h,x=g.length,y=m.length;if(v&&(f-=v.discard.discardedOld+v.discard.discardedNew),f<0){s&&At(function(){s(void 0)});return}let M={oldPos:-1,lastComponent:void 0},E=this.extractCommon(M,g,m,0,t);if(M.oldPos+1>=y&&E+1>=x)return a(M.lastComponent);let S=x+1,$=new Array(y+x+3);$[S]=M;let I=-1/0,L=1/0;M.oldPos+1>=y&&(L=-1),E+1>=x&&(I=1);let b=()=>{for(let k=Math.max(I,-o);k<=Math.min(L,o);k+=2){let w,z=$[S+k-1],F=$[S+k+1];z&&($[S+k-1]=void 0);let G=F&&F.oldPos-k<x,q=z&&z.oldPos+1<y;if(!G&&!q){$[S+k]=void 0;continue}if(!q||G&&z.oldPos<F.oldPos?w=this.addToPath(F,!0,!1,0,t):w=this.addToPath(z,!1,!0,1,t),E=this.extractCommon(w,g,m,k,t),w.oldPos+1>=y&&E+1>=x)return a(w.lastComponent)||!0;$[S+k]=w,w.oldPos+1>=y&&(L=Math.min(L,k-1)),E+1>=x&&(I=Math.max(I,k+1))}o++};if(s)(function k(){At(function(){if(o>f||Date.now()>u)return s(void 0);b()||k()})})();else for(;o<=f&&Date.now()<=u;){let k=b();if(k)return k}}addToPath(e,r,t,s,i){let a=e.lastComponent;return a&&!i.oneChangePerToken&&a.added===r&&a.removed===t?{oldPos:e.oldPos+s,lastComponent:{count:a.count+1,added:r,removed:t,previousComponent:a.previousComponent}}:{oldPos:e.oldPos+s,lastComponent:{count:1,added:r,removed:t,previousComponent:a}}}extractCommon(e,r,t,s,i){let a=r.length,o=t.length,f=e.oldPos,d=f-s,u=0;for(;d+1<a&&f+1<o&&this.equals(t[f+1],r[d+1],i);)d++,f++,u++,i.oneChangePerToken&&(e.lastComponent={count:1,previousComponent:e.lastComponent,added:!1,removed:!1});return u&&!i.oneChangePerToken&&(e.lastComponent={count:u,previousComponent:e.lastComponent,added:!1,removed:!1}),e.oldPos=f,d}equals(e,r,t){return t.comparator?t.comparator(e,r):e===r}normalizeToken(e,r){return r.ignoreCase&&typeof e=="string"?e.toLowerCase():e}buildDiscardPlan(e,r,t,s,i){if(i.comparator||this.equals!==n.prototype.equals)return;let a=Math.min(t.length,s.length),o=0;for(;o<a&&t[o]===s[o];)o++;let f=new Set;for(let v=o;v<t.length;v++)f.add(t[v]);let d=new Set;for(let v=o;v<s.length;v++)d.add(s[v]);function u(v,m){let g=[],x=[];for(let y=o;y<v.length;y++)!Number.isNaN(v[y])&&m.has(v[y])&&(g.push(v[y]),x.push(y));return{skNorm:g,skToOrig:x}}let p=u(t,d),h=u(s,f);return{prefixLen:o,discard:{oldSkNorm:p.skNorm,newSkNorm:h.skNorm,oldSkToOrig:p.skToOrig,newSkToOrig:h.skToOrig,discardedOld:t.length-o-p.skNorm.length,discardedNew:s.length-o-h.skNorm.length}}}expandDiscarded(e,r,t){let{prefixLen:s,discard:i}=r,a=s+i.discardedOld+i.oldSkNorm.length,o=s+i.discardedNew+i.newSkNorm.length,f=[];function d(m,g,x){if(t.oneChangePerToken)for(let y=0;y<m;y++)f.push({added:g,removed:x,count:1});else m&&f.push({added:g,removed:x,count:m})}d(s,!1,!1);let u=0,p=0,h=s,v=s;for(let m of e)if(m.added)p+=m.count;else if(m.removed)u+=m.count;else{let g=0;for(let x=0;x<m.count;x++){let y=i.oldSkToOrig[u++],M=i.newSkToOrig[p++];(y!==h||M!==v)&&(d(g,!1,!1),g=0,d(y-h,!1,!0),d(M-v,!0,!1)),g++,h=y+1,v=M+1}d(g,!1,!1)}return d(a-h,!1,!0),d(o-v,!0,!1),f}removeEmpty(e){let r=[];for(let t=0;t<e.length;t++)e[t]&&r.push(e[t]);return r}castInput(e,r){return e}tokenize(e,r){return Array.from(e)}join(e){return e.join("")}postProcess(e,r){return e}get useLongestToken(){return!1}buildValues(e,r,t){let s=e.length,i=0,a=0,o=0;for(;i<s;i++){let f=e[i];if(f.removed)f.value=this.join(t.slice(o,o+f.count)),o+=f.count;else{if(!f.added&&this.useLongestToken){let d=r.slice(a,a+f.count);d=d.map(function(u,p){let h=t[o+p];return h.length>u.length?h:u}),f.value=this.join(d)}else f.value=this.join(r.slice(a,a+f.count));a+=f.count,f.added||(o+=f.count)}}return e}}});function jt(n,e,r){return me.diff(n,e,r)}var Zt,me,xe=at(()=>{ve();Zt=class extends St{},me=new Zt});var ye=at(()=>{xe()});function bn(n,e){return $n(n,e||{},0,0)}function Y(n,e){if(e){for(var r=new N(n.length),t=0;t<n.length;++t)r[t]=n.charCodeAt(t);return r}if($e)return $e.encode(n);for(var s=n.length,i=new N(n.length+(n.length>>1)),a=0,o=function(u){i[a++]=u},t=0;t<s;++t){if(a+5>i.length){var f=new N(a+8+(s-t<<1));f.set(i),i=f}var d=n.charCodeAt(t);d<128||e?o(d):d<2048?(o(192|d>>6),o(128|d&63)):d>55295&&d<57344?(d=65536+((d&1023)<<10)|n.charCodeAt(++t)&1023,o(240|d>>18),o(128|d>>12&63),o(128|d>>6&63),o(128|d&63)):(o(224|d>>12),o(128|d>>6&63),o(128|d&63))}return Ie(i,0,a)}function re(n,e){e||(e={});var r=Object.create(null),t=[];ze(n,"",r,e);var s=0,i=0;for(var a in r){var o=r[a],f=o[0],d=o[1],u=d.level==0?0:8,p=Y(a),h=p.length,v=d.comment,m=v&&Y(v),g=m?m.length:0,x=Ae(d.extra);h>65535&&pt(11),g>65535&&pt(15);var y=u?bn(f,d):f,M=y.length,E=Cn();E.p(f),t.push(ne(d,{size:f.length,crc:E.d(),c:y,f:p,m,u:h!=a.length||m&&v.length!=g,o:s,compression:u}));var S=30+h+x+Jt(f.length,M,-1)+M;i+=S+46+h+x+Jt(f.length,M,s)+g,s+=S}for(var $=new N(i+Tn(t.length,s)),I=s,L=i-s,b=0;b<t.length;++b){var p=t[b];$.set(p.c,be($,p.o,p,p.f,p.u,p.c.length,-1)),s=be($,s,p,p.f,p.u,p.c.length,p.o,p.m)}return Ln($,s,0,t.length,L,I),$}var N,V,_t,te,ee,Me,ke,Ee,gn,Kt,Te,Qn,we,Xt,nt,T,bt,ct,T,T,T,T,Dt,T,vn,mn,Le,Ie,xn,pt,rt,Ct,Yt,Qt,Se,$t,Fe,Ce,yn,Mn,wn,Sn,Cn,$n,ne,j,ot,ze,$e,kn,En,Ae,Jt,be,Tn,Ln,je=at(()=>{N=Uint8Array,V=Uint16Array,_t=Int32Array,te=new N([0,0,0,0,0,0,0,0,1,1,1,1,2,2,2,2,3,3,3,3,4,4,4,4,5,5,5,5,0,0,0,0]),ee=new N([0,0,0,0,1,1,2,2,3,3,4,4,5,5,6,6,7,7,8,8,9,9,10,10,11,11,12,12,13,13,0,0]),Me=new N([16,17,18,0,8,7,9,6,10,5,11,4,12,3,13,2,14,1,15]),ke=function(n,e){for(var r=new V(31),t=0;t<31;++t)r[t]=e+=1<<n[t-1];for(var s=new _t(r[30]),t=1;t<30;++t)for(var i=r[t];i<r[t+1];++i)s[i]=i-r[t]<<5|t;return{b:r,r:s}},Ee=ke(te,2),gn=Ee.b,Kt=Ee.r;gn[28]=258,Kt[258]=28;Te=ke(ee,0),Qn=Te.b,we=Te.r,Xt=new V(32768);for(T=0;T<32768;++T)nt=(T&43690)>>1|(T&21845)<<1,nt=(nt&52428)>>2|(nt&13107)<<2,nt=(nt&61680)>>4|(nt&3855)<<4,Xt[T]=((nt&65280)>>8|(nt&255)<<8)>>1;bt=(function(n,e,r){for(var t=n.length,s=0,i=new V(e);s<t;++s)n[s]&&++i[n[s]-1];var a=new V(e);for(s=1;s<e;++s)a[s]=a[s-1]+i[s-1]<<1;var o;if(r){o=new V(1<<e);var f=15-e;for(s=0;s<t;++s)if(n[s])for(var d=s<<4|n[s],u=e-n[s],p=a[n[s]-1]++<<u,h=p|(1<<u)-1;p<=h;++p)o[Xt[p]>>f]=d}else for(o=new V(t),s=0;s<t;++s)n[s]&&(o[s]=Xt[a[n[s]-1]++]>>15-n[s]);return o}),ct=new N(288);for(T=0;T<144;++T)ct[T]=8;for(T=144;T<256;++T)ct[T]=9;for(T=256;T<280;++T)ct[T]=7;for(T=280;T<288;++T)ct[T]=8;Dt=new N(32);for(T=0;T<32;++T)Dt[T]=5;vn=bt(ct,9,0),mn=bt(Dt,5,0),Le=function(n){return(n+7)/8|0},Ie=function(n,e,r){return(e==null||e<0)&&(e=0),(r==null||r>n.length)&&(r=n.length),new N(n.subarray(e,r))},xn=["unexpected EOF","invalid block type","invalid length/literal","invalid distance","stream finished","no stream handler",,"no callback","invalid UTF-8 data","invalid extra field","date not in range 1980-2099","filename too long","stream finishing","invalid zip data","comment too long"],pt=function(n,e,r){var t=new Error(e||xn[n]);if(t.code=n,Error.captureStackTrace&&Error.captureStackTrace(t,pt),!r)throw t;return t},rt=function(n,e,r){r<<=e&7;var t=e/8|0;n[t]|=r,n[t+1]|=r>>8},Ct=function(n,e,r){r<<=e&7;var t=e/8|0;n[t]|=r,n[t+1]|=r>>8,n[t+2]|=r>>16},Yt=function(n,e){for(var r=[],t=0;t<n.length;++t)n[t]&&r.push({s:t,f:n[t]});var s=r.length,i=r.slice();if(s<=1){var a=s&&r[0].s,o=new N(a+1);return o[a]=1,{t:o,l:1}}r.sort(function(I,L){return I.f-L.f}),r.push({s:-1,f:25001});var f=r[0],d=r[1],u=0,p=1,h=2;for(r[0]={s:-1,f:f.f+d.f,l:f,r:d};p!=s-1;)f=r[r[u].f<r[h].f?u++:h++],d=r[u!=p&&r[u].f<r[h].f?u++:h++],r[p++]={s:-1,f:f.f+d.f,l:f,r:d};for(var v=i[0].s,t=1;t<s;++t)i[t].s>v&&(v=i[t].s);var m=new V(v+1),g=Qt(r[p-1],m,0);if(g>e){var t=0,x=0,y=g-e,M=1<<y;for(i.sort(function(L,b){return m[b.s]-m[L.s]||L.f-b.f});t<s;++t){var E=i[t].s;if(m[E]>e)x+=M-(1<<g-m[E]),m[E]=e;else break}for(x>>=y;x>0;){var S=i[t].s;m[S]<e?x-=1<<e-m[S]++-1:++t}for(;t>=0&&x;--t){var $=i[t].s;m[$]==e&&(--m[$],++x)}g=e}return{t:new N(m),l:g}},Qt=function(n,e,r){return n.s==-1?Math.max(Qt(n.l,e,r+1),Qt(n.r,e,r+1)):e[n.s]=r},Se=function(n){for(var e=n.length;e&&!n[--e];);for(var r=new V(++e),t=0,s=n[0],i=1,a=function(f){r[t++]=f},o=1;o<=e;++o)if(n[o]==s&&o!=e)++i;else{if(!s&&i>2){for(;i>138;i-=138)a(32754);i>2&&(a(i>10?i-11<<5|28690:i-3<<5|12305),i=0)}else if(i>3){for(a(s),--i;i>6;i-=6)a(8304);i>2&&(a(i-3<<5|8208),i=0)}for(;i--;)a(s);i=1,s=n[o]}return{c:r.subarray(0,t),n:e}},$t=function(n,e){for(var r=0,t=0;t<e.length;++t)r+=n[t]*e[t];return r},Fe=function(n,e,r){var t=r.length,s=Le(e+2);n[s]=t,n[s+1]=t>>8,n[s+2]=n[s]^255,n[s+3]=n[s+1]^255;for(var i=0;i<t;++i)n[s+i+4]=r[i];return(s+4+t)*8},Ce=function(n,e,r,t,s,i,a,o,f,d,u){rt(e,u++,r),++s[256];for(var p=Yt(s,15),h=p.t,v=p.l,m=Yt(i,15),g=m.t,x=m.l,y=Se(h),M=y.c,E=y.n,S=Se(g),$=S.c,I=S.n,L=new V(19),b=0;b<M.length;++b)++L[M[b]&31];for(var b=0;b<$.length;++b)++L[$[b]&31];for(var k=Yt(L,7),w=k.t,z=k.l,F=19;F>4&&!w[Me[F-1]];--F);var G=d+5<<3,q=$t(s,ct)+$t(i,Dt)+a,W=$t(s,h)+$t(i,g)+a+14+3*F+$t(L,w)+2*L[16]+3*L[17]+7*L[18];if(f>=0&&G<=q&&G<=W)return Fe(e,u,n.subarray(f,f+d));var X,D,Z,it;if(rt(e,u,1+(W<q)),u+=2,W<q){X=bt(h,v,0),D=h,Z=bt(g,x,0),it=g;var Ht=bt(w,z,0);rt(e,u,E-257),rt(e,u+5,I-1),rt(e,u+10,F-4),u+=14;for(var b=0;b<F;++b)rt(e,u+3*b,w[Me[b]]);u+=3*F;for(var Q=[M,$],wt=0;wt<2;++wt)for(var dt=Q[wt],b=0;b<dt.length;++b){var J=dt[b]&31;rt(e,u,Ht[J]),u+=w[J],J>15&&(rt(e,u,dt[b]>>5&127),u+=dt[b]>>12)}}else X=vn,D=ct,Z=mn,it=Dt;for(var b=0;b<o;++b){var B=t[b];if(B>255){var J=B>>18&31;Ct(e,u,X[J+257]),u+=D[J+257],J>7&&(rt(e,u,B>>23&31),u+=te[J]);var ht=B&31;Ct(e,u,Z[ht]),u+=it[ht],ht>3&&(Ct(e,u,B>>5&8191),u+=ee[ht])}else Ct(e,u,X[B]),u+=D[B]}return Ct(e,u,X[256]),u+D[256]},yn=new _t([65540,131080,131088,131104,262176,1048704,1048832,2114560,2117632]),Mn=new N(0),wn=function(n,e,r,t,s,i){var a=i.z==null?n.length:i.z,o=new N(t+a+5*(1+Math.ceil(a/7e3))+s),f=o.subarray(t,o.length-s),d=i.l,u=(i.r||0)&7,p=i.w||0;if(e){u&&(f[0]=i.r>>3);for(var h=yn[e-1],v=h>>13,m=h&8191,g=(1<<r)-1,x=i.p||new V(32768),y=i.h||new V(g+1),M=Math.ceil(r/3),E=2*M,S=function(Wt){return(n[Wt]^n[Wt+1]<<M^n[Wt+2]<<E)&g},$=new _t(25e3),I=new V(288),L=new V(32),b=0,k=0,w=i.i||0,z=0,F=p;w+2<a;++w){var G=S(w),q=w&32767,W=y[G];if(x[q]=W,y[G]=q,p<=w){var X=a-w;if((b>7e3||z>24576)&&(X>423||!d)){u=Ce(n,f,0,$,I,L,k,z,F,w-F,u),z=b=k=0,F=w;for(var D=0;D<286;++D)I[D]=0;for(var D=0;D<30;++D)L[D]=0}var Z=2,it=0,Ht=m,Q=q-W&32767;if(X>2&&G==S(w-Q))for(var wt=Math.min(v,X)-1,dt=Math.min(32767,w),J=Math.min(258,X);Q<=dt&&--Ht&&q!=W;){if(n[w+Z]==n[w+Z-Q]){for(var B=0;B<J&&n[w+B]==n[w+B-Q];++B);if(B>Z){if(Z=B,it=Q,B>wt)break;for(var ht=Math.min(Q,B-2),ue=0,D=0;D<ht;++D){var Vt=w-Q+D&32767,fn=x[Vt],fe=Vt-fn&32767;fe>ue&&(ue=fe,W=Vt)}}}q=W,W=x[q],Q+=q-W&32767}if(it){$[z++]=268435456|Kt[Z]<<18|we[it];var de=Kt[Z]&31,he=we[it]&31;k+=te[de]+ee[he],++I[257+de],++L[he],p=w+Z,++b}else $[z++]=n[w],++I[n[w]]}}for(w=Math.max(w,p);w<a;++w)$[z++]=n[w],++I[n[w]];u=Ce(n,f,d,$,I,L,k,z,F,w-F,u),d||(i.r=u&7|f[u/8|0]<<3,u-=7,i.h=y,i.p=x,i.i=w)}else{for(var dn=Math.max(a,p+d),w=p;w<dn;w+=65535){var Gt=w+65535;Gt>=a&&(f[u/8|0]=d,Gt=a),u=Fe(f,u+1,n.subarray(w,Gt))}i.i=a}return Ie(o,0,t+Le(u)+s)},Sn=(function(){for(var n=new Int32Array(256),e=0;e<256;++e){for(var r=e,t=9;--t;)r=(r&1&&-306674912)^r>>>1;n[e]=r}return n})(),Cn=function(){var n=-1;return{p:function(e){for(var r=n,t=0;t<e.length;++t)r=Sn[r&255^e[t]]^r>>>8;n=r},d:function(){return~n}}},$n=function(n,e,r,t,s){if(!s&&(s={l:1},e.dictionary)){var i=e.dictionary.subarray(-32768),a=new N(i.length+n.length);a.set(i),a.set(n,i.length),n=a,s.w=i.length}return wn(n,e.level==null?6:e.level,e.mem==null?s.l?Math.ceil(Math.max(8,Math.min(13,Math.log(n.length)))*1.5):20:12+e.mem,r,t,s)},ne=function(n,e){var r={};for(var t in n)r[t]=n[t];for(var t in e)r[t]=e[t];return r},j=function(n,e,r){for(;r;++e)n[e]=r,r>>>=8},ot=function(n,e,r){for(;r;++e)r-=n[e]=r%256,r/=256};ze=function(n,e,r,t){for(var s in n){var i=n[s],a=e+s,o=t;Array.isArray(i)&&(o=ne(t,i[1]),i=i[0]),ArrayBuffer.isView(i)?r[a]=[i,o]:(r[a+="/"]=[new N(0),o],ze(i,a,r,t))}},$e=typeof TextEncoder<"u"&&new TextEncoder,kn=typeof TextDecoder<"u"&&new TextDecoder,En=0;try{kn.decode(Mn,{stream:!0}),En=1}catch{}Ae=function(n){var e=0;if(n)for(var r in n){var t=n[r].length;e+=t+4}return e>65535&&pt(9),e},Jt=function(n,e,r){return Math.max(n,e,r)>4294967295?r<0?20:28:0},be=function(n,e,r,t,s,i,a,o){var f=t.length,d=o&&o.length,u=r.extra,p=r.size;u&&u[1]&&pt(9),j(n,e,a>=0?33639248:67324752),e+=4,a>=0&&(n[e++]=20,n[e++]=r.os),n[e]=20,e+=2,n[e++]=r.flag<<1|(i<0&&8),n[e++]=s&&8,n[e++]=r.compression,n[e++]=r.compression>>8;var h=new Date(r.mtime==null?Date.now():r.mtime),v=h.getFullYear()-1980;if((v<0||v>119)&&pt(10),j(n,e,v<<25|h.getMonth()+1<<21|h.getDate()<<16|h.getHours()<<11|h.getMinutes()<<5|h.getSeconds()>>1),e+=4,i>=0){var m=Jt(p,i,a);if(m){var g=new N(m-4);u=ne(u||{},{1:g}),ot(g,0,p),ot(g,8,i),a>=0&&(ot(g,16,a),a=4294967295),p=i=4294967295}j(n,e,r.crc),j(n,e+4,i),j(n,e+8,p)}j(n,e+12,f),j(n,e+14,Ae(u)),e+=16,a>=0&&(j(n,e,d),j(n,e+6,r.attrs),j(n,e+10,a),e+=14),n.set(t,e),e+=f;for(var x in u){var y=u[x],M=y.length;j(n,e,+x),j(n,e+2,M),n.set(y,e+4),e+=4+M}return d&&(n.set(o,e),e+=d),e},Tn=function(n,e){return n>65535||e>4294967295?98:22},Ln=function(n,e,r,t,s,i){(t>65535||i>4294967295)&&(j(n,e,101075792),n[e+4]=44,n[e+12]=n[e+14]=45,ot(n,e+24,t),ot(n,e+32,t),ot(n,e+40,s),ot(n,e+48,i),j(n,e+56,117853008),ot(n,e+64,e+r),n[e+72]=1,t=65535,s=i=4294967295,e+=76),j(n,e,101010256),j(n,e+8,t),j(n,e+10,t),j(n,e+12,s),j(n,e+16,i)}});var De=at(()=>{ye();je()});function ut(n){let e=Math.round(Number(n)||0);return e<0?0:e}function P(n){let e=ut(n),r=Math.floor(e/36e5),t=Math.floor(e%36e5/6e4),s=Math.floor(e%6e4/1e3),i=e%1e3;return`${String(r).padStart(2,"0")}:${String(t).padStart(2,"0")}:${String(s).padStart(2,"0")},${String(i).padStart(3,"0")}`}function Ne(n){return P(n).replace(",",".")}function Tt(n){let e=Math.round(ut(n)/10),r=Math.floor(e/36e4),t=Math.floor(e%36e4/6e3),s=Math.floor(e%6e3/100),i=e%100;return`${r}:${String(t).padStart(2,"0")}:${String(s).padStart(2,"0")}.${String(i).padStart(2,"0")}`}function _(n){let e=Math.floor(ut(n)/1e3),r=Math.floor(e/3600),t=Math.floor(e%3600/60),s=e%60;return r>0?`${String(r).padStart(2,"0")}:${String(t).padStart(2,"0")}:${String(s).padStart(2,"0")}`:`${String(t).padStart(2,"0")}:${String(s).padStart(2,"0")}`}function H(n){if(typeof n=="number"&&Number.isFinite(n))return ut(n);let e=String(n||"").trim();if(!e)return null;let r=e.match(/^(\d{1,2}):(\d{2}):(\d{2})(?:[.,](\d{1,3}))?$/);if(r){let s=parseInt(r[1],10),i=parseInt(r[2],10),a=parseInt(r[3],10),o=r[4]||"0";o.length===1?o=o+"00":o.length===2&&(o=o+"0");let f=parseInt(o.slice(0,3),10);return(s*3600+i*60+a)*1e3+f}let t=e.match(/^(\d{1,2}):(\d{2})(?:[.,](\d{1,3}))?$/);if(t){let s=parseInt(t[1],10),i=parseInt(t[2],10),a=t[3]||"0";a.length===1?a=a+"00":a.length===2&&(a=a+"0");let o=parseInt(a.slice(0,3),10);return(s*60+i)*1e3+o}return null}function se(n){if(!n||!n.length)return{text:"",encoding:"UTF-8"};if(n.length>=3&&n[0]===239&&n[1]===187&&n[2]===191)return{text:new TextDecoder("utf-8").decode(n.subarray(3)),encoding:"UTF-8 BOM"};if(n.length>=2&&n[0]===255&&n[1]===254)return{text:new TextDecoder("utf-16le").decode(n.subarray(2)),encoding:"UTF-16LE"};if(n.length>=2&&n[0]===254&&n[1]===255)return{text:new TextDecoder("utf-16be").decode(n.subarray(2)),encoding:"UTF-16BE"};try{return{text:new TextDecoder("utf-8",{fatal:!0}).decode(n),encoding:"UTF-8"}}catch{try{return{text:new TextDecoder("gb18030").decode(n),encoding:"GB18030/GBK"}}catch{return{text:new TextDecoder("utf-8").decode(n),encoding:"UTF-8"}}}}function O(n){return In.test(String(n||""))}function An(n){return String(n||"").replace(/\r\n/g,`
+`).replace(/\r/g,`
+`).replace(/<[^>]+>/g,"").replace(/\{\\[^}]*\}/g,"").trim()}function K(n){return n.map((e,r)=>({id:r+1,startMs:ut(e.startMs),endMs:Math.max(ut(e.startMs)+100,ut(e.endMs)),text:String(e.text||"").replace(/\r\n/g,`
+`).replace(/\r/g,`
+`).trim()}))}function vt(n,e=""){let r=String(n||"").replace(/^\uFEFF/,"").replace(/\r\n/g,`
+`).replace(/\r/g,`
+`),t=(e.split(".").pop()||"").toLowerCase();return t==="ass"||t==="ssa"||/\[Events\]/i.test(r)&&/^Dialogue:/m.test(r)?{format:"ass",cues:jn(r)}:t==="vtt"||/^\s*WEBVTT\b/i.test(r)?{format:"vtt",cues:Pe(r,!0)}:{format:"srt",cues:Pe(r,!1)}}function Pe(n,e){let r=n.split(/\n{2,}/),t=[];for(let s of r){let i=s.split(`
+`).map(h=>h.replace(/\s+$/,""));for(;i.length&&!i[0].trim();)i.shift();if(!i.length||e&&(/^WEBVTT\b/i.test(i[0])||/^NOTE\b/i.test(i[0])||/^STYLE\b/i.test(i[0])||/^REGION\b/i.test(i[0])))continue;let a=-1;for(let h=0;h<Math.min(i.length,3);h++)if(i[h].includes("-->")){a=h;break}if(a===-1)continue;let o=i[a].split("-->");if(o.length<2)continue;let f=H(o[0].trim()),d=o[1].trim().split(/\s+/)[0],u=H(d);if(f===null||u===null)continue;let p=An(i.slice(a+1).join(`
+`));p&&t.push({id:t.length+1,startMs:f,endMs:Math.max(f+100,u),text:p})}return K(t)}function jn(n){let e=n.split(`
+`),r=!1,t=["Layer","Start","End","Style","Name","MarginL","MarginR","MarginV","Effect","Text"],s=[];for(let a of e){let o=a.trim();if(/^\[Events\]/i.test(o)){r=!0;continue}if(r&&/^\[[^\]]+\]$/.test(o)){r=!1;continue}if(!r)continue;if(/^Format:/i.test(o)){t=o.slice(7).split(",").map(S=>S.trim());continue}if(!/^Dialogue:/i.test(o))continue;let f=o.slice(9).trim(),d=[],u="",p=0,h=t.findIndex(S=>S.toLowerCase()==="text"),v=h>0?h:t.length-1;for(let S=0;S<f.length;S++){let $=f[S];$===","&&p<v?(d.push(u.trim()),u="",p++):u+=$}d.push(u.trim());let m=t.findIndex(S=>S.toLowerCase()==="start"),g=t.findIndex(S=>S.toLowerCase()==="end"),x=H(d[m>=0?m:1]),y=H(d[g>=0?g:2]),M=d[v]||"";if(x===null||y===null)continue;let E=M.replace(/\\N/g,`
+`).replace(/\\n/g,`
+`).replace(/\\h/g," ").replace(/\{\\[^}]*\}/g,"").trim();E&&s.push({startMs:x,endMs:Math.max(x+100,y),text:E})}s.sort((a,o)=>a.startMs-o.startMs||a.endMs-o.endMs);let i=[];for(let a of s){let o=i[i.length-1];o&&Math.abs(o.startMs-a.startMs)<=30&&Math.abs(o.endMs-a.endMs)<=30&&!o.text.includes(a.text)?o.text=`${o.text}
+${a.text}`:i.push({...a})}return K(i)}function Be(n,e,r={}){let t=r.maxCjkChars??24,s=r.maxLatinChars??68,i=r.warnCps??15,a=r.dangerCps??20,o=Math.max(1,n.endMs-n.startMs),f=o/1e3,d=String(n.text||"").split(`
+`).filter(L=>L.trim().length>0),u=0,p=0,h=0,v=0;for(let L of d){let b=L.trim();if(O(b)){let k=b.length;u+=k,k>h&&(h=k)}else{let k=b.length;p+=k,k>v&&(v=k)}}let g=(u>0?u:p)/f,x=h>t||v>s,y=g>i,M=g>a,E=!!(e&&n.startMs<e.endMs),S=o<600,$=o>7500,I=[];return E&&I.push({type:"danger",label:"\u65F6\u95F4\u8F74\u91CD\u53E0"}),M?I.push({type:"danger",label:`\u8BED\u901F\u8FC7\u5FEB ${g.toFixed(1)}`}):y&&I.push({type:"warn",label:`\u9AD8\u8BED\u901F ${g.toFixed(1)}`}),h>t&&I.push({type:"warn",label:`\u4E2D\u6587\u8D85\u957F ${h}\u5B57`}),v>s&&I.push({type:"warn",label:`\u82F1\u6587\u8D85\u957F ${v}\u5B57\u7B26`}),S&&I.push({type:"warn",label:"\u8FC7\u77ED <0.6s"}),$&&I.push({type:"warn",label:"\u8FC7\u957F >7.5s"}),{durationMs:o,durationSec:f,cnChars:u,enChars:p,cps:g,longestCjkLine:h,longestLatinLine:v,lineTooLong:x,cpsHigh:y,cpsDanger:M,overlap:E,hasWarning:I.length>0,warnings:I}}function Pt(n,e,r=null){let t=Math.round(Number(e)||0);if(t===0)return n.map(i=>({...i}));let s=r&&r.size>0?r:null;return n.map(i=>{if(s&&!s.has(i.id))return{...i};let a=Math.max(100,i.endMs-i.startMs),o=Math.max(0,i.startMs+t),f=Math.max(o+100,i.startMs+t<0?o+a:i.endMs+t);return{...i,startMs:o,endMs:f}})}function Oe(n,e,r,t,s){let i=Number(e),a=Number(r),o=Number(t),f=Number(s);if(!Number.isFinite(i)||!Number.isFinite(a)||!Number.isFinite(o)||!Number.isFinite(f))throw new Error("\u951A\u70B9\u65F6\u95F4\u683C\u5F0F\u65E0\u6548");if(Math.abs(o-i)<100)throw new Error("\u4E24\u4E2A\u539F\u59CB\u951A\u70B9\u65F6\u95F4\u5FC5\u987B\u95F4\u9694\u81F3\u5C11 100 \u6BEB\u79D2");if(f<=a)throw new Error("\u76EE\u6807\u951A\u70B9 2 \u5FC5\u987B\u665A\u4E8E\u76EE\u6807\u951A\u70B9 1");let d=(f-a)/(o-i),u=n.map(p=>{let h=Math.max(0,Math.round(a+(p.startMs-i)*d)),v=Math.max(h+100,Math.round(a+(p.endMs-i)*d));return{...p,startMs:h,endMs:v}});return{cues:K(u),scale:d,offsetAtZeroMs:Math.round(a-i*d)}}function Ue(n,e,r){let t=Number(e),s=Number(r);if(!(t>0&&s>0))throw new Error("\u5E27\u7387\u5FC5\u987B\u5927\u4E8E 0");let i=t/s,a=n.map(o=>{let f=Math.max(0,Math.round(o.startMs*i)),d=Math.max(f+100,Math.round(o.endMs*i));return{...o,startMs:f,endMs:d}});return{cues:K(a),scale:i}}function Re(n,e=40){let r=Math.max(0,Math.round(e)),t=[...n].sort((i,a)=>i.startMs-a.startMs).map(i=>({...i})),s=0;for(let i=0;i<t.length-1;i++){let a=t[i],o=t[i+1];if(a.endMs+r>o.startMs){let f=Math.max(a.startMs+200,o.startMs-r);f!==a.endMs&&(a.endMs=f,s++),o.startMs<a.endMs&&(o.startMs=a.endMs,o.endMs<=o.startMs&&(o.endMs=o.startMs+300))}}return{cues:K(t),fixedCount:s}}function qe(n,e,r=600){let t=Math.max(0,Number(r)||600),s=new Set,i=[],a=0;for(let o of n){let f=-1,d=-1/0,u=(o.startMs+o.endMs)/2;for(let p=0;p<e.length;p++){if(s.has(p))continue;let h=e[p],v=Math.min(o.endMs,h.endMs)-Math.max(o.startMs,h.startMs),m=(h.startMs+h.endMs)/2,g=Math.abs(u-m);if(v>0){let x=Math.max(o.endMs,h.endMs)-Math.min(o.startMs,h.startMs),y=1e4+v/Math.max(1,x)*1e3-g*.01;y>d&&(d=y,f=p)}else if(g<=t){let x=t-g;x>d&&(d=x,f=p)}}if(f!==-1){s.add(f);let p=e[f];a++,i.push({startMs:o.startMs,endMs:o.endMs,text:`${o.text}
+${p.text}`})}else i.push({startMs:o.startMs,endMs:o.endMs,text:o.text})}for(let o=0;o<e.length;o++)if(!s.has(o)){let f=e[o];i.push({startMs:f.startMs,endMs:f.endMs,text:f.text})}return i.sort((o,f)=>o.startMs-f.startMs||o.endMs-f.endMs),{cues:K(i),matchedPairs:a,unmatchedTop:n.length-a,unmatchedBottom:e.length-s.size}}function Lt(n){let e=[],r=[];for(let t of n){let s=String(t.text||"").split(`
+`).map(o=>o.trim()).filter(Boolean),i=s.filter(o=>O(o)),a=s.filter(o=>!O(o));i.length&&a.length?(e.push({startMs:t.startMs,endMs:t.endMs,text:i.join(`
+`)}),r.push({startMs:t.startMs,endMs:t.endMs,text:a.join(`
+`)})):i.length?e.push({startMs:t.startMs,endMs:t.endMs,text:i.join(`
+`)}):a.length&&r.push({startMs:t.startMs,endMs:t.endMs,text:a.join(`
+`)})}return{cnCues:K(e),enCues:K(r)}}function ie(n){let e=0,r=n.map(t=>{let s=String(t.text||"").split(`
+`).map(f=>f.trim()).filter(Boolean);if(s.length<2)return{...t};let i=s.filter(f=>O(f)),a=s.filter(f=>!O(f)),o;return i.length&&a.length?o=O(s[0])?[...a,...i]:[...i,...a]:o=[...s.slice(1),s[0]],e++,{...t,text:o.join(`
+`)}});return{cues:K(r),swappedCount:e}}function Dn(n,e,r){let t=n.trim();if(t.length<=e)return r?t.replace(/[，、。]$/,""):t;let s=[],i=t;for(;i.length>e;){let a=i.length<=e*2?Math.ceil(i.length/2):e,o=-1,f=-1/0,d=Math.max(4,Math.floor(e*.4)),u=Math.min(i.length-2,e);for(let h=d;h<=u;h++){let v=i[h-1],m=i[h];if(Fn.has(m))continue;let g=-Math.abs(h-a)*2;zn.has(v)&&(g+=35),(v==="\uFF0C"||v==="\u3002"||v==="\uFF1F"||v==="\uFF01"||v==="\uFF1B")&&(g+=15),i.length-h<3&&(g-=40),g>f&&(f=g,o=h)}o===-1&&(o=e);let p=i.slice(0,o).trim();r&&(p=p.replace(/[，、。]$/,"")),s.push(p),i=i.slice(o).trim()}return i&&s.push(r?i.replace(/[，、。]$/,""):i),s.join(`
+`)}function Nn(n,e){let r=n.trim();if(r.length<=e)return r;let t=r.split(/\s+/),s=Math.ceil(r.length/e),i=Math.min(e,Math.ceil(r.length/s)+3),a=[],o="";for(let f of t)o?o.length+1+f.length<=i?o+=" "+f:(a.push(o),o=f):o=f;return o&&a.push(o),a.join(`
+`)}function ae(n,{maxCjkChars:e=18,maxLatinChars:r=44,stripTrailingPunct:t=!1}={}){let s=0,i=n.map(a=>{let o=String(a.text||"").split(`
+`).map(u=>u.trim()).filter(Boolean),f=[];for(let u of o){let p=O(u)?"cn":"en";f.length&&f[f.length-1].kind===p?f[f.length-1].text+=(p==="cn"?"":" ")+u:f.push({kind:p,text:u})}let d=f.map(u=>u.kind==="cn"?Dn(u.text,e,t):Nn(u.text,r)).join(`
+`);return d!==a.text&&s++,{...a,text:d}});return{cues:K(i),affected:s}}function kt(n,e=1){let r=String(n||"#FFFFFF").replace("#","").trim(),t=r.slice(0,2)||"FF",s=r.slice(2,4)||"FF",i=r.slice(4,6)||"FF";return`&H${Math.round((1-Math.max(0,Math.min(1,e)))*255).toString(16).toUpperCase().padStart(2,"0")}${i.toUpperCase()}${s.toUpperCase()}${t.toUpperCase()}`}function tt(n){return n.map((e,r)=>`${r+1}
+${P(e.startMs)} --> ${P(e.endMs)}
+${e.text}`).join(`
+
+`)+`
+`}function Bt(n){return`WEBVTT
+
+${n.map((r,t)=>`${t+1}
+${Ne(r.startMs)} --> ${Ne(r.endMs)}
+${r.text}`).join(`
+
+`)}
+`}function Et(n){return String(n||"").replace(/\r\n/g,`
+`).replace(/\r/g,`
+`).replace(/\n/g,"\\N")}function mt(n,e={}){let t={...gt[e.presetId]||gt.cinema_gold,...e},s=kt(t.primaryColor,1),i=kt(t.secondaryColor,1),a=t.borderStyle===3?kt(t.backColor,t.backAlpha):kt(t.outlineColor,1),o=kt(t.backColor,t.backAlpha),f=t.boldPrimary?-1:0,d=["[Script Info]","; Generated by \u5B57\u5E55\u5FEB\u5200 (Subtitle Knife Workbench v1.0)",`Title: ${t.title||"\u5B57\u5E55\u5FEB\u5200\u53CC\u8BEDASS\u5B57\u5E55"}`,"ScriptType: v4.00+","WrapStyle: 0","ScaledBorderAndShadow: yes","PlayResX: 1920","PlayResY: 1080","","[V4+ Styles]","Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding",`Style: Primary,${t.primaryFont},${t.primarySize},${s},&H000000FF,${a},${o},${f},0,0,0,100,100,0.5,0,${t.borderStyle},${t.outline},${t.shadow},2,64,64,${t.marginV},1`,`Style: Secondary,${t.secondaryFont},${t.secondarySize},${i},&H000000FF,${a},${o},0,0,0,0,100,100,0.3,0,${t.borderStyle},${Math.max(1.5,t.outline*.78).toFixed(1)},${Math.max(0,t.shadow*.8).toFixed(1)},2,64,64,${t.secondaryMarginV},1`,"","[Events]","Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text"],u=[];for(let p of n){let h=Tt(p.startMs),v=Tt(p.endMs),m=String(p.text||"").split(`
+`).map(y=>y.trim()).filter(Boolean),g=m.filter(y=>O(y)),x=m.filter(y=>!O(y));if(g.length&&x.length){let y=t.topLanguage==="en"?x.join(`
+`):g.join(`
+`),M=t.topLanguage==="en"?g.join(`
+`):x.join(`
+`);u.push(`Dialogue: 0,${h},${v},Primary,,0,0,0,,${Et(y)}`),u.push(`Dialogue: 0,${h},${v},Secondary,,0,0,0,,${Et(M)}`)}else m.length>=2?(u.push(`Dialogue: 0,${h},${v},Primary,,0,0,0,,${Et(m[0])}`),u.push(`Dialogue: 0,${h},${v},Secondary,,0,0,0,,${Et(m.slice(1).join(`
+`))}`)):m.length===1&&u.push(`Dialogue: 0,${h},${v},Primary,,0,0,0,,${Et(m[0])}`)}return d.concat(u).join(`
+`)+`
+`}function He(n,e={}){let r=Math.max(5,Math.min(200,Number(e.chunkSize)||50)),t=e.sourceTrack||"all",s=e.direction||"en2zh",i=String(e.glossary||"").trim(),a=s==="zh2en"?"\u5C06\u6BCF\u4E00\u884C\u5730\u9053\u5730\u7FFB\u8BD1\u4E3A\u81EA\u7136\u6D41\u7545\u7684\u82F1\u6587\u5F71\u89C6\u5B57\u5E55":s==="polish_zh"?"\u5C06\u6BCF\u4E00\u884C\u6DA6\u8272\u4E3A\u7B80\u6D01\u53E3\u8BED\u5316\u7684\u4E2D\u6587\u5F71\u89C6\u5B57\u5E55\uFF08\u4FEE\u6B63\u9519\u522B\u5B57\u4E0E\u75C5\u53E5\uFF0C\u4FDD\u6301\u539F\u610F\uFF09":"\u5C06\u6BCF\u4E00\u884C\u51C6\u786E\u3001\u81EA\u7136\u5730\u7FFB\u8BD1\u4E3A\u5730\u9053\u53E3\u8BED\u5316\u7B80\u4F53\u4E2D\u6587\u5F71\u89C6\u5B57\u5E55",o=[],f=Math.ceil(n.length/r);for(let d=0;d<n.length;d+=r){let u=n.slice(d,d+r),p=Math.floor(d/r)+1,h=u[0].id,v=u[u.length-1].id,m=u.map(y=>{let M=y.text.split(`
+`).map(S=>S.trim()).filter(Boolean),E=M.join(" ");if(t==="en"){let S=M.filter($=>!O($));E=S.length?S.join(" "):E}else if(t==="cn"){let S=M.filter($=>O($));E=S.length?S.join(" "):E}return`[${String(y.id).padStart(4,"0")}] ${E}`}),g=i?`
+\u3010\u4E13\u6709\u540D\u8BCD\u672F\u8BED\u8868\uFF08\u8BF7\u4E25\u683C\u9075\u5FAA\uFF09\u3011
+${i}
+`:"",x=[`\u4F60\u662F\u4E00\u4F4D\u8D44\u6DF1\u53CC\u8BED\u5F71\u89C6\u5B57\u5E55\u8BD1\u5236\u4E13\u5BB6\u3002\u8BF7${a}\uFF08\u5F53\u524D\u4E3A\u7B2C ${p}/${f} \u6279\uFF0C\u5171 ${u.length} \u53E5\uFF0C\u7F16\u53F7 [${String(h).padStart(4,"0")}] \u81F3 [${String(v).padStart(4,"0")}]\uFF09\u3002`,"","\u3010\u4E25\u683C\u9632\u4E32\u884C\u8F93\u51FA\u89C4\u5219 \u2014 \u5FC5\u987B 100% \u9075\u5B88\u3011","1. \u6BCF\u4E00\u884C\u5FC5\u987B\u539F\u6837\u4FDD\u7559\u884C\u9996 4 \u4F4D\u7F16\u53F7\u6807\u7B7E\uFF08\u5982 [0001]\uFF09\uFF0C\u4E25\u7981\u4FEE\u6539\u3001\u7701\u7565\u3001\u5408\u5E76\u6216\u62C6\u5206\u4EFB\u4F55\u7F16\u53F7\u3002",`2. \u5FC5\u987B\u4E25\u683C\u8F93\u51FA\u6070\u597D ${u.length} \u884C\uFF0C\u4E0E\u8F93\u5165\u7F16\u53F7\u4E00\u4E00\u5BF9\u5E94\u3002`,"3. \u53EA\u8F93\u51FA\u5E26\u7F16\u53F7\u7684\u8BD1\u6587\u6B63\u6587\uFF0C\u4E0D\u8981\u8F93\u51FA\u5F00\u573A\u767D\u3001\u89E3\u91CA\u8BF4\u660E\u6216 Markdown \u4EE3\u7801\u5757\u5305\u88F9\u3002","4. \u5355\u53E5\u5C3D\u91CF\u7CBE\u70BC\u81EA\u7136\uFF0C\u9002\u5408\u5C4F\u5E55\u5FEB\u901F\u9605\u8BFB\u3002",g,"\u3010\u5F85\u5904\u7406\u5B57\u5E55\u6B63\u6587\u3011",...m].join(`
+`);o.push({index:p,totalChunks:f,firstId:h,lastId:v,count:u.length,prompt:x})}return o}function Ve(n,e){let r=new Set(e.map(h=>h.id)),t=String(n||"").replace(/\r\n/g,`
+`).replace(/\r/g,`
+`).split(`
+`),s=new Map,i=[],a=[],o=[],f=[];for(let h of t){let v=h.trim();if(!v||v.startsWith("```"))continue;let m=v.match(/^(?:\[|【)?(\d{1,5})(?:\]|】|[.:：\)）])?\s*(.*)$/);if(!m||!/^[\[\【]?\d{1,5}[\]\】.:：\)）]/.test(v)){f.push(v);continue}let g=parseInt(m[1],10),x=(m[2]||"").trim();if(!r.has(g)){a.push(g);continue}if(!x){o.push(g);continue}s.has(g)&&i.push(g),s.set(g,x)}let d=Array.from(s.keys()).sort((h,v)=>h-v),u=e.filter(h=>!s.has(h.id)).map(h=>h.id),p=[];if(d.length>0){let h=d[0],v=d[d.length-1];p=e.filter(m=>m.id>=h&&m.id<=v&&!s.has(m.id)).map(m=>m.id)}return{parsedMap:s,matchedCount:s.size,totalCues:e.length,missingAll:u,missingInRange:p,duplicateIds:i,extraIds:a,emptyIds:o,unmatchedLines:f,isFullAligned:s.size===e.length&&i.length===0&&a.length===0&&o.length===0,isRangeAligned:s.size>0&&p.length===0&&i.length===0&&a.length===0&&o.length===0}}function Ge(n,e,r="prepend_above"){let t=0,s=n.map(i=>{if(!e.has(i.id))return{...i};let a=e.get(i.id);return t++,r==="replace"?{...i,text:a}:r==="append_below"?{...i,text:`${i.text}
+${a}`}:{...i,text:`${a}
+${i.text}`}});return{cues:K(s),injectedCount:t}}function Pn(n,e){let r=String(n||"").split(`
+`).map(t=>t.trim()).filter(Boolean);if(e==="cn"){let t=r.filter(s=>O(s));return t.length?t.join(""):""}if(e==="en"){let t=r.filter(s=>!O(s));return t.length?t.join(" "):""}return r.join(" / ")}function Nt(n,e){let r="";for(let t of n){let s=t.trim();if(s){if(!r){r=s;continue}if(e==="en")r+=" "+s;else if(e==="cn"){let i=r[r.length-1];"\u3002\uFF01\uFF1F\u2026\uFF1B\uFF0C".includes(i)?r+=s:r+="\uFF0C"+s}else r+=`
+`+s}}return r}function Ot(n,e={}){let r=e.mode||"script",t=e.lang||"cn",s=Math.max(300,Number(e.pauseGapMs)||1400),i=Math.max(10,Number(e.chapterIntervalSec)||25),a=String(e.title||"\u5B57\u5E55\u7CBE\u70BC\u6574\u7406\u7A3F").trim(),o=n.map(g=>({...g,picked:Pn(g.text,t)})).filter(g=>g.picked.length>0);if(!o.length)return{text:"\u5F53\u524D\u9009\u5B9A\u8BED\u8A00\u8F68\u6CA1\u6709\u53EF\u63D0\u53D6\u7684\u6587\u672C\u5185\u5BB9\uFF0C\u8BF7\u5207\u6362\u201C\u4EC5\u4E2D\u6587 / \u4EC5\u82F1\u6587 / \u53CC\u8BED\u5BF9\u7167\u201D\u3002",stats:{chars:0,paragraphs:0,readMin:0}};let f=o[o.length-1].endMs;if(r==="script"){let g=[],x=[];for(let E=0;E<o.length;E++){let S=o[E],$=o[E-1],I=$?S.startMs-$.endMs:0,L=$&&/[。！？.!?]$/.test($.picked);x.length>0&&(I>=s||x.length>=4&&L)&&(g.push(Nt(x,t)),x=[]),x.push(S.picked)}x.length&&g.push(Nt(x,t));let y=g.join(`
+
+`),M=y.replace(/\s+/g,"").length;return{text:y,stats:{chars:M,paragraphs:g.length,readMin:Math.max(1,Math.ceil(M/350))}}}let d=[],u={startMs:o[0].startMs,items:[]};for(let g of o)u.items.length>0&&g.startMs-u.startMs>=i*1e3&&(d.push(u),u={startMs:g.startMs,items:[]}),u.items.push(g);if(u.items.length&&d.push(u),r==="podcast_notes"){let g=[`# ${a} \xB7 \u5E26\u65F6\u95F4\u6233\u64AD\u5BA2\u7B14\u8BB0`,`> \u539F\u7247\u603B\u65F6\u957F\uFF1A${_(f)} \uFF5C \u5171\u63D0\u53D6 ${o.length} \u6761\u5B57\u5E55 \uFF5C ${d.length} \u4E2A\u65F6\u95F4\u7AE0\u8282`,"","## \u65F6\u95F4\u8F74\u76EE\u5F55\uFF08Show Notes\uFF09"];d.forEach((M,E)=>{let S=M.items[0].picked.slice(0,32);g.push(`- **[${_(M.startMs)}]** \u7AE0\u8282 ${E+1}\uFF1A${S}${M.items[0].picked.length>32?"\u2026":""}`)}),g.push("","## \u9010\u6BB5\u7CBE\u7F16\u7B14\u8BB0"),d.forEach((M,E)=>{let S=Nt(M.items.map($=>$.picked),t);g.push(`### [${_(M.startMs)}] \u7B2C ${E+1} \u6BB5`,"",S,"")});let x=g.join(`
+`).trim(),y=x.replace(/\s+/g,"").length;return{text:x,stats:{chars:y,paragraphs:d.length,readMin:Math.max(1,Math.ceil(y/350))}}}let p=o.filter(g=>g.picked.length>=16&&g.picked.length<=56).slice(0,3),h=[`# ${a}`,"",`> \u672C\u6587\u7531\u5B57\u5E55\u539F\u6587\u81EA\u52A8\u53BB\u65F6\u95F4\u7801\u5E76\u7ED3\u6784\u5316\u91CD\u7EC4 \uFF5C \u539F\u7247\u65F6\u957F ${_(f)} \uFF5C \u7EA6 ${Math.max(1,Math.ceil(o.reduce((g,x)=>g+x.picked.length,0)/350))} \u5206\u949F\u8BFB\u5B8C`,"","## \u4E00\u3001\u6838\u5FC3\u770B\u70B9\u901F\u89C8"];d.forEach((g,x)=>{h.push(`${x+1}. **[${_(g.startMs)}]** ${g.items[0].picked}`)}),h.push("","## \u4E8C\u3001\u6DF1\u5EA6\u5E72\u8D27\u6B63\u6587"),d.forEach((g,x)=>{let y=Nt(g.items.map(M=>M.picked),t);h.push(`### 0${x+1}\uFF5C\u6838\u5FC3\u62C6\u89E3\uFF08\u539F\u7247 ${_(g.startMs)}\uFF09`,"",y,"")}),p.length&&(h.push("## \u4E09\u3001\u9AD8\u5149\u91D1\u53E5\u6458\u5F55"),p.forEach(g=>{h.push(`> \u300C${g.picked}\u300D \u2014\u2014 [${_(g.startMs)}]`)}));let v=h.join(`
+`).trim(),m=v.replace(/\s+/g,"").length;return{text:v,stats:{chars:m,paragraphs:d.length,readMin:Math.max(1,Math.ceil(m/350))}}}var In,Fn,zn,gt,We=at(()=>{In=/[\u4e00-\u9fff\u3400-\u4dbf\uf900-\ufaff]/,Fn=new Set(["\uFF0C","\u3002","\uFF01","\uFF1F","\uFF1B","\uFF1A","\u3001","\u2026","\u2014","\uFF09","\u300B","\u300D","\u300F","\u3011","\u201D","\u2019",",",".","!","?",";",":",")","]","}",'"',"'"]),zn=new Set(["\uFF0C","\u3002","\uFF01","\uFF1F","\uFF1B","\uFF1A","\u3001","\u2026","\u2014"," ",",",".","!","?",";",":"]);gt={cinema_gold:{id:"cinema_gold",name:"\u5F71\u9662\u9ED1\u8FB9\u53CC\u8BED\uFF08\u767D\u4E2D+\u7425\u73C0\u82F1\uFF09",desc:"\u5927\u53F7\u52A0\u7C97\u767D\u5B57\u4E2D\u6587 + \u67D4\u548C\u7425\u73C0\u91D1\u5C0F\u53F7\u82F1\u6587 + \u9510\u5229\u9ED1\u63CF\u8FB9",primaryFont:"PingFang SC",secondaryFont:"Arial",primarySize:62,secondarySize:38,primaryColor:"#FFFFFF",secondaryColor:"#FFCC66",outlineColor:"#10141C",backColor:"#000000",backAlpha:.55,borderStyle:1,outline:3,shadow:1.5,marginV:64,secondaryMarginV:22,boldPrimary:!0,topLanguage:"cn"},netflix_silver:{id:"netflix_silver",name:"\u6D41\u5A92\u4F53\u6781\u7B80\u53CC\u8BED\uFF08\u767D\u4E2D+\u51B7\u94F6\u82F1\uFF09",desc:"\u7ECF\u5178\u5F71\u89C6\u5267\u6D41\u5A92\u4F53\u98CE\uFF0C\u5E72\u51C0\u73B0\u4EE3\u3001\u4F4E\u89C6\u89C9\u5E72\u6270",primaryFont:"PingFang SC",secondaryFont:"Helvetica Neue",primarySize:58,secondarySize:36,primaryColor:"#F8FAFC",secondaryColor:"#CBD5E1",outlineColor:"#090D16",backColor:"#000000",backAlpha:.45,borderStyle:1,outline:2.6,shadow:1.2,marginV:62,secondaryMarginV:22,boldPrimary:!0,topLanguage:"cn"},opaque_bar:{id:"opaque_bar",name:"\u534A\u900F\u660E\u5E95\u6846\u62A4\u773C\uFF08\u6559\u7A0B/Vlog \u4E13\u4EAB\uFF09",desc:"\u534A\u900F\u660E\u6DF1\u8272\u5E95\u6761\u886C\u5E95\uFF0C\u590D\u6742\u753B\u9762/\u6D45\u8272\u80CC\u666F\u4E5F\u80FD\u4E00\u773C\u770B\u6E05",primaryFont:"PingFang SC",secondaryFont:"Arial",primarySize:56,secondarySize:34,primaryColor:"#FFFFFF",secondaryColor:"#67E8F9",outlineColor:"#111827",backColor:"#0B1120",backAlpha:.78,borderStyle:3,outline:10,shadow:0,marginV:68,secondaryMarginV:24,boldPrimary:!0,topLanguage:"cn"},docu_top_en:{id:"docu_top_en",name:"\u5916\u8BED\u7CBE\u542C\u6A21\u5F0F\uFF08\u4E0A\u82F1\u4E0B\u4E2D\uFF09",desc:"\u82F1\u6587\u5927\u53F7\u7F6E\u9876\u4E3B\u8BFB\uFF0C\u4E0B\u65B9\u914D\u9752\u767D\u5C0F\u53F7\u4E2D\u6587\u8F85\u52A9\u5BF9\u7167",primaryFont:"Arial",secondaryFont:"PingFang SC",primarySize:50,secondarySize:40,primaryColor:"#FFFFFF",secondaryColor:"#A5F3FC",outlineColor:"#0F172A",backColor:"#000000",backAlpha:.5,borderStyle:1,outline:2.8,shadow:1.4,marginV:68,secondaryMarginV:22,boldPrimary:!0,topLanguage:"en"}}});var Ze,Ye,oe,le,Ke,Xe=at(()=>{Ze=`1
+00:00:01,200 --> 00:00:04,800
+\u5927\u5BB6\u597D\uFF0C\u6B22\u8FCE\u6536\u542C\u521B\u4F5C\u8005\u6548\u7387\u4E13\u9898\u64AD\u5BA2\u3002
+Hello everyone, welcome to our creator workflow podcast.
+
+2
+00:00:05,100 --> 00:00:09,300
+\u505A\u53CC\u8BED\u89C6\u9891\u6700\u5934\u75BC\u7684\uFF0C\u5F80\u5F80\u662F\u5B57\u5E55\u8F83\u5BF9\u548C\u65F6\u95F4\u8F74\u5BF9\u9F50\u3002
+For bilingual videos, proofreading and syncing take the most time.
+
+3
+00:00:09,600 --> 00:00:13,400
+\u65E2\u8981\u9010\u53E5\u4FEE\u9519\u522B\u5B57\uFF0C\u8FD8\u8981\u5904\u7406\u5E27\u7387\u5BFC\u81F4\u7684\u97F3\u753B\u6F02\u79FB\u3002
+You have to fix typos and correct gradual frame-rate drift.
+
+4
+00:00:13,700 --> 00:00:18,400
+\u5982\u679C\u4F60\u8FD8\u628A\u516C\u53F8\u5185\u8BAD\u89C6\u9891\u6216\u672A\u53D1\u5E03\u8BFE\u7A0B\u5B57\u5E55\u76F4\u63A5\u4F20\u5230\u964C\u751F\u5728\u7EBF\u7F51\u7AD9\uFF0C\u9690\u79C1\u98CE\u9669\u5176\u5B9E\u975E\u5E38\u9AD8\u3002
+Uploading unpublished course scripts to random online sites creates serious privacy risks.
+
+5
+00:00:18,700 --> 00:00:22,900
+\u5176\u5B9E\u5728\u672C\u5730\u6D4F\u89C8\u5668\u91CC\u5C31\u80FD\u79BB\u7EBF\u5904\u7406\uFF0C\u4E0D\u79BB\u5F00\u81EA\u5DF1\u7535\u8111\u3002
+You can process every subtitle locally without leaving your computer.
+
+6
+00:00:23,200 --> 00:00:24,450
+\u5F53\u97F3\u9891\u6574\u4F53\u6162\u4E86\u534A\u79D2\u65F6\uFF0C\u7528\u6BEB\u79D2\u5E73\u79FB\u5DE5\u5177\u4E00\u952E\u5C31\u80FD\u77AC\u95F4\u6551\u56DE\u5168\u7247\u8282\u594F\u3002
+When audio lags by half a second, one millisecond shift rescues the entire sync.
+
+7
+00:00:24,800 --> 00:00:29,200
+\u5982\u679C\u7247\u5934\u5BF9\u9F50\u4F46\u7247\u5C3E\u8D8A\u6765\u8D8A\u6162\uFF0C\u5C31\u7528\u53CC\u951A\u70B9\u7EBF\u6027\u62C9\u4F38\u3002
+If the start matches yet drifts later, two-point stretch fixes it.
+
+8
+00:00:29,500 --> 00:00:33,600
+\u6807\u8BB0\u7247\u5934\u7247\u5C3E\u4E24\u4E2A\u65F6\u95F4\u70B9\uFF0C\u4E2D\u95F4\u6BCF\u4E00\u53E5\u90FD\u4F1A\u81EA\u52A8\u91CD\u7B97\u3002
+Mark two sync anchors and every cue in between recalculates cleanly.
+
+9
+00:00:33,900 --> 00:00:38,100
+\u72EC\u7ACB\u4E2D\u82F1\u53CC\u8F68\u8FD8\u80FD\u6309\u65F6\u95F4\u6233\u91CD\u53E0\u5EA6\u4E00\u952E\u667A\u80FD\u5408\u5E76\u3002
+Separate Chinese and English tracks merge smartly by time overlap.
+
+10
+00:00:38,400 --> 00:00:42,500
+\u60F3\u5207\u6362\u4E0A\u82F1\u4E0B\u4E2D\u7EC3\u7CBE\u542C\uFF0C\u6216\u8005\u62C6\u56DE\u5355\u8F68\u5F52\u6863\u90FD\u80FD\u4E00\u952E\u641E\u5B9A\u3002
+Swap top and bottom lines or split mono tracks in a single click.
+
+11
+00:00:42,800 --> 00:00:48,200
+\u5355\u884C\u8D85\u8FC7\u4E8C\u5341\u56DB\u4E2A\u5B57\u7684\u8D85\u957F\u4E2D\u6587\u5B57\u5E55\uFF0C\u538B\u5236\u5230\u89C6\u9891\u91CC\u975E\u5E38\u5BB9\u6613\u6321\u4F4F\u753B\u9762\u4E3B\u4F53\u5E76\u5F71\u54CD\u89C2\u611F\u3002
+Long Chinese lines over 24 chars easily block the video subject and hurt readability.
+
+12
+00:00:48,500 --> 00:00:52,800
+\u667A\u80FD\u65AD\u884C\u5F15\u64CE\u7ED3\u5408\u6807\u70B9\u81EA\u52A8\u6298\u884C\uFF0C\u5E76\u5BFC\u51FA\u5F71\u89C6\u53CC\u8BED ASS\u3002
+Smart wrap breaks at punctuation and exports cinema ASS subtitles.
+
+13
+00:00:53,100 --> 00:00:57,500
+\u767D\u5B57\u4E2D\u6587\u914D\u6E05\u6670\u9ED1\u63CF\u8FB9\uFF0C\u4E0B\u65B9\u914D\u7425\u73C0\u82F1\u5B57\u5373\u663E\u8D28\u611F\u3002
+Bold white Chinese with black outline and warm amber English below.
+
+14
+00:00:57,800 --> 00:01:02,000
+\u60F3\u514D\u8D39\u7FFB\u8BD1\u4E94\u767E\u53E5\u82F1\u6587\u6F14\u8BB2\uFF0C\u4E5F\u4E0D\u7528\u82B1\u94B1\u4E70 API \u5BC6\u94A5\u3002
+Translate 500 English cues for free without paying for API keys.
+
+15
+00:01:02,300 --> 00:01:07,200
+\u9632\u4E32\u884C\u5206\u5757\u5668\u6309\u56DB\u4F4D\u7F16\u53F7\u6253\u5305\u7ED9\u4EFB\u610F\u7F51\u9875\u5927\u6A21\u578B\u7FFB\u5B8C\u7C98\u56DE\uFF0C\u767E\u5206\u767E\u6821\u9A8C\u7CBE\u51C6\u56DE\u586B\u65F6\u95F4\u8F74\u3002
+Numbered anti-drift blocks feed any web LLM and inject back with 100% index checks.
+
+16
+00:01:07,500 --> 00:01:11,600
+\u53D1\u5E03\u540E\u518D\u628A\u6574\u96C6\u5B57\u5E55\u4E00\u952E\u6D17\u7A3F\u6210\u53E3\u64AD\u7A3F\u6216\u64AD\u5BA2\u7B14\u8BB0\u3002
+Wash subtitles into clean scripts or timestamped podcast show notes.
+
+17
+00:01:11,900 --> 00:01:15,800
+\u4E00\u6761\u5B57\u5E55\u7D20\u6750\u884D\u751F\u89C6\u9891\u3001\u64AD\u5BA2\u4E0E\u56FE\u6587\uFF0C\u521B\u4F5C\u590D\u7528\u62C9\u6EE1\u3002
+One subtitle track powers video, podcast notes, and written articles.
+
+18
+00:01:16,100 --> 00:01:19,800
+\u73B0\u5728\u62D6\u5165\u4F60\u7684\u7B2C\u4E00\u6761\u5B57\u5E55\uFF0C\u4F53\u9A8C\u672C\u5730\u6BEB\u79D2\u7EA7\u7CBE\u4FEE\u5427\u3002
+Drop in your first subtitle file and enjoy offline polishing now.
+`,Ye={2:`\u505A\u53CC\u8BED\u89C6\u9891\u6700\u5934\u75BC\u7684\uFF0C\u5F80\u5F80\u662F\u5B57\u5E55\u6821\u5BF9\u548C\u65F6\u95F4\u8F74\u5BF9\u9F50\u3002
+For bilingual videos, proofreading and syncing take the most time.`,5:`\u5176\u5B9E\u5728\u672C\u5730\u6D4F\u89C8\u5668\u91CC\u5C31\u80FD\u79BB\u7EBF\u7CBE\u4FEE\uFF0C\u4E00\u5B57\u8282\u90FD\u4E0D\u79BB\u5F00\u7535\u8111\u3002
+You can process every subtitle locally without leaving your computer.`,13:`\u5927\u53F7\u767D\u5B57\u4E2D\u6587\u914D\u6E05\u6670\u9ED1\u63CF\u8FB9\uFF0C\u4E0B\u65B9\u7425\u73C0\u82F1\u5B57\u5C3D\u663E\u7535\u5F71\u8D28\u611F\u3002
+Bold white Chinese with black outline and warm amber English below.`},oe=`1
+00:00:01,000 --> 00:00:04,500
+\u6B22\u8FCE\u6765\u5230\u672C\u5730\u6548\u7387\u5DE5\u5177\u5B9E\u6218\u7CFB\u5217\u7B2C\u4E00\u8BB2\u3002
+
+2
+00:00:04,800 --> 00:00:09,200
+\u4ECA\u5929\u6211\u4EEC\u804A\u804A\u4E3A\u4EC0\u4E48\u79BB\u7EBF\u684C\u9762\u5DE5\u4F5C\u53F0\u6B63\u5728\u91CD\u65B0\u53D7\u5230\u521B\u4F5C\u8005\u6B22\u8FCE\u3002
+
+3
+00:00:09,600 --> 00:00:13,900
+\u9996\u5148\uFF0C\u672C\u5730\u6587\u4EF6\u79D2\u7EA7\u8BFB\u53D6\uFF0C\u4E0D\u9700\u8981\u5FCD\u53D7\u6F2B\u957F\u7684\u4E0A\u4F20\u8F6C\u7801\u6392\u961F\u3002
+
+4
+00:00:14,200 --> 00:00:18,600
+\u5176\u6B21\uFF0C\u672A\u516C\u5F00\u7684\u5546\u4E1A\u8BFE\u7A0B\u4E0E\u5185\u90E8\u8BBF\u8C08\u7A3F\u4EF6\u7EDD\u5BF9\u4E0D\u4F1A\u6CC4\u9732\u7ED9\u7B2C\u4E09\u65B9\u4E91\u7AEF\u3002
+
+5
+00:00:19,000 --> 00:00:23,500
+\u7B2C\u4E09\uFF0C\u4E00\u6B21\u4E70\u65AD\u672C\u5730\u957F\u671F\u4F7F\u7528\uFF0C\u518D\u4E5F\u4E0D\u7528\u4E3A\u6309\u6708\u6263\u8D39\u7684\u4F1A\u5458\u8D26\u5355\u7126\u8651\u3002`,le=`1
+00:00:01,080 --> 00:00:04,450
+Welcome to episode one of our local productivity workshop series.
+
+2
+00:00:04,860 --> 00:00:09,150
+Today we explore why offline desktop workbenches are winning creators back.
+
+3
+00:00:09,550 --> 00:00:13,820
+First, local files load in milliseconds without waiting in cloud upload queues.
+
+4
+00:00:14,240 --> 00:00:18,520
+Second, unpublished courses and private interviews never leave your own machine.
+
+5
+00:00:19,050 --> 00:00:23,480
+Third, one-time offline ownership frees you from endless monthly subscriptions.`,Ke=`[0001] \u5927\u5BB6\u597D\uFF0C\u6B22\u8FCE\u6536\u542C\u672C\u671F\u521B\u4F5C\u8005\u6548\u7387\u5DE5\u5177\u4E13\u9898\u64AD\u5BA2\uFF01
+[0002] \u5BF9\u53CC\u8BED\u89C6\u9891\u521B\u4F5C\u8005\u800C\u8A00\uFF0C\u6700\u8017\u65F6\u7684\u5F80\u5F80\u662F\u5B57\u5E55\u6821\u5BF9\u4E0E\u65F6\u95F4\u8F74\u540C\u6B65\u3002
+[0003] \u5236\u4F5C\u53CC\u8BED\u5B57\u5E55\u65E2\u8981\u9010\u53E5\u4FEE\u9519\u522B\u5B57\uFF0C\u8FD8\u8981\u89E3\u51B3\u5E27\u7387\u97F3\u753B\u6F02\u79FB\u3002
+[0004] \u628A\u672A\u53D1\u5E03\u8BFE\u7A0B\u6587\u7A3F\u4E0A\u4F20\u5230\u964C\u751F\u5728\u7EBF\u7F51\u7AD9\uFF0C\u6F5C\u85CF\u7740\u4E0D\u5BB9\u5FFD\u89C6\u7684\u9690\u79C1\u98CE\u9669\u3002
+[0005] \u5176\u5B9E\u5168\u90E8\u5B57\u5E55\u90FD\u53EF\u4EE5\u5728\u672C\u5730\u6D4F\u89C8\u5668\u79BB\u7EBF\u7CBE\u4FEE\uFF0C\u4E00\u5B57\u8282\u90FD\u4E0D\u4F1A\u79BB\u5F00\u7535\u8111\u3002`});var qn=hn(()=>{De();We();Xe();var l={filename:"01_\u79D1\u6280\u64AD\u5BA2_\u4E2D\u82F1\u53CC\u8BED\u793A\u4F8B.srt",encoding:"UTF-8",originalCues:[],cues:[],undoStack:[],selectedIds:new Set,activeCueId:2,activeTab:"editor",filterMode:"all",searchQuery:"",diffMode:"side",assConfig:{...gt.cinema_gold},mediaType:null,mediaObjectUrl:null,mediaName:"",simTimer:null,lastValidation:null,washMode:"script",aiCopiedBlocks:new Set},c=n=>document.getElementById(n);function et(n){return n.map(e=>({...e}))}function U(){l.undoStack.push(et(l.cues)),l.undoStack.length>30&&l.undoStack.shift(),c("btn-undo").disabled=l.undoStack.length===0}function C(n,e="ok"){let r=c("toast-container"),t=document.createElement("div");t.className=`toast ${e}`,t.textContent=n,r.appendChild(t),setTimeout(()=>{t.remove()},2800)}function R(n){return String(n||"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;")}function tn(n,e){let r=URL.createObjectURL(n),t=document.createElement("a");t.href=r,t.download=e,document.body.appendChild(t),t.click(),setTimeout(()=>{URL.revokeObjectURL(r),t.remove()},500)}function lt(n,e,r="text/plain;charset=utf-8"){tn(new Blob([n],{type:r}),e)}function st(){return(l.filename||"subtitle").replace(/\.(srt|vtt|ass|ssa|txt)$/i,"")}function en(n=!1){let e=vt(Ze,"01_\u79D1\u6280\u64AD\u5BA2_\u4E2D\u82F1\u53CC\u8BED\u793A\u4F8B.srt");l.filename="01_\u79D1\u6280\u64AD\u5BA2_\u4E2D\u82F1\u53CC\u8BED\u793A\u4F8B.srt",l.encoding="UTF-8",l.originalCues=et(e.cues),l.cues=e.cues.map(r=>({...r,text:Ye[r.id]||r.text})),l.undoStack=[],l.selectedIds.clear(),l.activeCueId=2,c("btn-undo").disabled=!0,c("merge-top-text").value=oe,c("merge-bottom-text").value=le,zt(),A(),n&&C("\u5DF2\u91CD\u7F6E\u4E3A\u5185\u7F6E 18 \u53E5\u53CC\u8BED\u793A\u4F8B\uFF08\u542B 3 \u5904\u6821\u5BF9 Diff \u9AD8\u4EAE\u4E0E\u9AD8\u8BED\u901F/\u8D85\u957F\u884C\u544A\u8B66\uFF09")}async function Qe(n){let e=new Uint8Array(await n.arrayBuffer()),{text:r,encoding:t}=se(e),{format:s,cues:i}=vt(r,n.name);if(!i.length){C("\u672A\u8BC6\u522B\u5230\u6709\u6548\u5B57\u5E55\u6761\u76EE\uFF0C\u8BF7\u68C0\u67E5\u6587\u4EF6\u683C\u5F0F\uFF08\u652F\u6301 SRT / VTT / ASS\uFF09","err");return}U(),l.filename=n.name,l.encoding=t,l.originalCues=et(i),l.cues=et(i),l.selectedIds.clear(),l.activeCueId=i[0].id,zt(),A(),C(`\u5DF2\u79BB\u7EBF\u5BFC\u5165 ${n.name}\uFF08${s.toUpperCase()} \xB7 ${t} \xB7 \u5171 ${i.length} \u53E5\uFF09`)}function Je(n){rn(),l.mediaObjectUrl&&URL.revokeObjectURL(l.mediaObjectUrl);let e=URL.createObjectURL(n);l.mediaObjectUrl=e,l.mediaName=n.name;let r=c("media-video"),t=c("media-audio"),s=c("stage-placeholder"),i=c("stage-audio-banner"),a=n.type.startsWith("audio/")||/\.(mp3|wav|m4a|aac|ogg|flac)$/i.test(n.name);a?(l.mediaType="audio",r.pause(),r.removeAttribute("src"),r.classList.add("hidden"),s.classList.remove("hidden"),t.src=e,t.playbackRate=Number(c("playback-rate").value)||1,i.innerHTML=`<span class="hint-title">\u672C\u5730\u97F3\u9891\u5DF2\u5C31\u7EEA\uFF1A${R(n.name)}</span><span class="hint-sub">\u70B9\u51FB\u5DE6\u4FA7\u4EFB\u610F\u5B57\u5E55\u884C\uFF0C\u97F3\u9891\u5373\u523B\u7CBE\u51C6\u8DF3\u81F3\u8BE5\u6BEB\u79D2\u4F4D\u7F6E\u64AD\u653E</span>`):(l.mediaType="video",t.pause(),t.removeAttribute("src"),s.classList.add("hidden"),r.classList.remove("hidden"),r.src=e,r.playbackRate=Number(c("playback-rate").value)||1),c("media-status-label").textContent=`\u5DF2\u52A0\u8F7D\uFF1A${n.name}`,C(`\u672C\u5730${a?"\u97F3\u9891":"\u89C6\u9891"}\u5DF2\u52A0\u8F7D\uFF08\u96F6\u4E0A\u4F20\uFF0C\u7EAF\u6D4F\u89C8\u5668\u5185\u5B58\u64AD\u653E\uFF09`)}function nn(){return l.mediaType==="video"?c("media-video"):l.mediaType==="audio"?c("media-audio"):null}function ft(n,e=!1){if(!n)return;l.activeCueId=n.id;let r=nn();r&&(r.currentTime=n.startMs/1e3,e&&r.paused&&r.play().catch(()=>{})),sn(),yt(),Mt()}function rn(){l.simTimer&&(clearInterval(l.simTimer),l.simTimer=null,c("btn-play-toggle").textContent="\u64AD\u653E\u9884\u89C8")}function Bn(){let n=nn();if(n){n.paused?(n.play().catch(()=>{}),c("btn-play-toggle").textContent="\u6682\u505C\u64AD\u653E"):(n.pause(),c("btn-play-toggle").textContent="\u64AD\u653E\u9884\u89C8");return}if(l.simTimer){rn();return}c("btn-play-toggle").textContent="\u505C\u6B62\u8BD5\u770B",l.simTimer=setInterval(()=>{let r=(l.cues.findIndex(t=>t.id===l.activeCueId)+1)%Math.max(1,l.cues.length);l.cues[r]&&ft(l.cues[r],!1)},1800)}function ce(){let n=new Map(l.originalCues.map(r=>[r.id,r])),e=new Set;for(let r of l.cues){let t=n.get(r.id);(!t||t.text!==r.text||t.startMs!==r.startMs||t.endMs!==r.endMs)&&e.add(r.id)}return e}function A(){c("file-meta-badge").textContent=`${l.filename} \xB7 ${l.encoding} \xB7 ${l.cues.length} \u53E5`,xt(),yt(),Rt(),ln(),qt(),Mt(),Ft(),It()}function sn(){c("cue-tbody").querySelectorAll("tr.cue-row").forEach(e=>{e.classList.toggle("active",Number(e.dataset.cueId)===l.activeCueId)})}function xt(){let n=l.cues,e=ce(),r=0,t=0,s=new Map;for(let u=0;u<n.length;u++){let p=Be(n[u],u>0?n[u-1]:null);s.set(n[u].id,p),r+=p.cps,p.hasWarning&&t++}let i=n.length?n[n.length-1].endMs:0;c("stat-total").textContent=String(n.length),c("stat-duration").textContent=_(i),c("stat-cps").textContent=n.length?`${(r/n.length).toFixed(1)} \u5B57/\u79D2`:"0.0",c("stat-warnings").textContent=String(t),c("stat-modified").textContent=String(e.size),c("tl-all-count").textContent=String(n.length),c("tl-sel-count").textContent=String(l.selectedIds.size);let a=l.searchQuery.trim().toLowerCase(),o=n.filter(u=>{let p=s.get(u.id);return l.filterMode==="warn"&&!p.hasWarning||l.filterMode==="modified"&&!e.has(u.id)?!1:a?u.text.toLowerCase().includes(a)||String(u.id).includes(a):!0}),f=c("cue-tbody"),d=document.createDocumentFragment();for(let u of o){let p=s.get(u.id),h=e.has(u.id),v=u.id===l.activeCueId,m=l.selectedIds.has(u.id),g=document.createElement("tr");g.className=`cue-row${v?" active":""}${h?" modified":""}`,g.dataset.cueId=String(u.id);let x=[];if(h&&x.push('<span class="tag tag-mod">\u5DF2\u4FEE\u8BA2</span>'),p.warnings.length===0)x.push(`<span class="tag tag-ok">${p.cps.toFixed(1)} \u5B57/\u79D2</span>`);else for(let M of p.warnings.slice(0,2))x.push(`<span class="tag tag-${M.type}">${R(M.label)}</span>`);let y=Math.max(2,u.text.split(`
+`).length);g.innerHTML=`
+      <td class="td-sel"><input type="checkbox" class="row-chk" data-id="${u.id}" ${m?"checked":""}></td>
+      <td class="td-id">${u.id}</td>
+      <td>
+        <div class="time-stack">
+          <input type="text" class="time-input js-start" data-id="${u.id}" value="${P(u.startMs)}" aria-label="\u5F00\u59CB\u65F6\u95F4">
+          <input type="text" class="time-input js-end" data-id="${u.id}" value="${P(u.endMs)}" aria-label="\u7ED3\u675F\u65F6\u95F4">
+          <span class="time-dur">${p.durationSec.toFixed(2)}s</span>
+        </div>
+      </td>
+      <td>
+        <textarea class="cue-text-edit js-text" data-id="${u.id}" rows="${y}" spellcheck="false">${R(u.text)}</textarea>
+      </td>
+      <td>
+        <div class="meta-stack">${x.join("")}</div>
+      </td>
+    `,d.appendChild(g)}f.innerHTML="",f.appendChild(d),f.querySelectorAll("textarea.js-text").forEach(u=>{u.style.height="auto",u.style.height=`${Math.max(46,u.scrollHeight)}px`})}function an(n,e){if(!e){n.innerHTML="";return}let r=l.assConfig,t=String(e.text||"").split(`
+`).map(m=>m.trim()).filter(Boolean),s=t.filter(m=>O(m)),i=t.filter(m=>!O(m)),a="",o="";s.length&&i.length?(a=r.topLanguage==="en"?i.join(`
+`):s.join(`
+`),o=r.topLanguage==="en"?s.join(`
+`):i.join(`
+`)):t.length>=2?(a=t[0],o=t.slice(1).join(`
+`)):a=t[0]||"";let f=Math.max(13,Math.round(r.primarySize*.27)),d=Math.max(11,Math.round(r.secondarySize*.29)),u=Math.max(1,Math.round(r.outline*.55)),h=r.borderStyle===3?`background: rgba(11, 17, 32, ${r.backAlpha}); padding: 4px 12px; border-radius: 5px;`:`text-shadow: -${u}px -${u}px 0 ${r.outlineColor}, ${u}px -${u}px 0 ${r.outlineColor}, -${u}px ${u}px 0 ${r.outlineColor}, ${u}px ${u}px 0 ${r.outlineColor}, 0 2px 6px rgba(0,0,0,0.85);`,v="";a&&(v+=`<div class="ass-line-primary" style="color:${r.primaryColor};font-size:${f}px;font-weight:${r.boldPrimary?700:500};${h}">${R(a)}</div>`),o&&(v+=`<div class="ass-line-secondary" style="color:${r.secondaryColor};font-size:${d}px;font-weight:500;${h}">${R(o)}</div>`),n.innerHTML=v}function yt(){let n=l.cues.find(e=>e.id===l.activeCueId)||l.cues[0];n&&(c("stage-timecode").textContent=`${P(n.startMs)} \u2192 ${P(n.endMs)}`),an(c("stage-subtitle-overlay"),n)}function Rt(){let n=new Map(l.originalCues.map(s=>[s.id,s])),e=[];for(let s of l.cues){let i=n.get(s.id);i?(i.text!==s.text||i.startMs!==s.startMs||i.endMs!==s.endMs)&&e.push({id:s.id,origText:i.text,currText:s.text,timeChanged:i.startMs!==s.startMs||i.endMs!==s.endMs,startMs:s.startMs,origStartMs:i.startMs}):e.push({id:s.id,origText:"",currText:s.text,timeChanged:!1,startMs:s.startMs,origStartMs:s.startMs})}c("diff-summary-badge").textContent=`${e.length} \u5904\u4FEE\u8BA2\u5DEE\u5F02`;let r=c("diff-container");if(!e.length){r.innerHTML='<div class="diff-empty">\u5F53\u524D\u5B57\u5E55\u4E0E\u57FA\u51C6\u539F\u7A3F\u5B8C\u5168\u4E00\u81F4\u3002\u76F4\u63A5\u7F16\u8F91\u5DE6\u4FA7\u4EFB\u610F\u5B57\u5E55\u6587\u672C\u6216\u5E73\u79FB\u65F6\u95F4\u8F74\uFF0C\u6B64\u5904\u5C06\u4F7F\u7528 jsdiff \u5B9E\u65F6\u9AD8\u4EAE\u7EA2\u7EFF\u9010\u5B57\u5DEE\u5F02\u3002</div>';return}let t=e.slice(0,40).map(s=>{let i=jt(s.origText,s.currText),a=s.timeChanged?`<span class="tag tag-mod">${P(s.origStartMs)} \u2192 ${P(s.startMs)}</span>`:`<span class="mono">${P(s.startMs)}</span>`;if(l.diffMode==="inline"){let d=i.map(u=>u.removed?`<span class="diff-del">${R(u.value)}</span>`:u.added?`<span class="diff-ins">${R(u.value)}</span>`:R(u.value)).join("");return`
+        <div class="diff-item" data-jump-id="${s.id}">
+          <div class="diff-item-head"><strong>#${s.id} \u9010\u5B57\u4FEE\u8BA2\u5BF9\u6BD4</strong>${a}</div>
+          <div class="diff-pane">${d}</div>
+        </div>
+      `}let o=i.filter(d=>!d.added).map(d=>d.removed?`<span class="diff-del">${R(d.value)}</span>`:R(d.value)).join(""),f=i.filter(d=>!d.removed).map(d=>d.added?`<span class="diff-ins">${R(d.value)}</span>`:R(d.value)).join("");return`
+      <div class="diff-item" data-jump-id="${s.id}">
+        <div class="diff-item-head"><strong>#${s.id} \u5E76\u6392\u6821\u5BF9\u5BF9\u6BD4</strong>${a}</div>
+        <div class="diff-side-grid">
+          <div class="diff-pane"><span class="diff-pane-label">\u539F\u7A3F</span>${o||'<span class="muted-note">\uFF08\u65B0\u589E\u53E5\uFF09</span>'}</div>
+          <div class="diff-pane"><span class="diff-pane-label">\u6821\u5BF9\u540E</span>${f}</div>
+        </div>
+      </div>
+    `});r.innerHTML=t.join("")}function zt(){if(!l.cues.length)return;let n=l.cues[0],e=l.cues[l.cues.length-1];c("anchor-orig-1").value=P(n.startMs),c("anchor-target-1").value=P(n.startMs+300),c("anchor-orig-2").value=P(e.startMs),c("anchor-target-2").value=P(e.startMs+4200),on()}function on(){let n=H(c("anchor-orig-1").value),e=H(c("anchor-target-1").value),r=H(c("anchor-orig-2").value),t=H(c("anchor-target-2").value),s=c("stretch-calc-preview");if(n===null||e===null||r===null||t===null||Math.abs(r-n)<100||t<=e){s.innerHTML="\u8BF7\u8F93\u5165\u5408\u6CD5\u4E14\u9012\u589E\u7684\u8D77\u6B62\u65F6\u95F4\u7801\uFF08\u683C\u5F0F\u5982 00:01:24,000\uFF09";return}let i=(t-e)/(r-n),a=Math.round(e-n*i),o=a>=0?"+":"";s.innerHTML=`\u8BA1\u7B97\u9884\u89C8\uFF1A\u7EBF\u6027\u53D8\u901F\u7CFB\u6570 <strong>${i.toFixed(5)}x</strong> \xB7 \u96F6\u70B9\u504F\u79FB <strong>${o}${a}ms</strong>`}function ln(){let n=l.cues;if(!n.length){c("tl-sample-list").textContent="\u6682\u65E0\u5B57\u5E55\u6761\u76EE";return}let e=[];e.push(n[0]),n.length>2&&e.push(n[Math.floor(n.length/2)]),n.length>1&&e.push(n[n.length-1]),c("tl-sample-list").textContent=e.map(r=>`#${String(r.id).padStart(2,"0")}  ${P(r.startMs)} --> ${P(r.endMs)}   ${r.text.split(`
+`)[0].slice(0,26)}`).join(`
+`)}function qt(){let{cnCues:n,enCues:e}=Lt(l.cues);c("split-cn-count").textContent=String(n.length),c("split-en-count").textContent=String(e.length),c("split-cn-preview").value=n.length?tt(n):"\u5F53\u524D\u5B57\u5E55\u672A\u68C0\u6D4B\u5230\u72EC\u7ACB\u4E2D\u6587\u8F68",c("split-en-preview").value=e.length?tt(e):"\u5F53\u524D\u5B57\u5E55\u672A\u68C0\u6D4B\u5230\u72EC\u7ACB\u82F1\u6587\u8F68"}function On(){let n=c("preview-preset-select"),e=c("ass-preset-grid");n.innerHTML="",e.innerHTML="",Object.values(gt).forEach(r=>{let t=document.createElement("option");t.value=r.id,t.textContent=r.name,n.appendChild(t);let s=document.createElement("button");s.type="button",s.className=`preset-card${r.id===l.assConfig.id?" active":""}`,s.dataset.presetId=r.id,s.innerHTML=`<span class="preset-card-title">${R(r.name)}</span><span class="preset-card-desc">${R(r.desc)}</span>`,s.addEventListener("click",()=>cn(r.id)),e.appendChild(s)}),un()}function cn(n){let e=gt[n];e&&(l.assConfig={...e},c("preview-preset-select").value=n,document.querySelectorAll(".preset-card").forEach(r=>{r.classList.toggle("active",r.dataset.presetId===n)}),un(),yt(),Mt())}function un(){let n=l.assConfig;c("ass-primary-size").value=n.primarySize,c("ass-secondary-size").value=n.secondarySize,c("ass-primary-color").value=n.primaryColor,c("ass-secondary-color").value=n.secondaryColor,c("ass-outline").value=n.outline,c("ass-marginv").value=n.marginV}function Mt(){let n=Math.max(0,l.cues.findIndex(t=>t.id===l.activeCueId)),e=l.cues[n]||l.cues[0];c("style-cue-indicator").textContent=l.cues.length?`\u7B2C ${n+1} / ${l.cues.length} \u53E5`:"0 \u53E5",e&&(c("style-stage-tc").textContent=`${Tt(e.startMs)} \u2192 ${Tt(e.endMs)}`),an(c("style-subtitle-overlay"),e);let r=mt(l.cues.slice(0,6),l.assConfig);c("ass-code-preview").value=r.split(`
+`).slice(0,26).join(`
+`)}function Ft(){let n=He(l.cues,{chunkSize:Number(c("ai-chunk-size").value)||50,sourceTrack:c("ai-source-track").value,direction:c("ai-direction").value,glossary:c("ai-glossary").value});c("ai-blocks-summary").textContent=`\u5171 ${l.cues.length} \u53E5 \u2192 \u5207\u5206\u4E3A ${n.length} \u4E2A\u9632\u4E32\u884C\u6279\u6B21`;let e=c("ai-blocks-list");e.innerHTML="",n.forEach(r=>{let t=document.createElement("div");t.className="ai-block-card";let s=l.aiCopiedBlocks.has(r.index);t.innerHTML=`
+      <div class="ai-block-head">
+        <span class="ai-block-title">\u7B2C ${r.index}/${r.totalChunks} \u6279 \xB7 \u7F16\u53F7 [${String(r.firstId).padStart(4,"0")}] \u2013 [${String(r.lastId).padStart(4,"0")}]\uFF08${r.count} \u53E5\uFF09</span>
+        <button class="btn-xs ${s?"active":"btn-xs-primary"}" data-copy-block="${r.index}">${s?"\u5DF2\u590D\u5236":"\u590D\u5236\u672C\u6279\u63D0\u793A\u8BCD"}</button>
+      </div>
+      <div class="ai-block-preview mono">${R(r.prompt.slice(0,420))}${r.prompt.length>420?`
+...`:""}</div>
+    `,t.querySelector("button").addEventListener("click",async()=>{try{await navigator.clipboard.writeText(r.prompt)}catch{let i=document.createElement("textarea");i.value=r.prompt,document.body.appendChild(i),i.select(),document.execCommand("copy"),i.remove()}l.aiCopiedBlocks.add(r.index),Ft(),C(`\u5DF2\u590D\u5236\u7B2C ${r.index}/${r.totalChunks} \u6279\u63D0\u793A\u8BCD\uFF08${r.count} \u53E5\uFF09\uFF0C\u76F4\u63A5\u7C98\u8D34\u7ED9\u4EFB\u610F\u5927\u6A21\u578B\u5373\u53EF`)}),e.appendChild(t)})}function Ut(){let n=c("ai-paste-input").value,e=Ve(n,l.cues);l.lastValidation=e;let r=c("ai-validation-report"),t=c("btn-ai-inject");if(e.matchedCount===0)return r.className="validation-box err",r.textContent="\u672A\u8BC6\u522B\u5230\u6709\u6548 [0001] \u7F16\u53F7\u884C\uFF0C\u8BF7\u786E\u8BA4\u5DF2\u7C98\u8D34\u5927\u6A21\u578B\u8FD4\u56DE\u7684\u5E26\u7F16\u53F7\u8BD1\u6587\u3002",t.disabled=!0,e;let s=[];return e.duplicateIds.length&&s.push(`\u91CD\u590D\u7F16\u53F7\uFF1A${e.duplicateIds.slice(0,8).join(", ")}`),e.extraIds.length&&s.push(`\u8D8A\u754C\u7F16\u53F7\uFF1A${e.extraIds.slice(0,8).join(", ")}`),e.emptyIds.length&&s.push(`\u7A7A\u8BD1\u6587\u7F16\u53F7\uFF1A${e.emptyIds.slice(0,8).join(", ")}`),e.missingInRange.length&&s.push(`\u533A\u95F4\u5185\u7F3A\u5931\u7F16\u53F7\uFF1A${e.missingInRange.slice(0,8).join(", ")}`),e.isFullAligned?(r.className="validation-box ok",r.innerHTML=`<strong>\u6821\u9A8C\u901A\u8FC7\uFF08100% \u5168\u91CF\u7F16\u53F7\u7CBE\u51C6\u5BF9\u9F50\uFF09</strong>\uFF1A\u5171\u5339\u914D ${e.matchedCount}/${e.totalCues} \u53E5\uFF0C0 \u7F3A\u53F7\u30010 \u91CD\u53F7\u30010 \u8D8A\u754C\uFF0C\u53EF\u5B89\u5168\u4E00\u952E\u56DE\u586B\uFF01`,t.disabled=!1):e.isRangeAligned?(r.className="validation-box ok",r.innerHTML=`<strong>\u5206\u6279\u6821\u9A8C\u901A\u8FC7\uFF08\u533A\u95F4 100% \u8FDE\u7EED\u5BF9\u9F50\uFF09</strong>\uFF1A\u5DF2\u8BC6\u522B ${e.matchedCount}/${e.totalCues} \u53E5\uFF08\u5206\u6279\u56DE\u586B\u6A21\u5F0F\uFF0C0 \u7F3A\u53F7\u30010 \u51B2\u7A81\uFF09\uFF0C\u53EF\u7ACB\u5373\u7CBE\u51C6\u6CE8\u5165\u8FD9 ${e.matchedCount} \u53E5\uFF01`,t.disabled=!1):(r.className="validation-box warn",r.innerHTML=`<strong>\u68C0\u6D4B\u5230\u5BF9\u9F50\u5F02\u5E38</strong>\uFF08\u5DF2\u5339\u914D ${e.matchedCount}/${e.totalCues} \u53E5\uFF09\uFF1A${R(s.join("\uFF1B"))}\u3002\u60A8\u53EF\u4FEE\u590D\u540E\u91CD\u9A8C\uFF0C\u6216\u4ECD\u6309\u5DF2\u5339\u914D\u7F16\u53F7\u5C40\u90E8\u56DE\u586B\u3002`,t.disabled=!1),e}function It(){let n=Ot(l.cues,{mode:l.washMode,lang:c("wash-lang").value,chapterIntervalSec:Number(c("wash-interval").value)||25,title:c("wash-title").value});c("wash-output").value=n.text,c("wash-stats-badge").textContent=`${n.stats.chars} \u5B57 \xB7 ${n.stats.paragraphs} \u8282 \xB7 \u7EA6 ${n.stats.readMin} \u5206\u949F\u9605\u8BFB`}function Un(){let n=st(),{cnCues:e,enCues:r}=Lt(l.cues),t=Ot(l.cues,{mode:"script",lang:"cn",title:n}).text,s=Ot(l.cues,{mode:"podcast_notes",lang:"cn",title:n}).text,i={[`${n}_\u53CC\u8BED\u7CBE\u4FEE.srt`]:Y(tt(l.cues)),[`${n}_\u53CC\u8BED\u7CBE\u4FEE.vtt`]:Y(Bt(l.cues)),[`${n}_\u5F71\u89C6\u53CC\u8BED\u6837\u5F0F.ass`]:Y(mt(l.cues,l.assConfig)),[`${n}_\u7EAF\u6587\u672C\u53E3\u64AD\u7A3F.txt`]:Y(t),[`${n}_\u65F6\u95F4\u6233\u64AD\u5BA2\u7B14\u8BB0.md`]:Y(s)};e.length&&(i[`${n}_\u7EAF\u4E2D\u6587\u8F68.srt`]=Y(tt(e))),r.length&&(i[`${n}_\u7EAF\u82F1\u6587\u8F68.srt`]=Y(tt(r)));let a=re(i,{level:6});tn(new Blob([a],{type:"application/zip"}),`${n}_\u5B57\u5E55\u5FEB\u5200\u5168\u5957\u5BFC\u51FA.zip`),C(`\u5DF2\u6253\u5305\u5BFC\u51FA ${Object.keys(i).length} \u4E2A\u6210\u54C1\u6587\u4EF6\uFF08ZIP\uFF09`)}function Rn(){document.querySelectorAll(".nav-tab").forEach(t=>{t.addEventListener("click",()=>{let s=t.dataset.tab;l.activeTab=s,document.querySelectorAll(".nav-tab").forEach(i=>{let a=i.dataset.tab===s;i.classList.toggle("active",a),i.setAttribute("aria-selected",String(a))}),document.querySelectorAll(".tab-panel").forEach(i=>{i.classList.toggle("active",i.id===`panel-${s}`)}),s==="style"&&Mt(),s==="wash"&&It(),s==="bilingual"&&qt(),s==="timeline"&&ln(),s==="ai"&&Ft()})}),c("input-sub-file").addEventListener("change",t=>{t.target.files&&t.target.files[0]&&Qe(t.target.files[0]),t.target.value=""}),c("input-media-file").addEventListener("change",t=>{t.target.files&&t.target.files[0]&&Je(t.target.files[0]),t.target.value=""}),c("btn-load-demo").addEventListener("click",()=>en(!0)),c("btn-undo").addEventListener("click",()=>{l.undoStack.length&&(l.cues=l.undoStack.pop(),c("btn-undo").disabled=l.undoStack.length===0,A(),C("\u5DF2\u64A4\u9500\u4E0A\u4E00\u6B65\u4FEE\u6539"))}),c("btn-export-srt").addEventListener("click",()=>{lt(tt(l.cues),`${st()}_\u7CBE\u4FEE.srt`),C("\u5DF2\u5BFC\u51FA\u6807\u51C6 SRT \u5B57\u5E55\u6587\u4EF6")}),c("btn-export-vtt").addEventListener("click",()=>{lt(Bt(l.cues),`${st()}_\u7CBE\u4FEE.vtt`,"text/vtt;charset=utf-8"),C("\u5DF2\u5BFC\u51FA\u6807\u51C6 WebVTT \u5B57\u5E55\u6587\u4EF6")}),c("btn-export-ass").addEventListener("click",()=>{lt(mt(l.cues,l.assConfig),`${st()}_\u5F71\u89C6\u53CC\u8BED.ass`),C(`\u5DF2\u5BFC\u51FA\u5F71\u89C6\u7EA7\u53CC\u8BED ASS\uFF08${l.assConfig.name}\uFF09`)}),c("btn-style-export-ass").addEventListener("click",()=>{lt(mt(l.cues,l.assConfig),`${st()}_\u5F71\u89C6\u53CC\u8BED.ass`),C(`\u5DF2\u5BFC\u51FA\u5F71\u89C6\u7EA7\u53CC\u8BED ASS\uFF08${l.assConfig.name}\uFF09`)}),c("btn-export-zip").addEventListener("click",Un),document.querySelectorAll("[data-quick-shift]").forEach(t=>{t.addEventListener("click",()=>{let s=Number(t.dataset.quickShift);U(),l.cues=Pt(l.cues,s),A(),C(`\u65F6\u95F4\u8F74\u5DF2\u6574\u4F53\u5E73\u79FB ${s>0?"+":""}${s}ms`)})}),c("btn-quick-shift-apply").addEventListener("click",()=>{let t=Number(c("quick-shift-input").value)||0;t&&(U(),l.cues=Pt(l.cues,t),A(),C(`\u65F6\u95F4\u8F74\u5DF2\u6574\u4F53\u5E73\u79FB ${t>0?"+":""}${t}ms`))}),c("cue-search").addEventListener("input",t=>{l.searchQuery=t.target.value,xt()}),c("cue-filter-group").addEventListener("click",t=>{let s=t.target.closest(".fp");s&&(l.filterMode=s.dataset.filter,document.querySelectorAll("#cue-filter-group .fp").forEach(i=>i.classList.toggle("active",i===s)),xt())}),c("btn-quick-swap").addEventListener("click",()=>{U();let t=ie(l.cues);l.cues=t.cues,A(),C(`\u5DF2\u5B8C\u6210 ${t.swappedCount} \u53E5\u53CC\u8BED\u4E0A\u4E0B\u987A\u5E8F\u4E92\u6362`)}),c("btn-quick-wrap").addEventListener("click",()=>{U();let t=ae(l.cues,{maxCjkChars:Number(c("wrap-max-cjk").value)||18});l.cues=t.cues,A(),C(`\u667A\u80FD\u6807\u70B9\u65AD\u884C\u5B8C\u6210\uFF1A\u5DF2\u4F18\u5316 ${t.affected} \u53E5\u957F\u884C`)}),c("btn-add-cue").addEventListener("click",()=>{U();let t=l.cues[l.cues.length-1],s=t?t.endMs+200:0,i=l.cues.length+1;l.cues.push({id:i,startMs:s,endMs:s+3e3,text:`\u65B0\u589E\u4E2D\u6587\u5B57\u5E55
+New English subtitle`}),l.activeCueId=i,A(),C(`\u5DF2\u65B0\u589E\u7B2C #${i} \u53E5\u5B57\u5E55`)}),c("chk-select-all").addEventListener("change",t=>{t.target.checked?l.cues.forEach(s=>l.selectedIds.add(s.id)):l.selectedIds.clear(),xt()}),c("cue-tbody").addEventListener("click",t=>{let s=t.target.closest(".row-chk");if(s){let o=Number(s.dataset.id);s.checked?l.selectedIds.add(o):l.selectedIds.delete(o),c("tl-sel-count").textContent=String(l.selectedIds.size);return}let i=t.target.closest("tr.cue-row");if(!i)return;let a=l.cues.find(o=>o.id===Number(i.dataset.cueId));a&&ft(a,!1)}),c("cue-tbody").addEventListener("input",t=>{let s=t.target.closest(".js-text");if(!s)return;s.style.height="auto",s.style.height=`${Math.max(46,s.scrollHeight)}px`;let i=Number(s.dataset.id),a=l.cues.find(f=>f.id===i);if(!a)return;a.text=s.value,l.activeCueId=i,yt(),Rt();let o=ce().size;c("stat-modified").textContent=String(o)}),c("cue-tbody").addEventListener("change",t=>{let s=t.target.closest(".js-start, .js-end");if(s){let i=Number(s.dataset.id),a=l.cues.find(f=>f.id===i),o=H(s.value);if(!a||o===null){C("\u65F6\u95F4\u7801\u683C\u5F0F\u65E0\u6548\uFF0C\u8BF7\u4F7F\u7528 HH:MM:SS,mmm","err"),xt();return}U(),s.classList.contains("js-start")?(a.startMs=o,a.endMs<=a.startMs&&(a.endMs=a.startMs+500)):a.endMs=Math.max(a.startMs+100,o),A();return}t.target.closest(".js-text")&&(xt(),qt(),Mt())}),["media-video","media-audio"].forEach(t=>{let s=c(t);s.addEventListener("timeupdate",()=>{let i=Math.round(s.currentTime*1e3),a=l.cues.find(o=>i>=o.startMs&&i<=o.endMs);a&&a.id!==l.activeCueId?(l.activeCueId=a.id,sn(),yt()):a||(c("stage-subtitle-overlay").innerHTML=""),c("media-status-label").textContent=`${l.mediaName} \xB7 ${_(i)}`}),s.addEventListener("pause",()=>{c("btn-play-toggle").textContent="\u64AD\u653E\u9884\u89C8"}),s.addEventListener("play",()=>{c("btn-play-toggle").textContent="\u6682\u505C\u64AD\u653E"})}),c("btn-play-toggle").addEventListener("click",Bn),c("playback-rate").addEventListener("change",t=>{let s=Number(t.target.value)||1;c("media-video").playbackRate=s,c("media-audio").playbackRate=s}),c("btn-prev-cue").addEventListener("click",()=>{let t=l.cues.findIndex(s=>s.id===l.activeCueId);t>0&&ft(l.cues[t-1],!1)}),c("btn-next-cue").addEventListener("click",()=>{let t=l.cues.findIndex(s=>s.id===l.activeCueId);t>=0&&t<l.cues.length-1&&ft(l.cues[t+1],!1)}),c("preview-preset-select").addEventListener("change",t=>cn(t.target.value)),c("btn-diff-side").addEventListener("click",()=>{l.diffMode="side",c("btn-diff-side").classList.add("active"),c("btn-diff-inline").classList.remove("active"),Rt()}),c("btn-diff-inline").addEventListener("click",()=>{l.diffMode="inline",c("btn-diff-inline").classList.add("active"),c("btn-diff-side").classList.remove("active"),Rt()}),c("btn-diff-reset").addEventListener("click",()=>{U(),l.cues=et(l.originalCues),A(),C("\u5DF2\u6062\u590D\u5168\u90E8\u5B57\u5E55\u4E3A\u57FA\u51C6\u539F\u7A3F")}),c("btn-diff-rebase").addEventListener("click",()=>{l.originalCues=et(l.cues),A(),C("\u5DF2\u5C06\u5F53\u524D\u5B57\u5E55\u7248\u672C\u8BBE\u4E3A\u65B0\u7684 Diff \u5BF9\u6BD4\u57FA\u51C6")}),c("diff-container").addEventListener("click",t=>{let s=t.target.closest(".diff-item");if(!s)return;let i=l.cues.find(a=>a.id===Number(s.dataset.jumpId));i&&ft(i,!1)}),document.querySelectorAll("[data-tl-preset]").forEach(t=>{t.addEventListener("click",()=>{c("tl-shift-ms").value=t.dataset.tlPreset})}),c("btn-tl-shift-apply").addEventListener("click",()=>{let t=Number(c("tl-shift-ms").value)||0,s=document.querySelector('input[name="shift-scope"]:checked').value;if(s==="selected"&&l.selectedIds.size===0){C("\u8BF7\u5148\u5728\u300C\u6821\u5BF9\u4E0E Diff\u300D\u5DE6\u4FA7\u52FE\u9009\u9700\u8981\u5E73\u79FB\u7684\u5B57\u5E55\u884C","warn");return}U(),l.cues=Pt(l.cues,t,s==="selected"?l.selectedIds:null),A(),C(`\u5DF2\u5B8C\u6210\u65F6\u95F4\u8F74\u5E73\u79FB ${t>0?"+":""}${t}ms`)}),document.querySelectorAll("[data-fps-pair]").forEach(t=>{t.addEventListener("click",()=>{let[s,i]=t.dataset.fpsPair.split(",");c("fps-from").value=s,c("fps-to").value=i})}),c("btn-fps-apply").addEventListener("click",()=>{try{let t=Number(c("fps-from").value),s=Number(c("fps-to").value);U();let i=Ue(l.cues,t,s);l.cues=i.cues,A(),C(`\u5E27\u7387\u6362\u7B97\u5B8C\u6210\uFF08${t} \u2192 ${s} fps\uFF0C\u7CFB\u6570 ${i.scale.toFixed(5)}x\uFF09`)}catch(t){C(t.message,"err")}}),c("btn-fix-overlaps").addEventListener("click",()=>{U();let t=Re(l.cues,40);l.cues=t.cues,A(),C(t.fixedCount?`\u5DF2\u4FEE\u590D ${t.fixedCount} \u5904\u65F6\u95F4\u8F74\u91CD\u53E0`:"\u5F53\u524D\u65F6\u95F4\u8F74\u65E0\u91CD\u53E0\uFF0C\u975E\u5E38\u6574\u6D01")}),["anchor-orig-1","anchor-target-1","anchor-orig-2","anchor-target-2"].forEach(t=>{c(t).addEventListener("input",on)}),c("btn-fill-anchors").addEventListener("click",zt),c("btn-stretch-apply").addEventListener("click",()=>{try{let t=H(c("anchor-orig-1").value),s=H(c("anchor-target-1").value),i=H(c("anchor-orig-2").value),a=H(c("anchor-target-2").value);U();let o=Oe(l.cues,t,s,i,a);l.cues=o.cues,A(),C(`\u53CC\u951A\u70B9\u7EBF\u6027\u62C9\u4F38\u5B8C\u6210\uFF08\u7CFB\u6570 ${o.scale.toFixed(4)}x\uFF0C\u5168\u90E8 ${l.cues.length} \u53E5\u5DF2\u540C\u6B65\uFF09`)}catch(t){C(t.message,"err")}});let n=(t,s)=>{c(t).addEventListener("change",async i=>{let a=i.target.files&&i.target.files[0];if(!a)return;let o=new Uint8Array(await a.arrayBuffer()),{text:f}=se(o);c(s).value=f,C(`\u5DF2\u8F7D\u5165\u8F68\u9053\u6587\u4EF6\uFF1A${a.name}`),i.target.value=""})};n("input-merge-top","merge-top-text"),n("input-merge-bottom","merge-bottom-text"),c("btn-load-merge-demo").addEventListener("click",()=>{c("merge-top-text").value=oe,c("merge-bottom-text").value=le,C("\u5DF2\u586B\u5165\u5E26\u65F6\u95F4\u504F\u5DEE\u7684\u4E2D\u82F1\u72EC\u7ACB\u53CC\u8F68\u793A\u4F8B")}),c("btn-run-merge").addEventListener("click",()=>{let t=vt(c("merge-top-text").value,"top.srt").cues,s=vt(c("merge-bottom-text").value,"bot.srt").cues;if(!t.length||!s.length){C("\u8BF7\u540C\u65F6\u63D0\u4F9B\u6709\u6548\u7684\u4E0A\u884C\u4E3B\u8F68\u4E0E\u4E0B\u884C\u526F\u8F68\u5B57\u5E55\u5185\u5BB9","err");return}let i=Number(c("merge-tolerance").value)||600;U();let a=qe(t,s,i);l.cues=a.cues,l.originalCues=et(a.cues),l.filename="\u4E2D\u82F1\u53CC\u8BED\u667A\u80FD\u5408\u5E76.srt",l.activeCueId=a.cues[0].id,zt(),A();let o=c("merge-result-banner");o.classList.remove("hidden"),o.textContent=`\u5408\u5E76\u5B8C\u6210\uFF1A\u5171\u751F\u6210 ${a.cues.length} \u53E5\u53CC\u8BED\u5B57\u5E55\uFF08\u6210\u529F\u91CD\u53E0\u914D\u5BF9 ${a.matchedPairs} \u5BF9\uFF0C\u4E3B\u8F68\u72EC\u6709 ${a.unmatchedTop} \u53E5\uFF0C\u526F\u8F68\u72EC\u6709 ${a.unmatchedBottom} \u53E5\uFF09\uFF0C\u5DF2\u8F7D\u5165\u4E3B\u5DE5\u4F5C\u53F0\u3002`,C(`\u53CC\u8F68\u5408\u5E76\u6210\u529F\uFF1A\u7CBE\u51C6\u5339\u914D ${a.matchedPairs} \u5BF9\u53CC\u8BED\u5B57\u5E55`)}),c("btn-bilingual-swap").addEventListener("click",()=>{U();let t=ie(l.cues);l.cues=t.cues,A(),C(`\u5DF2\u5C06 ${t.swappedCount} \u53E5\u53CC\u8BED\u5B57\u5E55\u4E0A\u4E0B\u987A\u5E8F\u4E92\u6362`)}),c("btn-split-preview").addEventListener("click",()=>{qt(),C("\u5DF2\u5B9E\u65F6\u5237\u65B0\u4E2D\u82F1\u72EC\u7ACB\u5355\u8F68\u62C6\u5206\u7ED3\u679C")}),c("btn-split-dl-cn").addEventListener("click",()=>{let{cnCues:t}=Lt(l.cues);if(!t.length)return C("\u672A\u68C0\u6D4B\u5230\u4E2D\u6587\u8F68\u5B57\u5E55","warn");lt(tt(t),`${st()}_\u7EAF\u4E2D\u6587\u8F68.srt`),C(`\u5DF2\u5BFC\u51FA\u7EAF\u4E2D\u6587\u8F68\uFF08${t.length} \u53E5\uFF09`)}),c("btn-split-dl-en").addEventListener("click",()=>{let{enCues:t}=Lt(l.cues);if(!t.length)return C("\u672A\u68C0\u6D4B\u5230\u82F1\u6587\u8F68\u5B57\u5E55","warn");lt(tt(t),`${st()}_\u7EAF\u82F1\u6587\u8F68.srt`),C(`\u5DF2\u5BFC\u51FA\u7EAF\u82F1\u6587\u8F68\uFF08${t.length} \u53E5\uFF09`)}),c("btn-apply-smart-wrap").addEventListener("click",()=>{U();let t=Number(c("wrap-max-cjk").value)||18,s=Number(c("wrap-max-latin").value)||44,i=c("wrap-strip-punct").checked,a=ae(l.cues,{maxCjkChars:t,maxLatinChars:s,stripTrailingPunct:i});l.cues=a.cues,A(),c("wrap-status-note").textContent=`\u6700\u8FD1\u6267\u884C\uFF1A\u5DF2\u6309\u4E2D\u6587 \u2264${t} \u5B57\u81EA\u52A8\u4F18\u5316 ${a.affected} \u53E5\u5B57\u5E55`,C(`\u667A\u80FD\u65AD\u884C\u5B8C\u6210\uFF1A\u4F18\u5316 ${a.affected} \u53E5\u957F\u5B57\u5E55`)});let e=(t,s,i)=>{c(t).addEventListener("input",a=>{l.assConfig[s]=i?Number(a.target.value):a.target.value,yt(),Mt()})};e("ass-primary-size","primarySize",!0),e("ass-secondary-size","secondarySize",!0),e("ass-primary-color","primaryColor",!1),e("ass-secondary-color","secondaryColor",!1),e("ass-outline","outline",!0),e("ass-marginv","marginV",!0),c("btn-style-prev").addEventListener("click",()=>{let t=l.cues.findIndex(s=>s.id===l.activeCueId);t>0&&ft(l.cues[t-1],!1)}),c("btn-style-next").addEventListener("click",()=>{let t=l.cues.findIndex(s=>s.id===l.activeCueId);t>=0&&t<l.cues.length-1&&ft(l.cues[t+1],!1)}),["ai-chunk-size","ai-source-track","ai-direction","ai-glossary"].forEach(t=>{c(t).addEventListener("change",()=>{l.aiCopiedBlocks.clear(),Ft()})}),c("btn-ai-generate").addEventListener("click",()=>{l.aiCopiedBlocks.clear(),Ft(),C("\u5DF2\u5237\u65B0\u9632\u4E32\u884C\u7FFB\u8BD1\u63D0\u793A\u8BCD\u5206\u5757")}),c("btn-ai-fill-sample").addEventListener("click",()=>{c("ai-paste-input").value=Ke,Ut()}),c("ai-paste-input").addEventListener("input",()=>{c("ai-paste-input").value.trim()&&Ut()}),c("btn-ai-validate").addEventListener("click",Ut),c("btn-ai-inject").addEventListener("click",()=>{let t=Ut();if(!t.matchedCount)return;U();let s=c("ai-inject-mode").value,i=Ge(l.cues,t.parsedMap,s);l.cues=i.cues,A(),C(`\u5DF2\u7CBE\u51C6\u56DE\u586B ${i.injectedCount} \u53E5\u8BD1\u6587\u5230\u65F6\u95F4\u8F74\uFF01\u53EF\u5728\u300C\u6821\u5BF9\u4E0E Diff\u300D\u67E5\u770B\u5BF9\u6BD4`)}),c("wash-mode-group").addEventListener("click",t=>{let s=t.target.closest(".wash-mode-btn");s&&(l.washMode=s.dataset.washMode,document.querySelectorAll(".wash-mode-btn").forEach(i=>i.classList.toggle("active",i===s)),It())}),["wash-lang","wash-title","wash-interval"].forEach(t=>{c(t).addEventListener("input",It)}),c("btn-wash-run").addEventListener("click",()=>{It(),C("\u5DF2\u91CD\u65B0\u6D17\u7A3F\u751F\u6210\u6210\u6587")}),c("btn-wash-copy").addEventListener("click",async()=>{let t=c("wash-output").value;try{await navigator.clipboard.writeText(t)}catch{c("wash-output").select(),document.execCommand("copy")}C("\u5DF2\u590D\u5236\u6D17\u7A3F\u5168\u6587\u5230\u526A\u8D34\u677F")}),c("btn-wash-export-txt").addEventListener("click",()=>{lt(c("wash-output").value,`${st()}_\u6D17\u7A3F\u53E3\u64AD\u7A3F.txt`),C("\u5DF2\u5BFC\u51FA .TXT \u6587\u7A3F")}),c("btn-wash-export-md").addEventListener("click",()=>{lt(c("wash-output").value,`${st()}_\u6D17\u7A3F\u7B14\u8BB0.md`,"text/markdown;charset=utf-8"),C("\u5DF2\u5BFC\u51FA .MD \u7B14\u8BB0\u6587\u7A3F")});let r=0;window.addEventListener("dragenter",t=>{t.preventDefault(),r++,c("drop-overlay").classList.remove("hidden")}),window.addEventListener("dragover",t=>t.preventDefault()),window.addEventListener("dragleave",t=>{t.preventDefault(),r=Math.max(0,r-1),r===0&&c("drop-overlay").classList.add("hidden")}),window.addEventListener("drop",t=>{t.preventDefault(),r=0,c("drop-overlay").classList.add("hidden");let s=Array.from(t.dataTransfer.files||[]);for(let i of s)/\.(srt|vtt|ass|ssa)$/i.test(i.name)?Qe(i):(i.type.startsWith("video/")||i.type.startsWith("audio/")||/\.(mp4|webm|mov|mkv|mp3|wav|m4a|ogg)$/i.test(i.name))&&Je(i)})}function _e(){On(),Rn(),en(!1),window.__SUBTITLE_KNIFE__={getState:()=>({filename:l.filename,cueCount:l.cues.length,activeCueId:l.activeCueId,activeTab:l.activeTab,modifiedCount:ce().size,assPreset:l.assConfig.id,cues:et(l.cues)}),loadText:(n,e="custom.srt")=>{let r=vt(n,e);return l.filename=e,l.originalCues=et(r.cues),l.cues=et(r.cues),l.activeCueId=r.cues[0]?.id||1,zt(),A(),r},exportSRT:()=>tt(l.cues),exportVTT:()=>Bt(l.cues),exportASS:()=>mt(l.cues,l.assConfig)}}document.readyState==="loading"?document.addEventListener("DOMContentLoaded",_e):_e()});qn();})();
+</script>
+</body>
+</html>

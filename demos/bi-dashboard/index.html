@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="ocean-blue">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SmartBI Dashboard Studio — Free Local CSV/Excel BI &amp; Pivot Workbench | 智数看板 · MAX AI Studio</title>
+  <meta name="description" content="100% local zero-upload browser BI workbench for CSV (auto GBK/UTF-8) &amp; multi-sheet Excel: 5 KPI cards, 4 linked cross-filtering charts, 6 executive themes &amp; HD export." />
+  <link rel="canonical" href="https://maudie0308.github.io/max-ai-studio/demos/bi-dashboard/" />
+  <meta property="og:title" content="SmartBI Dashboard Studio — 100% Local CSV/Excel BI &amp; Pivot Workbench | MAX AI Studio" />
+  <meta property="og:description" content="Explore CSV and Excel workbooks with linked cross-filtering ECharts, 5 KPI cards, and 6 themes 100% locally in your browser with zero cloud upload." />
+  <meta property="og:url" content="https://maudie0308.github.io/max-ai-studio/demos/bi-dashboard/" />
+  <meta property="og:image" content="https://maudie0308.github.io/max-ai-studio/assets/og-cover.png" />
+  <meta property="og:type" content="website" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230b192c'/%3E%3Crect x='6' y='17' width='4.5' height='9' rx='1.5' fill='%2338bdf8'/%3E%3Crect x='13.75' y='11' width='4.5' height='15' rx='1.5' fill='%2334d399'/%3E%3Crect x='21.5' y='6' width='4.5' height='20' rx='1.5' fill='%23f59e0b'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="./styles.css" />
+  <style>.max-demo-bar{flex-shrink:0;background:linear-gradient(90deg,#0b1020 0%,#172554 55%,#064e3b 100%);border-bottom:1px solid rgba(56,189,248,.32);color:#e2e8f0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;font-size:12px;line-height:1.4;padding:5px 14px;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;z-index:60;position:relative}.max-demo-left,.max-demo-right{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.max-demo-home{color:#fff;font-weight:750;text-decoration:none;display:inline-flex;align-items:center;gap:5px;padding:2px 9px;border-radius:6px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.16)}.max-demo-home:hover{background:rgba(255,255,255,.18)}.max-demo-badge{background:rgba(16,185,129,.18);border:1px solid rgba(52,211,153,.4);color:#6ee7b7;font-weight:700;padding:2px 8px;border-radius:999px;font-size:11px;white-space:nowrap}.max-demo-copy{color:#cbd5e1;font-size:12px}.max-demo-link{color:#e2e8f0;text-decoration:none;font-weight:650;padding:2px 9px;border-radius:6px;border:1px solid rgba(148,163,184,.28);background:rgba(15,23,42,.65);white-space:nowrap;transition:.15s}.max-demo-link:hover{border-color:#38bdf8;color:#fff}.max-demo-cta{background:linear-gradient(135deg,#059669,#10b981);border-color:transparent;color:#022c22;font-weight:800}.max-demo-cta:hover{filter:brightness(1.08);color:#022c22}.max-demo-cyan{background:linear-gradient(135deg,#0284c7,#38bdf8);border-color:transparent;color:#082f49;font-weight:800}.max-demo-cyan:hover{filter:brightness(1.08);color:#082f49}.max-demo-gold{background:linear-gradient(135deg,#f59e0b,#fbbf24);border-color:transparent;color:#1c1917;font-weight:800}.max-demo-gold:hover{filter:brightness(1.06);color:#1c1917}.max-demo-lic{color:#94a3b8;text-decoration:underline;font-size:11.5px;white-space:nowrap}.max-demo-lic:hover{color:#e2e8f0}</style>
+</head>
+<body>
+  <div id="max-studio-banner" class="max-demo-bar" role="region" aria-label="MAX AI Studio">
+    <div class="max-demo-left">
+      <a class="max-demo-home" href="https://maudie0308.github.io/max-ai-studio/">← MAX AI Studio</a>
+      <span class="max-demo-badge">FREE LOCAL DEMO · 0 BYTES UPLOADED</span>
+      <span class="max-demo-copy">Automate Excel/CSV ETL &amp; Office BI reports via AI Agents:</span>
+    </div>
+    <div class="max-demo-right">
+      <a class="max-demo-link max-demo-cta" href="https://apify.com/juicy_attic/dataforge-mcp" target="_blank" rel="noopener">DataForge MCP ↗</a>
+      <a class="max-demo-link max-demo-cyan" href="https://apify.com/juicy_attic/docforge-mcp" target="_blank" rel="noopener">DocForge MCP ↗</a>
+      <a class="max-demo-link" href="https://maudie0308.github.io/max-ai-studio/#desktop-kits">Offline Pro Kits</a>
+      <a class="max-demo-link max-demo-gold" href="https://paypal.me/maxmaudie0308" target="_blank" rel="noopener">Pro Kit / PayPal</a>
+      <a class="max-demo-lic" href="./THIRD_PARTY_LICENSES.txt" target="_blank" rel="noopener">Licenses</a>
+    </div>
+  </div>
+  <div id="app" class="app-shell">
+    <!-- ==================== TOP EXECUTIVE HEADER ==================== -->
+    <header class="topbar">
+      <div class="topbar-left">
+        <div class="brand">
+          <svg class="brand-logo" viewBox="0 0 32 32" aria-hidden="true">
+            <rect width="32" height="32" rx="8" fill="currentColor" opacity="0.16" />
+            <rect x="6" y="17" width="4.5" height="9" rx="1.5" fill="var(--c1)" />
+            <rect x="13.75" y="11" width="4.5" height="15" rx="1.5" fill="var(--c2)" />
+            <rect x="21.5" y="6" width="4.5" height="20" rx="1.5" fill="var(--c3)" />
+          </svg>
+          <div class="brand-text">
+            <span class="brand-name">智数看板</span>
+            <span class="brand-badge">离线 BI 工坊</span>
+          </div>
+        </div>
+
+        <div class="dataset-switcher" role="group" aria-label="数据源切换">
+          <button id="btnDemoEcom" class="pill-btn active" data-demo="ecommerce" title="加载内置电商多表 XLSX 演示数据">演示：电商销售</button>
+          <button id="btnDemoExpense" class="pill-btn" data-demo="expense" title="加载内置 GBK 费用台账 CSV 演示数据">演示：费用台账</button>
+          <button id="btnOpenFile" class="pill-btn primary-upload" title="导入本地 CSV / TSV / XLSX 表格">导入 CSV/Excel</button>
+          <input id="fileInput" type="file" accept=".csv,.tsv,.txt,.xlsx" hidden />
+        </div>
+
+        <div class="file-meta">
+          <span id="fileNameBadge" class="meta-chip file-name" title="当前加载的数据文件">2026全渠道电商销售分析_多表样例.xlsx</span>
+          <span id="encodingBadge" class="meta-chip enc-chip">XLSX 多表工作簿</span>
+          <select id="sheetSelect" class="compact-select sheet-select" title="切换工作簿 Sheet" aria-label="切换工作表"></select>
+          <select id="encodingSelect" class="compact-select enc-select hidden" title="CSV 编码模式" aria-label="CSV 编码模式">
+            <option value="auto">编码：自动检测</option>
+            <option value="utf-8">编码：UTF-8</option>
+            <option value="gb18030">编码：GB18030/GBK</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="topbar-right">
+        <div class="theme-picker" id="themePicker" role="group" aria-label="6套商务主题切换">
+          <button class="theme-dot active" data-theme="ocean-blue" title="深海商务蓝"><span class="swatch" style="background:linear-gradient(135deg,#0ea5e9,#1e3a8a)"></span><span class="tlabel">深海蓝</span></button>
+          <button class="theme-dot" data-theme="midnight-screen" title="暗夜大屏"><span class="swatch" style="background:linear-gradient(135deg,#22d3ee,#a855f7)"></span><span class="tlabel">暗夜屏</span></button>
+          <button class="theme-dot" data-theme="platinum-light" title="极简白金"><span class="swatch" style="background:linear-gradient(135deg,#f8fafc,#2563eb)"></span><span class="tlabel">白金浅</span></button>
+          <button class="theme-dot" data-theme="emerald-growth" title="翡翠增长"><span class="swatch" style="background:linear-gradient(135deg,#10b981,#064e3b)"></span><span class="tlabel">翡翠绿</span></button>
+          <button class="theme-dot" data-theme="warm-retail" title="暖橙消费"><span class="swatch" style="background:linear-gradient(135deg,#f97316,#fef3c7)"></span><span class="tlabel">暖橙风</span></button>
+          <button class="theme-dot" data-theme="consulting-gold" title="咨询灰金"><span class="swatch" style="background:linear-gradient(135deg,#d4af37,#27272a)"></span><span class="tlabel">咨询金</span></button>
+        </div>
+
+        <div class="export-group">
+          <button id="btnExportZipPng" class="action-btn" title="打包导出全部 4 张 300DPI 高清图表 PNG">图表 ZIP</button>
+          <button id="btnExportXlsx" class="action-btn" title="导出带样式的 3-Sheet 经营报告 Excel (.xlsx)">导出 XLSX</button>
+          <button id="btnExportHtml" class="action-btn accent" title="导出 100% 离线单文件交互式 HTML 汇报看板">交互 HTML</button>
+        </div>
+      </div>
+    </header>
+
+    <!-- ==================== FIELD MAPPING & SQL FILTER BAR ==================== -->
+    <section class="control-strip">
+      <div class="control-row mapping-row">
+        <div class="ctrl-group">
+          <label for="metricSelect">主度量</label>
+          <select id="metricSelect" class="compact-select"></select>
+        </div>
+        <div class="ctrl-group">
+          <label for="aggSelect">聚合</label>
+          <select id="aggSelect" class="compact-select">
+            <option value="sum">求和 SUM</option>
+            <option value="avg">均值 AVG</option>
+            <option value="count">计数 COUNT</option>
+            <option value="max">最大 MAX</option>
+            <option value="min">最小 MIN</option>
+          </select>
+        </div>
+        <div class="ctrl-group">
+          <label for="dateSelect">时间列</label>
+          <select id="dateSelect" class="compact-select"></select>
+        </div>
+        <div class="ctrl-group">
+          <label for="dim1Select">主维度</label>
+          <select id="dim1Select" class="compact-select"></select>
+        </div>
+        <div class="ctrl-group">
+          <label for="dim2Select">对比维度</label>
+          <select id="dim2Select" class="compact-select"></select>
+        </div>
+        <div class="ctrl-group">
+          <label for="scatterXSelect">散点X轴</label>
+          <select id="scatterXSelect" class="compact-select"></select>
+        </div>
+
+        <div class="divider-v"></div>
+
+        <div class="quick-filters" id="quickFiltersContainer"></div>
+
+        <div class="ctrl-spacer"></div>
+        <button id="btnFormulaModal" class="mini-btn" title="新增本地计算公式派生列（如：毛利率 = 毛利额 / 销售额 * 100）">+ 公式列</button>
+        <button id="btnResetFilters" class="mini-btn ghost" title="清空全部筛选、搜索与图表联动">重置筛选</button>
+      </div>
+
+      <div class="control-row sql-row">
+        <div class="sql-box">
+          <span class="sql-tag">SQL / 筛选</span>
+          <input
+            id="sqlInput"
+            type="text"
+            class="sql-input"
+            placeholder="输入类 SQL 条件或查询，例如：销售额 > 30000 AND 销售大区 = '华东大区' ORDER BY 销售额 DESC LIMIT 50"
+            autocomplete="off"
+            spellcheck="false"
+          />
+          <button id="btnRunSql" class="mini-btn accent">执行查询</button>
+          <button id="btnClearSql" class="mini-btn ghost" title="清空查询语句">清空</button>
+        </div>
+
+        <div class="search-box">
+          <input id="globalSearch" type="text" class="search-input" placeholder="全文即时检索..." autocomplete="off" />
+        </div>
+
+        <div class="sql-presets" id="sqlPresets"></div>
+
+        <div class="query-telemetry">
+          <span id="crossFilterChip" class="cross-chip hidden"></span>
+          <span id="rowStatsBadge" class="stats-chip">360 / 360 行 · 0.5 ms</span>
+        </div>
+      </div>
+
+      <div id="sqlErrorBar" class="sql-error hidden" role="alert"></div>
+    </section>
+
+    <!-- ==================== EXECUTIVE KPI CARDS ==================== -->
+    <section class="kpi-grid" aria-label="核心经营指标卡">
+      <article class="kpi-card kpi-1">
+        <div class="kpi-top">
+          <span class="kpi-label" id="kpi1Label">主指标汇总</span>
+          <span class="kpi-tag" id="kpi1Tag">SUM</span>
+        </div>
+        <div class="kpi-value" id="kpi1Val">--</div>
+        <div class="kpi-sub" id="kpi1Sub">--</div>
+      </article>
+
+      <article class="kpi-card kpi-2">
+        <div class="kpi-top">
+          <span class="kpi-label" id="kpi2Label">单笔均值</span>
+          <span class="kpi-tag" id="kpi2Tag">AVG</span>
+        </div>
+        <div class="kpi-value" id="kpi2Val">--</div>
+        <div class="kpi-sub" id="kpi2Sub">--</div>
+      </article>
+
+      <article class="kpi-card kpi-3">
+        <div class="kpi-top">
+          <span class="kpi-label">有效分析记录</span>
+          <span class="kpi-tag" id="kpi3Tag">100%</span>
+        </div>
+        <div class="kpi-value" id="kpi3Val">--</div>
+        <div class="kpi-sub" id="kpi3Sub">--</div>
+      </article>
+
+      <article class="kpi-card kpi-4">
+        <div class="kpi-top">
+          <span class="kpi-label" id="kpi4Label">单条峰值</span>
+          <span class="kpi-tag">PEAK</span>
+        </div>
+        <div class="kpi-value" id="kpi4Val">--</div>
+        <div class="kpi-sub" id="kpi4Sub">--</div>
+      </article>
+
+      <article class="kpi-card kpi-5">
+        <div class="kpi-top">
+          <span class="kpi-label" id="kpi5Label">末期环比走势</span>
+          <span class="kpi-tag" id="kpi5Tag">MoM</span>
+        </div>
+        <div class="kpi-value" id="kpi5Val">--</div>
+        <div class="kpi-sub" id="kpi5Sub">--</div>
+      </article>
+    </section>
+
+    <!-- ==================== 2x2 INTERACTIVE ECHARTS BI GRID ==================== -->
+    <main class="charts-grid" aria-label="四联交互可视化看板">
+      <!-- Chart 1: Trend Line / Area -->
+      <section class="chart-card">
+        <div class="chart-header">
+          <div class="chart-titles">
+            <h2 id="chart1Title">时间趋势分析</h2>
+            <span id="chart1Sub" class="chart-sub">按月汇总 · 点击节点可联动下钻</span>
+          </div>
+          <div class="chart-tools">
+            <select id="trendGranularity" class="tiny-select" title="时间粒度">
+              <option value="auto">自动粒度</option>
+              <option value="month">按月</option>
+              <option value="quarter">按季</option>
+              <option value="day">按日</option>
+            </select>
+            <div class="seg-toggle" data-chart="trend">
+              <button class="seg-btn active" data-mode="area">面积</button>
+              <button class="seg-btn" data-mode="bar">柱状</button>
+            </div>
+            <button class="icon-export-btn" data-export-chart="trend" title="导出 300DPI 高清 PNG">PNG</button>
+          </div>
+        </div>
+        <div id="chartTrend" class="chart-canvas"></div>
+      </section>
+
+      <!-- Chart 2: Dimension TOP Ranking Bar -->
+      <section class="chart-card">
+        <div class="chart-header">
+          <div class="chart-titles">
+            <h2 id="chart2Title">维度 TOP 排行</h2>
+            <span id="chart2Sub" class="chart-sub">按主度量降序 · 点击柱条交叉筛选</span>
+          </div>
+          <div class="chart-tools">
+            <select id="topNSelect" class="tiny-select" title="显示数量">
+              <option value="8" selected>TOP 8</option>
+              <option value="12">TOP 12</option>
+              <option value="20">TOP 20</option>
+              <option value="999">全部</option>
+            </select>
+            <div class="seg-toggle" data-chart="rank">
+              <button class="seg-btn active" data-mode="horizontal">横向</button>
+              <button class="seg-btn" data-mode="vertical">纵向</button>
+            </div>
+            <button class="icon-export-btn" data-export-chart="rank" title="导出 300DPI 高清 PNG">PNG</button>
+          </div>
+        </div>
+        <div id="chartRank" class="chart-canvas"></div>
+      </section>
+
+      <!-- Chart 3: Composition Donut / Rose -->
+      <section class="chart-card">
+        <div class="chart-header">
+          <div class="chart-titles">
+            <h2 id="chart3Title">结构占比分布</h2>
+            <span id="chart3Sub" class="chart-sub">核心贡献拆分 · 点击扇区交叉筛选</span>
+          </div>
+          <div class="chart-tools">
+            <div class="seg-toggle" data-chart="share">
+              <button class="seg-btn active" data-mode="donut">环形</button>
+              <button class="seg-btn" data-mode="rose">玫瑰</button>
+            </div>
+            <button class="icon-export-btn" data-export-chart="share" title="导出 300DPI 高清 PNG">PNG</button>
+          </div>
+        </div>
+        <div id="chartShare" class="chart-canvas"></div>
+      </section>
+
+      <!-- Chart 4: Grouped Comparison / Custom X-Y Scatter -->
+      <section class="chart-card">
+        <div class="chart-header">
+          <div class="chart-titles">
+            <h2 id="chart4Title">双维对比与相关性分析</h2>
+            <span id="chart4Sub" class="chart-sub">自由切换分组对比柱图或 X/Y 散点分布</span>
+          </div>
+          <div class="chart-tools">
+            <div class="seg-toggle" data-chart="compare">
+              <button class="seg-btn active" data-mode="grouped">分组对比</button>
+              <button class="seg-btn" data-mode="scatter">X/Y 散点</button>
+            </div>
+            <button class="icon-export-btn" data-export-chart="compare" title="导出 300DPI 高清 PNG">PNG</button>
+          </div>
+        </div>
+        <div id="chartCompare" class="chart-canvas"></div>
+      </section>
+    </main>
+
+    <!-- ==================== PIVOT TABLE & DATA EXPLORER ==================== -->
+    <section class="explorer-section">
+      <div class="explorer-header">
+        <div class="explorer-tabs" role="tablist">
+          <button class="tab-btn active" data-tab="pivot" role="tab">透视聚合表（Group By）</button>
+          <button class="tab-btn" data-tab="raw" role="tab">筛选明细数据表</button>
+          <button class="tab-btn" data-tab="schema" role="tab">数据结构体检与本地导入区</button>
+        </div>
+
+        <div class="pivot-controls" id="pivotControls">
+          <label for="pivotDimSelect">分组行维度</label>
+          <select id="pivotDimSelect" class="compact-select"></select>
+          <label for="pivotSubDimSelect">次级拆解</label>
+          <select id="pivotSubDimSelect" class="compact-select">
+            <option value="">不拆解</option>
+          </select>
+          <label for="pivotMetricSelect">统计数值</label>
+          <select id="pivotMetricSelect" class="compact-select"></select>
+          <label for="pivotSortSelect">排序</label>
+          <select id="pivotSortSelect" class="compact-select">
+            <option value="sum_desc">求和降序</option>
+            <option value="avg_desc">均值降序</option>
+            <option value="count_desc">计数降序</option>
+            <option value="max_desc">峰值降序</option>
+            <option value="key_asc">名称升序</option>
+          </select>
+        </div>
+
+        <div class="raw-controls hidden" id="rawControls">
+          <span id="rawPageInfo" class="page-info">第 1 / 1 页</span>
+          <button id="btnPrevPage" class="mini-btn ghost">上一页</button>
+          <button id="btnNextPage" class="mini-btn ghost">下一页</button>
+        </div>
+      </div>
+
+      <!-- Tab 1: Pivot Table -->
+      <div id="tabPivot" class="tab-panel active">
+        <div class="table-wrap">
+          <table class="data-table" id="pivotTable">
+            <thead>
+              <tr>
+                <th>序号</th>
+                <th id="pivotColDim">分组维度</th>
+                <th class="num">记录数 (COUNT)</th>
+                <th class="num">总计 (SUM)</th>
+                <th class="num">均值 (AVG)</th>
+                <th class="num">最小值 (MIN)</th>
+                <th class="num">最大值 (MAX)</th>
+                <th class="num">占比贡献</th>
+              </tr>
+            </thead>
+            <tbody id="pivotTbody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Tab 2: Raw Data Table -->
+      <div id="tabRaw" class="tab-panel hidden">
+        <div class="table-wrap">
+          <table class="data-table" id="rawTable">
+            <thead id="rawThead"></thead>
+            <tbody id="rawTbody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Tab 3: Schema & Drag-and-Drop Zone -->
+      <div id="tabSchema" class="tab-panel hidden">
+        <div class="schema-layout">
+          <div id="dropZone" class="drop-zone" tabindex="0">
+            <div class="drop-icon">
+              <svg viewBox="0 0 48 48" width="44" height="44" fill="none" stroke="currentColor" stroke-width="2.4">
+                <path d="M12 34h24a8 8 0 0 0 1-15.9A12 12 0 0 0 14 14a9 9 0 0 0-2 20z" />
+                <path d="M24 30V18m0 0-5 5m5-5 5 5" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </div>
+            <h3>拖拽本地 CSV / Excel (.xlsx) 到此处，0 字节上传云端</h3>
+            <p>自动识别中文 GBK / GB18030 / UTF-8 BOM 编码，自动解析多 Sheet 工作簿并 1 秒生成四联交互看板</p>
+            <div class="drop-actions">
+              <button id="btnDropPick" class="action-btn accent">选择本地表格文件</button>
+              <button id="btnDropDemo1" class="action-btn">加载电商多表 XLSX 样例</button>
+              <button id="btnDropDemo2" class="action-btn">加载企业费用 GBK 样例</button>
+            </div>
+          </div>
+
+          <div class="schema-card">
+            <h3>自动字段类型识别结果（Schema Inspector）</h3>
+            <div id="schemaList" class="schema-list"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== FORMULA COLUMN MODAL ==================== -->
+    <div id="formulaModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="formulaModalTitle">
+      <div class="modal-card">
+        <div class="modal-head">
+          <h3 id="formulaModalTitle">新增本地计算公式列（零代码派生指标）</h3>
+          <button id="btnCloseFormula" class="mini-btn ghost">关闭</button>
+        </div>
+        <div class="modal-body">
+          <label class="field-label" for="formulaColName">新列名称</label>
+          <input id="formulaColName" class="modal-input" type="text" placeholder="例如：毛利率百分比 或 单均毛利" />
+
+          <label class="field-label" for="formulaExpr">计算公式（支持 + - * / 与括号，直接写数值列名）</label>
+          <input id="formulaExpr" class="modal-input" type="text" placeholder="例如：毛利额 / 销售额 * 100" />
+
+          <div class="formula-hints">
+            <span class="hint-title">可用数值字段（点击快速插入）：</span>
+            <div id="formulaFieldChips" class="formula-chips"></div>
+          </div>
+          <div id="formulaError" class="sql-error hidden"></div>
+        </div>
+        <div class="modal-foot">
+          <button id="btnCancelFormula" class="action-btn">取消</button>
+          <button id="btnApplyFormula" class="action-btn accent">生成公式列并刷新看板</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== GLOBAL DRAG OVERLAY & TOAST ==================== -->
+    <div id="dragOverlay" class="drag-overlay hidden">
+      <div class="drag-overlay-card">
+        <div class="drag-overlay-title">释放鼠标即可离线分析该表格</div>
+        <div class="drag-overlay-sub">支持 .xlsx 多工作表 与 GBK / GB18030 / UTF-8 CSV · 100% 本机内存解析</div>
+      </div>
+    </div>
+
+    <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+
+    <footer class="app-footer">
+      <span>智数看板 v1.0 · 纯本地离线商业 BI 与透视分析工作台（0 云端上传 · 0 外部联网请求）</span>
+      <span>内核驱动：Apache ECharts (Apache-2.0) · PapaParse (MIT) · ExcelJS (MIT) · fflate (MIT)</span>
+    </footer>
+  </div>
+
+  <!-- Local Bundled Permissive Libraries ONLY (Zero CDN) -->
+  <script src="./vendor/echarts.min.js"></script>
+  <script src="./vendor/papaparse.min.js"></script>
+  <script src="./vendor/exceljs.min.js"></script>
+  <script src="./vendor/fflate.min.js"></script>
+  <script src="./sample-data.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>

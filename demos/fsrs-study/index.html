@@ -1,0 +1,636 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FSRS Memory Studio — Free Local FSRS v6 Spaced-Repetition Flashcard Workbench | 忆轨 FSRS · MAX AI Studio</title>
+  <meta name="description" content="100% local zero-upload FSRS v6 spaced-repetition study studio: built-in KaTeX math &amp; cloze flashcards, forgetting-curve analytics, 365-day heatmap &amp; TSV/Anki import/export." />
+  <link rel="canonical" href="https://maudie0308.github.io/max-ai-studio/demos/fsrs-study/" />
+  <meta property="og:title" content="FSRS Memory Studio — 100% Local FSRS v6 Spaced-Repetition Studio | MAX AI Studio" />
+  <meta property="og:description" content="Study exams, languages &amp; coding notes with authentic FSRS v6 spaced repetition, KaTeX formulas, and local persistence — 0 cloud uploads." />
+  <meta property="og:url" content="https://maudie0308.github.io/max-ai-studio/demos/fsrs-study/" />
+  <meta property="og:image" content="https://maudie0308.github.io/max-ai-studio/assets/og-cover.png" />
+  <meta property="og:type" content="website" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%234f46e5'/%3E%3Cstop offset='100%25' stop-color='%2306b6d4'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Cpath d='M14 44 C24 44 26 20 38 20 C44 20 48 24 52 16' fill='none' stroke='%23ffffff' stroke-width='5' stroke-linecap='round'/%3E%3Ccircle cx='52' cy='16' r='4.5' fill='%2334d399'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="vendor/katex.min.css" />
+  <link rel="stylesheet" href="styles.css" />
+  <style>body{display:flex;flex-direction:column;height:100vh;overflow:hidden}.topbar{flex-shrink:0;position:relative!important}.main-shell{flex:1;min-height:0;height:auto!important}.max-demo-bar{flex-shrink:0;background:linear-gradient(90deg,#0b1020 0%,#172554 55%,#064e3b 100%);border-bottom:1px solid rgba(56,189,248,.32);color:#e2e8f0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;font-size:12px;line-height:1.4;padding:5px 14px;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;z-index:60;position:relative}.max-demo-left,.max-demo-right{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.max-demo-home{color:#fff;font-weight:750;text-decoration:none;display:inline-flex;align-items:center;gap:5px;padding:2px 9px;border-radius:6px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.16)}.max-demo-home:hover{background:rgba(255,255,255,.18)}.max-demo-badge{background:rgba(16,185,129,.18);border:1px solid rgba(52,211,153,.4);color:#6ee7b7;font-weight:700;padding:2px 8px;border-radius:999px;font-size:11px;white-space:nowrap}.max-demo-copy{color:#cbd5e1;font-size:12px}.max-demo-link{color:#e2e8f0;text-decoration:none;font-weight:650;padding:2px 9px;border-radius:6px;border:1px solid rgba(148,163,184,.28);background:rgba(15,23,42,.65);white-space:nowrap;transition:.15s}.max-demo-link:hover{border-color:#38bdf8;color:#fff}.max-demo-cta{background:linear-gradient(135deg,#059669,#10b981);border-color:transparent;color:#022c22;font-weight:800}.max-demo-cta:hover{filter:brightness(1.08);color:#022c22}.max-demo-cyan{background:linear-gradient(135deg,#0284c7,#38bdf8);border-color:transparent;color:#082f49;font-weight:800}.max-demo-cyan:hover{filter:brightness(1.08);color:#082f49}.max-demo-gold{background:linear-gradient(135deg,#f59e0b,#fbbf24);border-color:transparent;color:#1c1917;font-weight:800}.max-demo-gold:hover{filter:brightness(1.06);color:#1c1917}.max-demo-lic{color:#94a3b8;text-decoration:underline;font-size:11.5px;white-space:nowrap}.max-demo-lic:hover{color:#e2e8f0}</style>
+</head>
+<body data-theme="light">
+  <div id="max-studio-banner" class="max-demo-bar" role="region" aria-label="MAX AI Studio">
+    <div class="max-demo-left">
+      <a class="max-demo-home" href="https://maudie0308.github.io/max-ai-studio/">← MAX AI Studio</a>
+      <span class="max-demo-badge">FREE LOCAL DEMO · FSRS v6 零上传</span>
+      <span class="max-demo-copy">Power Claude, Cursor &amp; Codex with 5 Live Apify Cloud MCPs (25 tools):</span>
+    </div>
+    <div class="max-demo-right">
+      <a class="max-demo-link max-demo-cta" href="https://maudie0308.github.io/max-ai-studio/#mcp">5 Live Apify MCPs →</a>
+      <a class="max-demo-link" href="https://maudie0308.github.io/max-ai-studio/#desktop-kits">Offline Pro Kits</a>
+      <a class="max-demo-link max-demo-gold" href="https://paypal.me/maxmaudie0308" target="_blank" rel="noopener">Pro Kit / PayPal</a>
+      <a class="max-demo-lic" href="./THIRD_PARTY_LICENSES.txt" target="_blank" rel="noopener">Licenses</a>
+    </div>
+  </div>
+  <!-- ===================== 顶部主导航栏 ===================== -->
+  <header class="topbar">
+    <div class="topbar-left">
+      <div class="brand">
+        <span class="brand-logo" aria-hidden="true">
+          <svg viewBox="0 0 36 36" width="32" height="32">
+            <defs>
+              <linearGradient id="ygLogoGrad" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#6366f1" />
+                <stop offset="100%" stop-color="#06b6d4" />
+              </linearGradient>
+            </defs>
+            <rect width="36" height="36" rx="10" fill="url(#ygLogoGrad)" />
+            <path d="M7 25 C13 25 15 12 22 12 C25.5 12 27.5 14 29.5 9.5" fill="none" stroke="#fff" stroke-width="2.8" stroke-linecap="round" />
+            <circle cx="29.5" cy="9.5" r="2.8" fill="#34d399" />
+          </svg>
+        </span>
+        <div class="brand-text">
+          <div class="brand-title">忆轨 FSRS <span class="ver-tag">v1.0</span></div>
+          <div class="brand-sub">科学抗遗忘离线记忆工坊</div>
+        </div>
+      </div>
+      <span class="offline-pill" title="全部算法、数学字体与数据均运行于本机浏览器，零云端请求">
+        <span class="dot-live"></span>100% 离线 · FSRS v6
+      </span>
+    </div>
+
+    <nav class="nav-tabs" role="tablist" aria-label="主工作区导航">
+      <button class="nav-tab active" data-view="study" role="tab" aria-selected="true">
+        <span class="tab-ic">◉</span> 科学刷卡
+      </button>
+      <button class="nav-tab" data-view="browser" role="tab" aria-selected="false">
+        <span class="tab-ic">▤</span> 卡片库与编辑
+      </button>
+      <button class="nav-tab" data-view="io" role="tab" aria-selected="false">
+        <span class="tab-ic">⇅</span> 批量导入导出
+      </button>
+      <button class="nav-tab" data-view="analytics" role="tab" aria-selected="false">
+        <span class="tab-ic">◩</span> FSRS 算法与数据
+      </button>
+    </nav>
+
+    <div class="topbar-right">
+      <!-- 番茄专注计时器入口 -->
+      <div class="pomo-wrap" id="pomoWrap">
+        <button class="pomo-pill" id="pomoToggleBtn" title="番茄专注计时器（快捷键 P）">
+          <span class="pomo-dot" id="pomoDot"></span>
+          <span class="pomo-phase" id="pomoPhaseBadge">专注</span>
+          <span class="pomo-time" id="pomoTimeDisplay">25:00</span>
+        </button>
+        <div class="pomo-popover hidden" id="pomoPopover">
+          <div class="pomo-pop-head">
+            <span>番茄专注计时器</span>
+            <span class="pomo-done-count" id="pomoSessionsLabel">今日 0 番茄</span>
+          </div>
+          <div class="pomo-clock-big" id="pomoClockBig">25:00</div>
+          <div class="pomo-mode-row">
+            <button class="chip-btn active" id="pomoModeFocus">专注模式</button>
+            <button class="chip-btn" id="pomoModeBreak">短休恢复</button>
+          </div>
+          <div class="pomo-ctrl-row">
+            <button class="btn btn-primary btn-sm" id="pomoStartPauseBtn">开始专注</button>
+            <button class="btn btn-ghost btn-sm" id="pomoResetBtn">重置</button>
+            <button class="btn btn-ghost btn-sm" id="pomoTestChimeBtn" title="试听柔和提示音">试音</button>
+          </div>
+          <div class="pomo-settings-grid">
+            <label>
+              <span>专注(分)</span>
+              <input type="number" id="pomoFocusMins" min="1" max="120" value="25" />
+            </label>
+            <label>
+              <span>休息(分)</span>
+              <input type="number" id="pomoBreakMins" min="1" max="60" value="5" />
+            </label>
+          </div>
+          <label class="pomo-sound-toggle">
+            <input type="checkbox" id="pomoSoundCheck" checked />
+            <span>计时结束播放柔和和弦提示音</span>
+          </label>
+        </div>
+      </div>
+
+      <button class="btn btn-primary btn-sm" id="topNewCardBtn">+ 新建卡片</button>
+      <button class="btn btn-outline-light btn-sm" id="topQuickBackupBtn" title="一键导出 JSON 全量快照">快照备份</button>
+      <button class="icon-btn" id="themeToggleBtn" title="切换护眼浅色 / 深夜暗黑主题">◐</button>
+    </div>
+  </header>
+
+  <!-- ===================== 主体内容区 ===================== -->
+  <main class="main-shell">
+    <!-- ========== 视图 1：科学刷卡工作台 ========== -->
+    <section class="view-pane active" id="view-study">
+      <div class="study-grid">
+        <!-- 左栏：牌组列表与今日统计 -->
+        <aside class="left-rail">
+          <div class="rail-section-head">
+            <span class="rail-title">我的记忆牌组</span>
+            <button class="link-btn" id="openNewDeckBtn">+ 新建</button>
+          </div>
+
+          <div class="deck-list" id="deckList"></div>
+
+          <div class="kpi-panel">
+            <div class="kpi-panel-title">今日学习脉搏</div>
+            <div class="kpi-mini-grid">
+              <div class="kpi-mini">
+                <div class="kpi-val" id="kpiTodayReviewed">0</div>
+                <div class="kpi-lbl">今日已刷</div>
+              </div>
+              <div class="kpi-mini">
+                <div class="kpi-val accent-emerald" id="kpiStreakDays">0 天</div>
+                <div class="kpi-lbl">连续打卡</div>
+              </div>
+              <div class="kpi-mini">
+                <div class="kpi-val accent-indigo" id="kpiAvgRetention">90%</div>
+                <div class="kpi-lbl">平均保持率</div>
+              </div>
+              <div class="kpi-mini">
+                <div class="kpi-val" id="kpiTotalCards">55</div>
+                <div class="kpi-lbl">总卡片量</div>
+              </div>
+            </div>
+          </div>
+        </aside>
+
+        <!-- 中栏：核心交互刷卡舞台 -->
+        <section class="study-stage">
+          <div class="stage-bar">
+            <div class="stage-bar-left">
+              <h1 class="stage-deck-name" id="stageDeckName">全部牌组混合复习</h1>
+              <span class="stage-progress-pill" id="stageProgressPill">待复习 0 张</span>
+            </div>
+            <div class="stage-bar-right">
+              <button class="btn btn-ghost btn-xs" id="undoReviewBtn" disabled title="撤销上一次评分（快捷键 Z）">↺ 撤销 (Z)</button>
+              <button class="btn btn-ghost btn-xs" id="editCurrentCardBtn" title="编辑当前卡片（快捷键 E）">✎ 编辑 (E)</button>
+              <button class="btn btn-ghost btn-xs" id="studyAllPreviewBtn" title="即使未到期也提前预习当前牌组">提前刷卡</button>
+            </div>
+          </div>
+
+          <!-- 刷卡主卡面 -->
+          <article class="flashcard" id="flashcardBox">
+            <div class="fc-header">
+              <div class="fc-badges">
+                <span class="state-badge" id="cardStateBadge">待复习</span>
+                <span class="type-badge" id="cardTypeBadge">挖空公式卡</span>
+                <span class="deck-chip" id="cardDeckChip">数学/物理核心公式卡</span>
+              </div>
+              <div class="fc-tags" id="cardTagsRow"></div>
+            </div>
+
+            <div class="fc-body" id="cardBodyScroll">
+              <div class="fc-front markdown-body" id="cardFrontRender"></div>
+
+              <div class="fc-answer-divider hidden" id="cardAnswerDivider">
+                <span>答案解析与核心要点</span>
+              </div>
+              <div class="fc-back markdown-body hidden" id="cardBackRender"></div>
+            </div>
+
+            <!-- 底部操作区：显示答案 / 4 档 FSRS 科学评分按钮 -->
+            <div class="fc-footer">
+              <div class="reveal-bar" id="revealActionBar">
+                <button class="btn btn-reveal" id="showAnswerBtn">
+                  <span>显示答案与完整解析</span>
+                  <kbd>Space</kbd>
+                </button>
+                <button class="btn btn-ghost btn-sm" id="peekClozeBtn" title="仅揭晓正面挖空内容">仅看挖空</button>
+              </div>
+
+              <div class="rating-bar hidden" id="ratingActionBar">
+                <button class="rate-btn rate-again" data-rating="1" id="rateBtn1">
+                  <span class="rate-top"><kbd>1</kbd> 重来 <small>Again</small></span>
+                  <span class="rate-interval" id="rateInt1">1 分钟</span>
+                </button>
+                <button class="rate-btn rate-hard" data-rating="2" id="rateBtn2">
+                  <span class="rate-top"><kbd>2</kbd> 困难 <small>Hard</small></span>
+                  <span class="rate-interval" id="rateInt2">6 分钟</span>
+                </button>
+                <button class="rate-btn rate-good" data-rating="3" id="rateBtn3">
+                  <span class="rate-top"><kbd>3</kbd> 良好 <small>Good</small></span>
+                  <span class="rate-interval" id="rateInt3">10 分钟</span>
+                </button>
+                <button class="rate-btn rate-easy" data-rating="4" id="rateBtn4">
+                  <span class="rate-top"><kbd>4</kbd> 简单 <small>Easy</small></span>
+                  <span class="rate-interval" id="rateInt4">8 天</span>
+                </button>
+              </div>
+
+              <div class="shortcut-hint">
+                快捷键：<kbd>Space</kbd> 翻面 · <kbd>1</kbd><kbd>2</kbd><kbd>3</kbd><kbd>4</kbd> FSRS 科学评分 · <kbd>Z</kbd> 撤销 · <kbd>E</kbd> 编辑 · <kbd>P</kbd> 番茄钟
+              </div>
+            </div>
+          </article>
+
+          <!-- 全部刷完空状态 -->
+          <div class="empty-done-card hidden" id="emptyDoneBox">
+            <div class="done-ring">✓</div>
+            <h2>本牌组今日到期卡片已全部攻克！</h2>
+            <p id="emptyDoneSub">FSRS v6 已为你智能排期下一次黄金复习时刻，让记忆保持率稳定在目标线之上。</p>
+            <div class="done-actions">
+              <button class="btn btn-primary" id="practiceAheadBtn">提前预习本牌组卡片</button>
+              <button class="btn btn-ghost" id="switchAllDecksBtn">切换到全部牌组</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- 右栏：FSRS 实时内存遥测 + 遗忘曲线 + 365 天热力图 + 7 日预测 -->
+        <aside class="right-dock">
+          <!-- 模块 A：当前卡片 FSRS v6 三维记忆指标 S / D / R -->
+          <div class="dock-card">
+            <div class="dock-head">
+              <span>FSRS v6 记忆状态遥测</span>
+              <span class="dock-sub" id="telemetryCardMeta">复习 0 次 · 遗忘 0 次</span>
+            </div>
+            <div class="sdr-grid">
+              <div class="sdr-box">
+                <div class="sdr-lbl">稳定度 S</div>
+                <div class="sdr-num indigo" id="metricS">0.0 天</div>
+                <div class="sdr-desc">降至90%耗时</div>
+              </div>
+              <div class="sdr-box">
+                <div class="sdr-lbl">难度 D</div>
+                <div class="sdr-num amber" id="metricD">5.0</div>
+                <div class="sdr-desc">1易 ~ 10难</div>
+              </div>
+              <div class="sdr-box">
+                <div class="sdr-lbl">提取率 R</div>
+                <div class="sdr-num emerald" id="metricR">100%</div>
+                <div class="sdr-desc">当前回忆概率</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 模块 B：FSRS 遗忘曲线记忆保持率 SVG 图 -->
+          <div class="dock-card">
+            <div class="dock-head">
+              <span>FSRS 遗忘曲线与巩固预测</span>
+              <span class="dock-legend">
+                <i class="lg-dot indigo"></i>当前
+                <i class="lg-dot emerald"></i>良好后
+              </span>
+            </div>
+            <div class="svg-chart-wrap" id="forgettingCurveChart"></div>
+          </div>
+
+          <!-- 模块 C：365 天学习热力图 SVG -->
+          <div class="dock-card">
+            <div class="dock-head">
+              <span>365 天学习热力图</span>
+              <span class="dock-sub" id="heatmapSummary">近一年共 0 次复习</span>
+            </div>
+            <div class="svg-chart-wrap" id="heatmapChartMini"></div>
+          </div>
+
+          <!-- 模块 D：未来 7 日待复习负荷预测 -->
+          <div class="dock-card">
+            <div class="dock-head">
+              <span>未来 7 日待复习预测</span>
+              <span class="dock-sub" id="forecastTotalLabel">共 0 张到期</span>
+            </div>
+            <div class="svg-chart-wrap" id="forecastChartMini"></div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ========== 视图 2：卡片库管理与实时编辑器 ========== -->
+    <section class="view-pane" id="view-browser">
+      <div class="browser-shell">
+        <div class="browser-toolbar">
+          <div class="filter-group">
+            <select id="browserDeckFilter" class="input-ctl">
+              <option value="all">全部牌组</option>
+            </select>
+            <select id="browserStateFilter" class="input-ctl">
+              <option value="all">全部状态</option>
+              <option value="due">今日到期</option>
+              <option value="0">新卡 (New)</option>
+              <option value="1">学习中 (Learning)</option>
+              <option value="2">复习中 (Review)</option>
+              <option value="3">重学中 (Relearning)</option>
+            </select>
+            <input type="text" id="browserSearchInput" class="input-ctl search-wide" placeholder="搜索正面/背面内容、公式或标签关键词..." />
+            <input type="text" id="browserTagFilter" class="input-ctl" placeholder="按标签筛选（如：马原）" />
+          </div>
+          <div class="browser-actions">
+            <span class="count-tag" id="browserCountTag">共 55 张</span>
+            <button class="btn btn-primary btn-sm" id="browserNewCardBtn">+ 新建卡片</button>
+          </div>
+        </div>
+
+        <div class="browser-split">
+          <div class="card-table-wrap">
+            <table class="card-table">
+              <thead>
+                <tr>
+                  <th style="width:15%">牌组</th>
+                  <th style="width:36%">正面摘要</th>
+                  <th style="width:16%">标签</th>
+                  <th style="width:10%">状态</th>
+                  <th style="width:11%">S / D</th>
+                  <th style="width:12%">操作</th>
+                </tr>
+              </thead>
+              <tbody id="browserTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== 视图 3：批量导入与多格式导出中心 ========== -->
+    <section class="view-pane" id="view-io">
+      <div class="io-grid">
+        <!-- 左卡：批量导入 CSV / TSV / Markdown 卡片 -->
+        <div class="panel-card">
+          <div class="panel-head">
+            <div>
+              <h2>批量导入学习卡片（CSV / TSV / Markdown）</h2>
+              <p>支持从表格软件、笔记本或示例卡包一键批量导入，自动识别 <code>{{c1::挖空}}</code> 与 <code>$KaTeX$</code> 公式。</p>
+            </div>
+          </div>
+
+          <div class="form-row-2">
+            <label class="field">
+              <span>导入到目标牌组</span>
+              <select id="importTargetDeck" class="input-ctl"></select>
+            </label>
+            <label class="field">
+              <span>识别格式</span>
+              <select id="importFormatSelect" class="input-ctl">
+                <option value="auto">智能自动识别（TSV / CSV / Markdown）</option>
+                <option value="tsv">制表符 TSV（正面\t背面\t标签）</option>
+                <option value="csv">逗号分隔 CSV（正面,背面,标签）</option>
+                <option value="md">Markdown 问答卡（## Q ... A: ...）</option>
+              </select>
+            </label>
+          </div>
+
+          <div class="upload-dropzone" id="importDropzone">
+            <input type="file" id="importCardsFileInput" accept=".csv,.tsv,.txt,.md" hidden />
+            <div class="dz-title">点击选择本地 <code>.csv</code> / <code>.tsv</code> / <code>.md</code> 文件，或直接粘贴下方文本框</div>
+            <button class="btn btn-ghost btn-sm" id="chooseCardsFileBtn">选择卡包文件</button>
+            <button class="btn btn-ghost btn-sm" id="fillSampleCsvBtn">填入 CSV 示例</button>
+            <button class="btn btn-ghost btn-sm" id="fillSampleMdBtn">填入 Markdown 示例</button>
+          </div>
+
+          <label class="field">
+            <span>粘贴待导入卡片内容（实时解析预览）</span>
+            <textarea id="importRawText" class="code-textarea" rows="8" placeholder="示例 TSV：&#10;边际效用递减规律指的是什么？&#9;在其他条件不变时，连续增加消费某物品带来的新增效用逐步递减。&#9;经济学,考研&#10;&#10;或 Markdown：&#10;## Q: 牛顿第二定律公式？&#10;A: $F = ma$，加速度与合外力成正比。&#10;Tags: 物理,公式"></textarea>
+          </label>
+
+          <div class="import-preview-bar">
+            <span id="importParseStatus">等待输入或选择文件...</span>
+            <button class="btn btn-primary" id="confirmImportCardsBtn" disabled>一键导入全部解析卡片</button>
+          </div>
+
+          <div class="import-preview-list" id="importPreviewList"></div>
+        </div>
+
+        <!-- 右卡：全量 JSON 快照恢复 + 多格式导出 -->
+        <div class="io-right-col">
+          <div class="panel-card">
+            <div class="panel-head">
+              <div>
+                <h2>一键全量 JSON 快照备份与跨设备恢复</h2>
+                <p>完整保存全部牌组、自定义卡片、FSRS v6 记忆参数（S/D/到期日）与 365 天热力图历史，换电脑零丢失。</p>
+              </div>
+            </div>
+            <div class="io-btn-stack">
+              <button class="btn btn-primary" id="exportJsonSnapshotBtn">导出 JSON 全量快照（.json）</button>
+              <button class="btn btn-outline" id="triggerImportSnapshotBtn">导入 JSON 快照恢复数据</button>
+              <input type="file" id="importSnapshotFileInput" accept=".json" hidden />
+            </div>
+            <div class="snapshot-mode-row">
+              <label><input type="radio" name="snapshotMode" value="replace" checked /> 完整覆盖恢复（换机迁移推荐）</label>
+              <label><input type="radio" name="snapshotMode" value="merge" /> 智能合并新增卡片</label>
+            </div>
+            <div class="storage-health-box" id="storageHealthBox">
+              存储引擎状态：IndexedDB + localStorage 双层离线自动持久化已开启
+            </div>
+          </div>
+
+          <div class="panel-card">
+            <div class="panel-head">
+              <div>
+                <h2>通用卡包与离线压缩包导出</h2>
+                <p>支持导出兼容主流刷卡软件的标准制表符 TSV，或通过内置 fflate 打包完整离线 ZIP 档案。</p>
+              </div>
+            </div>
+            <label class="field">
+              <span>导出牌组范围</span>
+              <select id="exportDeckSelect" class="input-ctl">
+                <option value="all">全部牌组</option>
+              </select>
+            </label>
+            <div class="io-btn-stack">
+              <button class="btn btn-emerald" id="exportTsvBtn">导出通用 TSV 卡包（正面\t背面\t标签）</button>
+              <button class="btn btn-indigo" id="exportZipBackupBtn">导出全套离线 ZIP 备份（JSON + TSV + MD）</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== 视图 4：FSRS 算法参数与全景数据看板 ========== -->
+    <section class="view-pane" id="view-analytics">
+      <div class="analytics-shell">
+        <div class="analytics-kpi-row">
+          <div class="stat-hero-card">
+            <div class="sh-label">累计科学复习次数</div>
+            <div class="sh-value" id="anTotalReviews">0</div>
+            <div class="sh-sub">由 FSRS v6 实时调度记录</div>
+          </div>
+          <div class="stat-hero-card">
+            <div class="sh-label">已掌握稳定卡片（S ≥ 7天）</div>
+            <div class="sh-value accent-emerald" id="anMasteredCount">0</div>
+            <div class="sh-sub" id="anMasteredPct">占总卡池 0%</div>
+          </div>
+          <div class="stat-hero-card">
+            <div class="sh-label">当前平均记忆保持率</div>
+            <div class="sh-value accent-indigo" id="anAvgR">90.0%</div>
+            <div class="sh-sub">基于 FSRS 幂律遗忘曲线计算</div>
+          </div>
+          <div class="stat-hero-card">
+            <div class="sh-label">当前目标保持率设定</div>
+            <div class="sh-value accent-amber" id="anTargetR">90%</div>
+            <div class="sh-sub">可在下方自由微调</div>
+          </div>
+        </div>
+
+        <div class="analytics-row-2">
+          <div class="panel-card">
+            <div class="panel-head">
+              <div>
+                <h2>全年 365 天学习活跃热力图</h2>
+                <p>每一格代表一天的科学刷卡频次，悬停可查看具体日期与复习次数。</p>
+              </div>
+              <span class="count-tag" id="anStreakBadge">连续打卡 0 天</span>
+            </div>
+            <div class="svg-chart-wrap large" id="heatmapChartFull"></div>
+          </div>
+
+          <div class="panel-card">
+            <div class="panel-head">
+              <div>
+                <h2>FSRS v6 记忆参数与调度偏好</h2>
+                <p>使用官方 <code>ts-fsrs v6.0.1</code> 引擎（21 维权重），修改目标记忆率即时重算排期。</p>
+              </div>
+            </div>
+            <div class="param-group">
+              <div class="param-label-row">
+                <span>目标记忆保持率（Desired Retention）</span>
+                <strong id="retentionSliderVal">90%</strong>
+              </div>
+              <input type="range" id="retentionSlider" min="80" max="97" step="1" value="90" />
+              <div class="param-tip">数值越高（如 93%–95%）考前冲刺越密集；日常备考推荐 88%–90%，相比传统 SM-2 可减少约 20%–30% 重复复习量。</div>
+            </div>
+            <div class="param-group">
+              <label class="field">
+                <span>最大复习间隔上限（天）</span>
+                <input type="number" id="maxIntervalInput" class="input-ctl" min="30" max="36500" value="365" />
+              </label>
+            </div>
+            <div class="param-actions">
+              <button class="btn btn-primary btn-sm" id="saveFsrsParamsBtn">应用 FSRS 参数</button>
+              <button class="btn btn-ghost btn-sm" id="resetDemoProgressBtn">清空学习记录（全部重置为新卡）</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="analytics-row-2">
+          <div class="panel-card">
+            <div class="panel-head">
+              <div>
+                <h2>多阶段稳定度 FSRS 遗忘曲线对比</h2>
+                <p>直观呈现 FSRS 随成功回忆次数增长带来的记忆半衰期跃升（S = 2天 / 7天 / 21天 / 60天）。</p>
+              </div>
+            </div>
+            <div class="svg-chart-wrap large" id="forgettingCurveFull"></div>
+          </div>
+
+          <div class="panel-card">
+            <div class="panel-head">
+              <div>
+                <h2>各牌组掌握进度分布</h2>
+                <p>按卡片当前 FSRS 状态（新卡 / 学习中 / 稳定复习 / 已牢记）实时统计。</p>
+              </div>
+            </div>
+            <div id="deckMasteryBars" class="mastery-bars-wrap"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===================== 新建/编辑卡片弹窗 ===================== -->
+  <div class="modal-backdrop hidden" id="cardModalBackdrop">
+    <div class="modal-dialog wide">
+      <div class="modal-head">
+        <h3 id="cardModalTitle">新建记忆卡片</h3>
+        <button class="icon-btn" id="closeCardModalBtn">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="form-row-3">
+          <label class="field">
+            <span>所属牌组</span>
+            <select id="editCardDeck" class="input-ctl"></select>
+          </label>
+          <label class="field">
+            <span>卡片类型</span>
+            <input type="text" id="editCardType" class="input-ctl" value="挖空考点卡" placeholder="如：挖空公式卡 / 面试八股卡" />
+          </label>
+          <label class="field">
+            <span>标签（英文逗号分隔）</span>
+            <input type="text" id="editCardTags" class="input-ctl" placeholder="如：考研数学,微积分,必考" />
+          </label>
+        </div>
+
+        <div class="editor-quickbar">
+          <span>快捷语法插入：</span>
+          <button type="button" class="chip-btn" id="insClozeBtn">+ 挖空 {{c1::答案}}</button>
+          <button type="button" class="chip-btn" id="insInlineMathBtn">+ 行内公式 $...$</button>
+          <button type="button" class="chip-btn" id="insBlockMathBtn">+ 块级公式 $$...$$</button>
+          <button type="button" class="chip-btn" id="insCodeBtn">+ 代码块</button>
+        </div>
+
+        <div class="editor-preview-split">
+          <div class="editor-col">
+            <label class="field">
+              <span>正面问题 / 挖空题干（支持 Markdown、{{c1::挖空}}、$KaTeX$）</span>
+              <textarea id="editCardFront" class="code-textarea" rows="6" placeholder="输入题干，例如：牛顿—莱布尼茨公式为 $\int_a^b f(x)dx = {{c1::$F(b)-F(a)$}}$"></textarea>
+            </label>
+            <label class="field">
+              <span>背面详解 / 推导 / 例句 / 代码（支持 Markdown、KaTeX）</span>
+              <textarea id="editCardBack" class="code-textarea" rows="6" placeholder="输入详细解析、易错提醒或代码范例..."></textarea>
+            </label>
+          </div>
+          <div class="preview-col">
+            <div class="preview-head">
+              <span>实时渲染预览</span>
+              <label class="inline-check"><input type="checkbox" id="previewRevealCheck" checked /> 展开挖空</label>
+            </div>
+            <div class="preview-box markdown-body" id="editLivePreview"></div>
+          </div>
+        </div>
+      </div>
+      <div class="modal-foot">
+        <button class="btn btn-danger-ghost hidden" id="deleteCardModalBtn">删除此卡片</button>
+        <div class="spacer"></div>
+        <button class="btn btn-ghost" id="cancelCardModalBtn">取消</button>
+        <button class="btn btn-primary" id="saveCardModalBtn">保存卡片</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================== 新建牌组弹窗 ===================== -->
+  <div class="modal-backdrop hidden" id="deckModalBackdrop">
+    <div class="modal-dialog">
+      <div class="modal-head">
+        <h3>新建记忆牌组</h3>
+        <button class="icon-btn" id="closeDeckModalBtn">✕</button>
+      </div>
+      <div class="modal-body">
+        <label class="field">
+          <span>牌组名称</span>
+          <input type="text" id="newDeckName" class="input-ctl" placeholder="例如：法考民法核心条文 / 英语六级高频词" />
+        </label>
+        <label class="field">
+          <span>牌组简介</span>
+          <input type="text" id="newDeckSub" class="input-ctl" placeholder="例如：真题高频考点 + 挖空速记" />
+        </label>
+        <div class="form-row-2">
+          <label class="field">
+            <span>分类标签</span>
+            <input type="text" id="newDeckCat" class="input-ctl" value="自定义" />
+          </label>
+          <label class="field">
+            <span>主题色</span>
+            <input type="color" id="newDeckColor" class="input-ctl color-input" value="#4f46e5" />
+          </label>
+        </div>
+      </div>
+      <div class="modal-foot">
+        <div class="spacer"></div>
+        <button class="btn btn-ghost" id="cancelDeckModalBtn">取消</button>
+        <button class="btn btn-primary" id="confirmNewDeckBtn">创建牌组</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================== 轻量悬浮提示 ===================== -->
+  <div class="toast-container" id="toastContainer"></div>
+  <div class="svg-tooltip hidden" id="svgTooltip"></div>
+
+  <!-- 100% 本地离线脚本（无任何外链/CDN） -->
+  <script src="vendor/ts-fsrs.umd.js"></script>
+  <script src="vendor/markdown-it.min.js"></script>
+  <script src="vendor/katex.min.js"></script>
+  <script src="vendor/fflate.umd.js"></script>
+  <script src="decks.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MD Slide Studio — Free Local Markdown to Editable PPTX &amp; Presenter Workbench | 笔映幻灯 · MAX AI Studio</title>
+  <meta name="description" content="100% local zero-upload split-pane Markdown slide studio: 8 curated visual themes, offline KaTeX math &amp; syntax highlighting, presenter notes, and real editable .pptx export." />
+  <link rel="canonical" href="https://maudie0308.github.io/max-ai-studio/demos/md-slides/" />
+  <meta property="og:title" content="MD Slide Studio — 100% Local Markdown to Editable PPTX Studio | MAX AI Studio" />
+  <meta property="og:description" content="Turn Markdown into real editable PowerPoint (.pptx) decks and standalone HTML slides with KaTeX math &amp; 8 themes locally with zero cloud upload." />
+  <meta property="og:url" content="https://maudie0308.github.io/max-ai-studio/demos/md-slides/" />
+  <meta property="og:image" content="https://maudie0308.github.io/max-ai-studio/assets/og-cover.png" />
+  <meta property="og:type" content="website" />
+  <link rel="icon" href="data:," />
+  <link rel="stylesheet" href="./vendor/katex.min.css" />
+  <link rel="stylesheet" href="./styles.css" />
+  <style>body{display:flex;flex-direction:column;height:100vh;overflow:hidden}.app-shell{flex:1;min-height:0;height:auto!important;width:100%!important}.max-demo-bar{flex-shrink:0;background:linear-gradient(90deg,#0b1020 0%,#172554 55%,#064e3b 100%);border-bottom:1px solid rgba(56,189,248,.32);color:#e2e8f0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;font-size:12px;line-height:1.4;padding:5px 14px;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;z-index:60;position:relative}.max-demo-left,.max-demo-right{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.max-demo-home{color:#fff;font-weight:750;text-decoration:none;display:inline-flex;align-items:center;gap:5px;padding:2px 9px;border-radius:6px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.16)}.max-demo-home:hover{background:rgba(255,255,255,.18)}.max-demo-badge{background:rgba(16,185,129,.18);border:1px solid rgba(52,211,153,.4);color:#6ee7b7;font-weight:700;padding:2px 8px;border-radius:999px;font-size:11px;white-space:nowrap}.max-demo-copy{color:#cbd5e1;font-size:12px}.max-demo-link{color:#e2e8f0;text-decoration:none;font-weight:650;padding:2px 9px;border-radius:6px;border:1px solid rgba(148,163,184,.28);background:rgba(15,23,42,.65);white-space:nowrap;transition:.15s}.max-demo-link:hover{border-color:#38bdf8;color:#fff}.max-demo-cta{background:linear-gradient(135deg,#059669,#10b981);border-color:transparent;color:#022c22;font-weight:800}.max-demo-cta:hover{filter:brightness(1.08);color:#022c22}.max-demo-cyan{background:linear-gradient(135deg,#0284c7,#38bdf8);border-color:transparent;color:#082f49;font-weight:800}.max-demo-cyan:hover{filter:brightness(1.08);color:#082f49}.max-demo-gold{background:linear-gradient(135deg,#f59e0b,#fbbf24);border-color:transparent;color:#1c1917;font-weight:800}.max-demo-gold:hover{filter:brightness(1.06);color:#1c1917}.max-demo-lic{color:#94a3b8;text-decoration:underline;font-size:11.5px;white-space:nowrap}.max-demo-lic:hover{color:#e2e8f0}</style>
+</head>
+<body>
+  <div id="max-studio-banner" class="max-demo-bar" role="region" aria-label="MAX AI Studio">
+    <div class="max-demo-left">
+      <a class="max-demo-home" href="https://maudie0308.github.io/max-ai-studio/">← MAX AI Studio</a>
+      <span class="max-demo-badge">FREE LOCAL DEMO · 零上传</span>
+      <span class="max-demo-copy">Generate Excel, Word, PDF &amp; SVG charts directly from AI Agents:</span>
+    </div>
+    <div class="max-demo-right">
+      <a class="max-demo-link max-demo-cta" href="https://apify.com/juicy_attic/docforge-mcp" target="_blank" rel="noopener">DocForge MCP ↗</a>
+      <a class="max-demo-link" href="https://maudie0308.github.io/max-ai-studio/#mcp">5 Live Apify MCPs</a>
+      <a class="max-demo-link" href="https://maudie0308.github.io/max-ai-studio/#desktop-kits">Offline Pro Kits</a>
+      <a class="max-demo-link max-demo-gold" href="https://paypal.me/maxmaudie0308" target="_blank" rel="noopener">Pro Kit / PayPal</a>
+      <a class="max-demo-lic" href="./THIRD_PARTY_LICENSES.txt" target="_blank" rel="noopener">Licenses</a>
+    </div>
+  </div>
+  <div id="app-shell" class="app-shell">
+    <!-- 顶部主工具栏 -->
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-logo" aria-hidden="true">
+          <svg viewBox="0 0 36 36" width="32" height="32" fill="none">
+            <rect x="2" y="4" width="32" height="24" rx="5" fill="url(#g1)" />
+            <rect x="6" y="9" width="12" height="3" rx="1.5" fill="#fff" opacity="0.95" />
+            <rect x="6" y="15" width="9" height="2.2" rx="1.1" fill="#fff" opacity="0.7" />
+            <rect x="6" y="19.5" width="11" height="2.2" rx="1.1" fill="#fff" opacity="0.55" />
+            <rect x="21" y="9.5" width="9" height="12" rx="2" fill="#fff" opacity="0.22" stroke="#fff" stroke-width="1.3" />
+            <path d="M12 31.5h12M18 28v3.5" stroke="#38BDF8" stroke-width="2.2" stroke-linecap="round" />
+            <defs>
+              <linearGradient id="g1" x1="2" y1="4" x2="34" y2="28" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#2563EB" />
+                <stop offset="1" stop-color="#0EA5E9" />
+              </linearGradient>
+            </defs>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <div class="brand-title">笔映幻灯 <span class="brand-ver">v1.0</span></div>
+          <div class="brand-sub">Markdown 秒变可编辑 PPTX 与演说稿工坊</div>
+        </div>
+        <span class="offline-pill" title="全部引擎与数学字体内置本地，断网可用，零云端上传">
+          <span class="dot"></span>100% 离线零上传
+        </span>
+      </div>
+
+      <div class="topbar-center">
+        <label class="select-wrap" title="一键加载 6 套即用中文演示模板">
+          <span class="select-label">场景模板</span>
+          <select id="template-select" aria-label="选择演示模板"></select>
+        </label>
+      </div>
+
+      <div class="topbar-actions">
+        <button id="btn-present" class="btn btn-ghost" title="进入全屏演讲提词模式（快捷键 F5）">
+          <svg viewBox="0 0 20 20" width="15" height="15" fill="currentColor"><path d="M4 3.5A1.5 1.5 0 0 1 5.5 2h9A1.5 1.5 0 0 1 16 3.5v13a1.5 1.5 0 0 1-1.5 1.5h-9A1.5 1.5 0 0 1 4 16.5v-13zm4.25 3.6a.75.75 0 0 0-1.15.63v4.54a.75.75 0 0 0 1.15.63l3.6-2.27a.75.75 0 0 0 0-1.26l-3.6-2.27z"/></svg>
+          <span>全屏演讲</span>
+        </button>
+        <button id="btn-export-pptx" class="btn btn-primary" title="通过 PptxGenJS 导出真正可二次编辑的 PowerPoint/WPS .pptx 文件">
+          <svg viewBox="0 0 20 20" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M10 3v9m0 0-3.5-3.5M10 12l3.5-3.5M4 15.5h12" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <span>导出可编辑 PPTX</span>
+        </button>
+        <button id="btn-export-html" class="btn btn-secondary" title="导出零外链单文件离线交互演说稿 HTML">
+          <span>离线 HTML</span>
+        </button>
+        <button id="btn-export-pdf" class="btn btn-secondary" title="调用浏览器精准 16:9 分页打印或另存高清 PDF">
+          <span>高清 PDF</span>
+        </button>
+        <button id="btn-export-zip" class="btn btn-subtle" title="打包导出 Markdown 源码 + 离线 HTML + 演讲提词稿 (.zip)">
+          <span>源码包 ZIP</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- 主体双栏工作台 -->
+    <main class="workspace">
+      <!-- 左侧 Markdown 实时编辑器 -->
+      <section class="editor-pane" aria-label="Markdown 编辑器">
+        <div class="pane-header">
+          <div class="pane-title-group">
+            <span class="pane-title">Markdown 演说稿源码</span>
+            <span id="deck-stats" class="stats-badge">共 5 页 · 0 字</span>
+          </div>
+          <div class="pane-tools">
+            <button id="btn-import-md" class="mini-btn" title="从本机导入 .md 文件（也支持直接拖入编辑区）">导入 .md</button>
+            <button id="btn-save-md" class="mini-btn" title="下载当前 Markdown 源文件">保存 .md</button>
+            <input id="file-md-input" type="file" accept=".md,.markdown,.txt" hidden />
+            <input id="file-img-input" type="file" accept="image/*" hidden />
+          </div>
+        </div>
+
+        <!-- 快捷语法工具条 -->
+        <div class="syntax-bar" role="toolbar" aria-label="快捷插入工具条">
+          <button class="chip-btn" data-insert="slide" title="插入新幻灯片分页符 ---">+ 分页</button>
+          <button class="chip-btn" data-insert="cols" title="插入双栏排版指令">双栏</button>
+          <button class="chip-btn" data-insert="math" title="插入 KaTeX 块级数学公式">公式 $$</button>
+          <button class="chip-btn" data-insert="table" title="插入 Markdown 数据表格">表格</button>
+          <button class="chip-btn" data-insert="code" title="插入语法高亮代码块">代码块</button>
+          <button class="chip-btn" data-insert="callout" title="插入重点结论提示框">结论框</button>
+          <button class="chip-btn" data-insert="notes" title="插入演讲者提词备注">备注</button>
+          <button class="chip-btn" data-insert="image" title="嵌入本地图片（转离线 Base64）">插图</button>
+        </div>
+
+        <div class="editor-body" id="editor-dropzone">
+          <textarea
+            id="md-editor"
+            spellcheck="false"
+            placeholder="在此粘贴 DeepSeek / Kimi / ChatGPT 生成的 Markdown 大纲，用 --- 分页，右侧秒变精美 16:9 幻灯片..."
+          ></textarea>
+          <div class="drop-hint" id="drop-hint">松开鼠标导入 Markdown 文稿</div>
+        </div>
+
+        <div class="editor-footer">
+          <span id="cursor-slide-label">定位：第 1 页</span>
+          <span class="syntax-tip"><code>---</code> 分页 · <code>|||</code> 双栏 · <code>$公式$</code> · <code>&lt;!-- notes: --&gt;</code></span>
+        </div>
+      </section>
+
+      <!-- 右侧实时 16:9 演示预览 + 8 主题切换 + 缩略图栏 -->
+      <section class="preview-pane" aria-label="实时幻灯片预览">
+        <!-- 8 套高颜值中文主题 1 键切换条 -->
+        <div class="theme-bar">
+          <span class="theme-bar-label">主题</span>
+          <div id="theme-pills" class="theme-pills" role="radiogroup" aria-label="选择演示主题"></div>
+        </div>
+
+        <!-- 16:9 高清演示主舞台 -->
+        <div class="stage-area">
+          <div class="stage-header">
+            <div class="stage-meta">
+              <span id="slide-counter" class="counter-pill">第 1 / 5 页</span>
+              <span id="slide-layout-badge" class="layout-pill">标准版式</span>
+            </div>
+            <div class="stage-nav">
+              <button id="btn-prev-slide" class="nav-btn" title="上一页">‹ 上一页</button>
+              <button id="btn-next-slide" class="nav-btn" title="下一页">下一页 ›</button>
+              <button id="btn-dup-slide" class="nav-btn" title="复制当前页">复制本页</button>
+              <button id="btn-del-slide" class="nav-btn nav-btn-danger" title="删除当前页">删页</button>
+            </div>
+          </div>
+
+          <div id="stage-viewport" class="stage-viewport">
+            <div id="stage-scaler" class="stage-scaler">
+              <div id="slide-canvas" class="slide-canvas" data-theme="academic-crimson"></div>
+            </div>
+          </div>
+
+          <!-- 当前页演讲者提词备注预览 -->
+          <div class="notes-dock">
+            <div class="notes-dock-head">
+              <span class="notes-tag">演讲者备注（自动同步至全屏提词器与 PPTX 演讲备注）</span>
+              <button id="btn-add-note-quick" class="notes-link-btn">+ 为本页追加备注</button>
+            </div>
+            <div id="notes-preview" class="notes-preview-text"></div>
+          </div>
+        </div>
+
+        <!-- 底部横向 16:9 幻灯片缩略图带 -->
+        <div class="filmstrip-wrap">
+          <div id="thumbnail-strip" class="thumbnail-strip" role="listbox" aria-label="幻灯片缩略图导航"></div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- 全屏演讲与提词器模式覆盖层 -->
+  <div id="presenter-overlay" class="presenter-overlay hidden" role="dialog" aria-modal="true" aria-label="全屏演讲模式">
+    <div class="presenter-top">
+      <div class="presenter-info">
+        <span id="presenter-deck-title" class="presenter-title">笔映幻灯演说稿</span>
+        <span id="presenter-theme-tag" class="presenter-badge">学术答辩红蓝</span>
+      </div>
+      <div class="presenter-controls">
+        <div class="timer-box">
+          <span class="timer-dot"></span>
+          <span id="presenter-timer">00:00</span>
+          <button id="btn-timer-toggle" class="p-btn">暂停</button>
+          <button id="btn-timer-reset" class="p-btn">重置</button>
+        </div>
+        <button id="btn-presenter-notes" class="p-btn p-btn-active" title="开关演讲提词器（快捷键 N）">提词备注 (N)</button>
+        <button id="btn-presenter-fs" class="p-btn" title="浏览器全屏切换（快捷键 F）">全屏切换</button>
+        <button id="btn-presenter-exit" class="p-btn p-btn-exit" title="退出演讲模式（Esc）">退出 (Esc)</button>
+      </div>
+    </div>
+
+    <div class="presenter-main">
+      <div id="presenter-stage-wrap" class="presenter-stage-wrap">
+        <div id="presenter-scaler" class="presenter-scaler">
+          <div id="presenter-canvas" class="slide-canvas" data-theme="academic-crimson"></div>
+        </div>
+      </div>
+
+      <aside id="presenter-teleprompter" class="presenter-teleprompter">
+        <div class="tp-header">
+          <span>演讲者提词备注</span>
+          <div class="tp-zoom">
+            <button id="btn-tp-smaller" class="p-btn" title="缩小备注字号">A-</button>
+            <button id="btn-tp-larger" class="p-btn" title="放大备注字号">A+</button>
+          </div>
+        </div>
+        <div id="presenter-notes-body" class="tp-body"></div>
+        <div class="tp-next">
+          <div class="tp-next-label">下一页预告</div>
+          <div id="presenter-next-title" class="tp-next-title">—</div>
+        </div>
+      </aside>
+    </div>
+
+    <div class="presenter-bottom">
+      <div class="presenter-progress-track">
+        <div id="presenter-progress-fill" class="presenter-progress-fill"></div>
+      </div>
+      <div class="presenter-nav-row">
+        <button id="btn-p-prev" class="p-btn">← 上一页</button>
+        <span id="presenter-counter" class="presenter-counter">1 / 5</span>
+        <button id="btn-p-next" class="p-btn">下一页 →</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 精准 16:9 打印 / 另存高清 PDF 专用容器（仅 @media print 显现） -->
+  <div id="print-deck" class="print-deck" aria-hidden="true"></div>
+
+  <!-- 轻提示 Toast -->
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <!-- 100% 本地预打包开源引擎（零外链、零 CDN、断网秒开） -->
+  <script src="./vendor/markdown-it.min.js"></script>
+  <script src="./vendor/katex.min.js"></script>
+  <script src="./vendor/katex-inline-css.js"></script>
+  <script src="./vendor/slide-theme-css.js"></script>
+  <script src="./vendor/hljs.min.js"></script>
+  <script src="./vendor/pptxgen.bundle.js"></script>
+  <script src="./vendor/fflate.umd.js"></script>
+  <script src="./templates.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>

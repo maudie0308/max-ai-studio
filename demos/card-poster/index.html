@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CardPoster Studio — Free Local Markdown to Social Carousel Cards &amp; Code Posters | 图印卡片 · MAX AI Studio</title>
+  <meta name="description" content="100% local zero-upload Markdown card &amp; knowledge poster studio: 10 curated Chinese visual skins, 3:4/1:1/9:16/long aspect ratios, KaTeX math, syntax highlighting &amp; batch HD PNG ZIP export." />
+  <link rel="canonical" href="https://maudie0308.github.io/max-ai-studio/demos/card-poster/" />
+  <meta property="og:title" content="CardPoster Studio — 100% Local Markdown to Social Cards &amp; Posters | MAX AI Studio" />
+  <meta property="og:description" content="Turn Markdown notes and code into multi-slide social cards and long-image posters across 10 skins 100% locally in your browser with zero watermarks." />
+  <meta property="og:url" content="https://maudie0308.github.io/max-ai-studio/demos/card-poster/" />
+  <meta property="og:image" content="https://maudie0308.github.io/max-ai-studio/assets/og-cover.png" />
+  <meta property="og:type" content="website" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='5' y='3' width='22' height='26' rx='5' fill='%23f97316'/%3E%3Crect x='10' y='9' width='12' height='2.6' rx='1.3' fill='%23fff'/%3E%3Crect x='10' y='14.5' width='9' height='2.2' rx='1.1' fill='%23fff' opacity='.85'/%3E%3Crect x='10' y='19.5' width='12' height='2.2' rx='1.1' fill='%23fff' opacity='.65'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="./vendor/katex.min.css" />
+  <link rel="stylesheet" href="./styles.css" />
+  <style>body{display:flex;flex-direction:column;height:100vh;overflow:hidden}.topbar{flex-shrink:0}.workspace{flex:1;min-height:0;height:auto!important}.max-demo-bar{flex-shrink:0;background:linear-gradient(90deg,#0b1020 0%,#172554 55%,#064e3b 100%);border-bottom:1px solid rgba(56,189,248,.32);color:#e2e8f0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;font-size:12px;line-height:1.4;padding:5px 14px;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;z-index:60;position:relative}.max-demo-left,.max-demo-right{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.max-demo-home{color:#fff;font-weight:750;text-decoration:none;display:inline-flex;align-items:center;gap:5px;padding:2px 9px;border-radius:6px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.16)}.max-demo-home:hover{background:rgba(255,255,255,.18)}.max-demo-badge{background:rgba(16,185,129,.18);border:1px solid rgba(52,211,153,.4);color:#6ee7b7;font-weight:700;padding:2px 8px;border-radius:999px;font-size:11px;white-space:nowrap}.max-demo-copy{color:#cbd5e1;font-size:12px}.max-demo-link{color:#e2e8f0;text-decoration:none;font-weight:650;padding:2px 9px;border-radius:6px;border:1px solid rgba(148,163,184,.28);background:rgba(15,23,42,.65);white-space:nowrap;transition:.15s}.max-demo-link:hover{border-color:#38bdf8;color:#fff}.max-demo-cta{background:linear-gradient(135deg,#059669,#10b981);border-color:transparent;color:#022c22;font-weight:800}.max-demo-cta:hover{filter:brightness(1.08);color:#022c22}.max-demo-cyan{background:linear-gradient(135deg,#0284c7,#38bdf8);border-color:transparent;color:#082f49;font-weight:800}.max-demo-cyan:hover{filter:brightness(1.08);color:#082f49}.max-demo-gold{background:linear-gradient(135deg,#f59e0b,#fbbf24);border-color:transparent;color:#1c1917;font-weight:800}.max-demo-gold:hover{filter:brightness(1.06);color:#1c1917}.max-demo-lic{color:#94a3b8;text-decoration:underline;font-size:11.5px;white-space:nowrap}.max-demo-lic:hover{color:#e2e8f0}</style>
+</head>
+<body>
+  <div id="max-studio-banner" class="max-demo-bar" role="region" aria-label="MAX AI Studio">
+    <div class="max-demo-left">
+      <a class="max-demo-home" href="https://maudie0308.github.io/max-ai-studio/">← MAX AI Studio</a>
+      <span class="max-demo-badge">FREE LOCAL DEMO · 10 套皮肤零上传</span>
+      <span class="max-demo-copy">Automate headless OG social cards, WebP/AVIF &amp; QR/barcodes via MCP:</span>
+    </div>
+    <div class="max-demo-right">
+      <a class="max-demo-link max-demo-cta" href="https://apify.com/juicy_attic/imageforge-mcp" target="_blank" rel="noopener">ImageForge MCP ↗</a>
+      <a class="max-demo-link" href="https://maudie0308.github.io/max-ai-studio/#mcp">5 Live Apify MCPs</a>
+      <a class="max-demo-link" href="https://maudie0308.github.io/max-ai-studio/#desktop-kits">Offline Pro Kits</a>
+      <a class="max-demo-link max-demo-gold" href="https://paypal.me/maxmaudie0308" target="_blank" rel="noopener">Pro Kit / PayPal</a>
+      <a class="max-demo-lic" href="./THIRD_PARTY_LICENSES.txt" target="_blank" rel="noopener">Licenses</a>
+    </div>
+  </div>
+  <!-- 顶部主控制栏 -->
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-icon" aria-hidden="true">
+        <svg viewBox="0 0 32 32" width="28" height="28" fill="none">
+          <rect x="3" y="5" width="18" height="22" rx="4" fill="url(#tyGrad1)" opacity="0.55" />
+          <rect x="9" y="3" width="20" height="25" rx="4.5" fill="url(#tyGrad2)" />
+          <rect x="13" y="8" width="12" height="2.4" rx="1.2" fill="#FFFFFF" />
+          <rect x="13" y="13" width="9" height="2" rx="1" fill="#FFFFFF" opacity="0.82" />
+          <rect x="13" y="17.5" width="12" height="2" rx="1" fill="#FFFFFF" opacity="0.65" />
+          <circle cx="24" cy="23.5" r="2.2" fill="#FDE047" />
+          <defs>
+            <linearGradient id="tyGrad1" x1="3" y1="5" x2="21" y2="27" gradientUnits="userSpaceOnUse">
+              <stop stop-color="#38BDF8" />
+              <stop offset="1" stop-color="#818CF8" />
+            </linearGradient>
+            <linearGradient id="tyGrad2" x1="9" y1="3" x2="29" y2="28" gradientUnits="userSpaceOnUse">
+              <stop stop-color="#F97316" />
+              <stop offset="0.55" stop-color="#EC4899" />
+              <stop offset="1" stop-color="#6366F1" />
+            </linearGradient>
+          </defs>
+        </svg>
+      </div>
+      <div class="brand-text">
+        <div class="brand-title-row">
+          <span class="brand-name">图印卡片</span>
+          <span class="brand-ver">v1.0</span>
+          <span class="offline-pill"><span class="dot-live"></span>100% 离线零上传</span>
+        </div>
+        <div class="brand-sub">Markdown 秒变图文滑动卡片与知识长图</div>
+      </div>
+    </div>
+
+    <div class="topbar-center">
+      <label class="tpl-picker">
+        <span class="picker-label">模板</span>
+        <select id="templateSelect" aria-label="选择内置模板"></select>
+      </label>
+      <div class="ratio-group" id="ratioGroup" role="tablist" aria-label="画幅比例模式"></div>
+    </div>
+
+    <div class="topbar-actions">
+      <div class="scale-toggle" id="scaleToggle" title="导出清晰度倍率">
+        <button type="button" class="scale-btn is-active" data-scale="2">2x 高清</button>
+        <button type="button" class="scale-btn" data-scale="3">3x 超清</button>
+      </div>
+      <button type="button" class="btn btn-ghost" id="btnExportCurrent" title="导出当前选中的单张高清卡片 PNG">导出当前卡</button>
+      <button type="button" class="btn btn-primary" id="btnExportZip" title="一键批量导出全部滑动卡片打包 ZIP">批量导出 ZIP</button>
+      <button type="button" class="btn btn-accent" id="btnExportLong" title="一键无缝拼接导出单张高清长图 PNG">导出长图</button>
+    </div>
+  </header>
+
+  <!-- 主双栏工作台 -->
+  <main class="workspace">
+    <!-- 左侧 Markdown 编辑器 -->
+    <section class="editor-pane" aria-label="Markdown 卡片源码编辑区">
+      <div class="pane-header">
+        <div class="pane-title-group">
+          <span class="pane-title">Markdown 卡片源码</span>
+          <span class="stat-pill" id="docStats">共 6 张卡 · 0 字</span>
+        </div>
+        <div class="pane-actions">
+          <input type="file" id="mdFileInput" accept=".md,.markdown,.txt" hidden />
+          <input type="file" id="imgFileInput" accept="image/*" hidden />
+          <button type="button" class="mini-btn" id="btnImportMd">导入 .md</button>
+          <button type="button" class="mini-btn" id="btnSaveMd">保存 .md</button>
+        </div>
+      </div>
+
+      <div class="syntax-bar" id="syntaxBar" aria-label="快捷排版语法插入">
+        <button type="button" class="syn-btn syn-strong" data-insert="split">+ 分卡</button>
+        <button type="button" class="syn-btn" data-insert="badge">徽章</button>
+        <button type="button" class="syn-btn" data-insert="callout">金句框</button>
+        <button type="button" class="syn-btn" data-insert="checklist">清单</button>
+        <button type="button" class="syn-btn" data-insert="code">代码</button>
+        <button type="button" class="syn-btn" data-insert="math">公式</button>
+        <button type="button" class="syn-btn" data-insert="table">表格</button>
+        <button type="button" class="syn-btn" id="btnInsertImg">插图</button>
+      </div>
+
+      <div class="editor-wrap">
+        <textarea
+          id="mdEditor"
+          spellcheck="false"
+          placeholder="在此输入或粘贴 Markdown 内容，使用独占一行的 --- 即可自动切分为多张滑动卡片..."
+        ></textarea>
+      </div>
+
+      <div class="editor-footer">
+        <span class="editor-sync-tag" id="editorSyncLabel">当前定位：第 1 张 · 封面卡</span>
+        <span class="editor-hint">提示：用 <code>---</code> 分卡 · <code>&gt; [!TIP]</code> 提示框 · <code>$$公式$$</code> · <code>- [x]</code> 勾选清单</span>
+      </div>
+    </section>
+
+    <!-- 右侧 10 皮肤切换 + 外观定制 + 多卡预览舞台 -->
+    <section class="preview-pane" aria-label="卡片视觉预览与导出区">
+      <!-- 10 套高颜值爆款视觉皮肤 -->
+      <div class="skin-panel">
+        <div class="skin-panel-label">10 套视觉皮肤</div>
+        <div class="skin-grid" id="skinGrid" role="radiogroup" aria-label="选择视觉皮肤"></div>
+      </div>
+
+      <!-- 卡片页眉页脚与版式定制条 -->
+      <div class="customizer-bar">
+        <label class="ctrl-check" title="显示或隐藏卡片顶部作者徽章">
+          <input type="checkbox" id="chkShowAuthor" checked />
+          <span>作者</span>
+        </label>
+        <input type="text" id="inputAuthor" class="ctrl-input" value="@深度效率笔记" maxlength="28" aria-label="作者徽章文字" />
+
+        <label class="ctrl-check" title="显示或隐藏卡片底部水印签名">
+          <input type="checkbox" id="chkShowWatermark" checked />
+          <span>水印</span>
+        </label>
+        <input type="text" id="inputWatermark" class="ctrl-input ctrl-input-wide" value="图印卡片 · 收藏即赚到" maxlength="36" aria-label="底部水印签名" />
+
+        <label class="ctrl-check" title="显示或隐藏页码角标 (如 01 / 06)">
+          <input type="checkbox" id="chkShowPageNum" checked />
+          <span>页码</span>
+        </label>
+
+        <div class="ctrl-divider"></div>
+
+        <label class="ctrl-range" title="调节卡片正文字号缩放">
+          <span>字号</span>
+          <input type="range" id="rangeFontScale" min="85" max="118" step="1" value="100" />
+          <em id="valFontScale">100%</em>
+        </label>
+
+        <label class="ctrl-range" title="调节卡片内边距留白">
+          <span>留白</span>
+          <input type="range" id="rangePadding" min="18" max="38" step="2" value="26" />
+          <em id="valPadding">26</em>
+        </label>
+
+        <div class="ctrl-shadow-group" id="shadowGroup" title="调节卡片外框与立体阴影强度">
+          <span class="ctrl-mini-lbl">阴影</span>
+          <button type="button" class="seg-btn" data-shadow="none">无</button>
+          <button type="button" class="seg-btn is-active" data-shadow="soft">柔和</button>
+          <button type="button" class="seg-btn" data-shadow="elevated">立体</button>
+        </div>
+      </div>
+
+      <!-- 预览舞台控制条 -->
+      <div class="stage-bar">
+        <div class="stage-meta">
+          <span class="stage-badge" id="activeCardBadge">第 1 / 6 张 · 封面卡</span>
+          <span class="stage-dim" id="activeCardDim">输出规格：840 × 1120 px (2x)</span>
+        </div>
+        <div class="stage-controls">
+          <div class="view-mode-group" id="viewModeGroup">
+            <button type="button" class="seg-btn is-active" data-view="carousel">横向滑动多卡</button>
+            <button type="button" class="seg-btn" data-view="focus">单卡精焦</button>
+          </div>
+          <button type="button" class="mini-btn" id="btnPrevCard">‹ 上一张</button>
+          <button type="button" class="mini-btn" id="btnNextCard">下一张 ›</button>
+          <button type="button" class="mini-btn" id="btnDupCard">复制本卡</button>
+          <button type="button" class="mini-btn mini-btn-danger" id="btnDelCard">删卡</button>
+        </div>
+      </div>
+
+      <!-- 实时多卡滑动预览 / 长图一镜到底舞台 -->
+      <div class="stage-viewport" id="stageViewport">
+        <div class="card-track" id="cardTrack"></div>
+      </div>
+
+      <!-- 底部卡片快速索引条 -->
+      <div class="card-nav-strip" id="cardNavStrip" aria-label="卡片页码快速跳转"></div>
+    </section>
+  </main>
+
+  <!-- 导出进度遮罩与轻提示 -->
+  <div class="toast-stack" id="toastStack" aria-live="polite"></div>
+  <div class="export-overlay" id="exportOverlay" hidden>
+    <div class="export-modal">
+      <div class="export-spinner"></div>
+      <div class="export-title" id="exportTitle">正在渲染高清卡片...</div>
+      <div class="export-sub" id="exportSub">纯本地离线渲染中，请稍候</div>
+      <div class="export-progress-track">
+        <div class="export-progress-fill" id="exportProgressFill"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 隐藏的 1:1 离屏无缩放高清捕获容器（供 html-to-image 使用） -->
+  <div id="exportStage" class="export-stage" aria-hidden="true"></div>
+
+  <!-- 全部本地离线预打包 MIT / BSD-3-Clause 核心库（零外部 CDN 请求） -->
+  <script src="./vendor/markdown-it.min.js"></script>
+  <script src="./vendor/hljs.min.js"></script>
+  <script src="./vendor/katex.min.js"></script>
+  <script src="./vendor/katex-inline-fonts.js"></script>
+  <script src="./vendor/html-to-image.min.js"></script>
+  <script src="./vendor/fflate.umd.js"></script>
+  <script src="./templates.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>

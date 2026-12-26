@@ -3,10 +3,10 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>MAX AI Studio — 4 Free Local Browser Demos, 5 Live Cloud MCPs + 1 OSS &amp; Offline AI Kits</title>
-  <meta name="description" content="Try 4 free 100% local zero-upload browser demos (ImgShield EXIF/GPS Scrubber, TOON 30%-60% Token Saver, MindDiagram MindMap/Mermaid, PDF Privacy Studio), 5 live Apify Cloud MCPs (Official MCP Registry 5/5, 25 tools) + LeadForge OSS MCP, 6 verified zero-install offline desktop kits, and 15 Chinese AI productivity kits &amp; services." />
-  <meta property="og:title" content="MAX AI Studio — 4 Free Local Browser Demos, 5 Live Cloud MCPs &amp; Offline AI Kits" />
-  <meta property="og:description" content="4 instant zero-upload interactive browser tools + 25 live Apify Standby MCP tools (Official MCP Registry 5/5) + LeadForge OSS MCP + 6 verified zero-install desktop kits &amp; 15 Chinese AI productivity kits." />
+  <title>MAX AI Studio — 10 Free Local Privacy Browser Tools, 5 Live Cloud MCPs + 1 OSS &amp; 13 Offline Desktop Kits</title>
+  <meta name="description" content="Try 10 free 100% local zero-upload browser tools (ImgShield, TOON Token Saver, MindDiagram, PDF Privacy Studio, SmartBI Dashboard, MD Slides to PPTX, SubtitleKnife, Privacy Dev Vault, FSRS Memory Studio, CardPoster Studio), 5 live Apify Cloud MCPs (Official MCP Registry 5/5, 25 tools) + LeadForge OSS MCP, 13 verified zero-install offline desktop kits, and 15 Chinese AI productivity kits &amp; services." />
+  <meta property="og:title" content="MAX AI Studio — 10 Free Local Privacy Browser Tools, 5 Live Cloud MCPs &amp; 13 Offline Desktop Kits" />
+  <meta property="og:description" content="10 instant zero-upload interactive browser tools + 25 live Apify Standby MCP tools (Official MCP Registry 5/5) + LeadForge OSS MCP + 13 verified zero-install offline desktop kits &amp; 15 Chinese AI productivity kits." />
   <meta property="og:image" content="https://maudie0308.github.io/max-ai-studio/assets/og-cover.png" />
   <meta property="og:url" content="https://maudie0308.github.io/max-ai-studio/" />
   <meta property="og:type" content="website" />
@@ -52,7 +52,7 @@
       background: linear-gradient(135deg, var(--accent), var(--accent-2));
       display: grid; place-items: center; font-weight: 900; color: #fff; font-size: 15px;
     }
-    .nav-links { display: flex; align-items: center; gap: 18px; font-size: 14px; color: var(--muted); flex-wrap: wrap; }
+    .nav-links { display: flex; align-items: center; gap: 16px; font-size: 14px; color: var(--muted); flex-wrap: wrap; }
     .nav-links a:hover { color: #fff; }
     .btn {
       display: inline-flex; align-items: center; justify-content: center; gap: 8px;
@@ -83,17 +83,17 @@
     .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--green); box-shadow: 0 0 0 4px rgba(16, 185, 129, 0.25); }
     h1 {
       font-size: clamp(32px, 5vw, 56px); line-height: 1.12; letter-spacing: -1px;
-      font-weight: 850; max-width: 960px; margin: 0 auto 18px;
+      font-weight: 850; max-width: 980px; margin: 0 auto 18px;
     }
     h1 span {
       background: linear-gradient(90deg, #a5b4fc, #38bdf8, #34d399);
       -webkit-background-clip: text; -webkit-text-fill-color: transparent;
     }
-    .hero p { color: var(--muted); font-size: clamp(15px, 2vw, 19px); max-width: 820px; margin: 0 auto 28px; }
+    .hero p { color: var(--muted); font-size: clamp(15px, 2vw, 19px); max-width: 840px; margin: 0 auto 28px; }
     .hero-cta { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
     .stats {
       display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px;
-      margin: 40px auto 0; max-width: 920px;
+      margin: 40px auto 0; max-width: 960px;
     }
     .stat {
       background: rgba(18, 26, 49, 0.85); border: 1px solid var(--line);
@@ -104,9 +104,10 @@
     section { padding: 48px 0; }
     .sec-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; margin-bottom: 24px; flex-wrap: wrap; }
     .sec-head h2 { font-size: clamp(24px, 3vw, 32px); letter-spacing: -0.5px; }
-    .sec-head p { color: var(--muted); font-size: 15px; max-width: 760px; margin-top: 6px; }
+    .sec-head p { color: var(--muted); font-size: 15px; max-width: 800px; margin-top: 6px; }
     .grid-mcp { display: grid; grid-template-columns: repeat(auto-fit, minmax(330px, 1fr)); gap: 20px; }
     .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
     .card {
       background: var(--surface); border: 1px solid var(--line);
       border-radius: 18px; padding: 24px; display: flex; flex-direction: column; justify-content: space-between;
@@ -121,13 +122,17 @@
     }
     .card-demo:hover { border-color: #34d399; transform: translateY(-3px); box-shadow: 0 16px 38px rgba(16, 185, 129, 0.16); }
     .card-kit { border-color: rgba(165, 180, 252, 0.28); background: linear-gradient(180deg, rgba(24, 34, 64, 0.85), var(--surface)); }
-    .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+    .card-kit-hot { border-color: rgba(245, 158, 11, 0.45); background: linear-gradient(160deg, rgba(245, 158, 11, 0.10) 0%, rgba(18, 26, 49, 0.96) 65%); }
     .demo-funnel {
       font-size: 12.5px; color: #bae6fd; background: rgba(7, 11, 22, 0.58);
       border: 1px solid rgba(56, 189, 248, 0.24); border-radius: 10px; padding: 9px 12px;
       margin-bottom: 16px;
     }
     .demo-funnel strong { color: #6ee7b7; }
+    .lic-note {
+      font-size: 11.5px; color: #94a3b8; margin-bottom: 14px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
     .card-top { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 12px; flex-wrap: wrap; }
     .tag {
       font-size: 11.5px; font-weight: 700; padding: 4px 10px; border-radius: 999px;
@@ -137,7 +142,7 @@
     .tag-gold { background: rgba(245, 158, 11, 0.14); color: #fcd34d; border-color: rgba(245, 158, 11, 0.3); }
     .tag-rose { background: rgba(244, 63, 94, 0.14); color: #fda4af; border-color: rgba(244, 63, 94, 0.35); }
     .price { font-weight: 800; color: #fde68a; font-size: 14.5px; }
-    .card h3 { font-size: 20px; margin-bottom: 8px; }
+    .card h3 { font-size: 19px; margin-bottom: 8px; }
     .card p { font-size: 14px; color: var(--muted); margin-bottom: 14px; }
     .endpoint {
       display: block; font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
@@ -175,8 +180,10 @@
     .banner p { color: #dbeafe; max-width: 640px; font-size: 15px; }
     footer {
       border-top: 1px solid var(--line); padding: 32px 0 48px; color: var(--muted); font-size: 13px;
-      display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap;
+      display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; flex-wrap: wrap;
     }
+    footer .footer-links { display: flex; flex-wrap: wrap; gap: 6px 10px; max-width: 820px; }
+    footer .footer-links a:hover { color: #fff; text-decoration: underline; }
     @media (max-width: 920px) {
       .grid-2, .grid-3 { grid-template-columns: 1fr; }
       .stats { grid-template-columns: repeat(2, 1fr); }
@@ -191,10 +198,10 @@
         <span>MAX AI Studio</span>
       </div>
       <nav class="nav-links">
-        <a href="#demos">4 Free Live Demos</a>
+        <a href="#demos">10 Free Live Tools</a>
         <a href="#mcp">5 Live MCPs + 1 OSS</a>
         <a href="#quickstart">MCP Quickstart</a>
-        <a href="#desktop-kits">6 Desktop Kits</a>
+        <a href="#desktop-kits">13 Desktop Kits</a>
         <a href="#offline">15 Kits &amp; Services</a>
         <a href="#commercial">License</a>
         <a href="llms.txt">llms.txt</a>
@@ -205,35 +212,35 @@
 
   <main class="wrap">
     <section class="hero">
-      <div class="pill"><span class="dot"></span><span data-en="4 Free Local Browser Demos · 5 Live Apify Cloud MCPs (Registry 5/5) + 1 OSS · 6 Verified Zero-Install Desktop Kits" data-zh="4 大免费本地实时演示工具 · 5 大 Apify 云端 MCP（官方注册中心 5/5）+ 1 款开源 MCP · 6 款实测零安装离线桌面套件">4 Free Local Browser Demos · 5 Live Apify Cloud MCPs (Registry 5/5) + 1 OSS · 6 Verified Zero-Install Desktop Kits</span></div>
-      <h1 data-en="Free <span>Local Browser Demos</span>, Cloud MCP Servers &amp; Offline AI Kits" data-zh="零上传 <span>4 大免费交互演示</span>、5 大云端 MCP 与 21 款离线中文生产力套件">Free <span>Local Browser Demos</span>, Cloud MCP Servers &amp; Offline AI Kits</h1>
-      <p data-en="Try 4 zero-backend browser tools right now with 0 bytes uploaded — or plug our 5 live Apify Standby MCP servers (25 deterministic tools with 1-click public examples) and LeadForge OSS MCP into Claude, Codex, Cursor, ChatGPT, n8n, and Make, plus 6 zero-install offline desktop kits &amp; 15 Chinese AI suites." data-zh="无需安装、无需登录、0 字节云端上传，直接在浏览器免费体验 4 款高价值本地交互工具；支持一键接入 5 大 Apify 云端付费 MCP（官方注册中心 5/5 全收录，25 个云端工具配公开示例）与开源 LeadForge MCP，同时提供 6 款零安装离线买断桌面工作台与 15 款中文生产力套件与定制服务。">Try 4 zero-backend browser tools right now with 0 bytes uploaded — or plug our 5 live Apify Standby MCP servers (25 deterministic tools with 1-click public examples) and LeadForge OSS MCP into Claude, Codex, Cursor, ChatGPT, n8n, and Make, plus 6 zero-install offline desktop kits &amp; 15 Chinese AI suites.</p>
+      <div class="pill"><span class="dot"></span><span data-en="10 Free Local Privacy Browser Tools · 5 Live Apify Cloud MCPs (Registry 5/5) + 1 OSS · 13 Verified Zero-Install Desktop Kits" data-zh="10 大免费纯本地隐私浏览器工具 · 5 大 Apify 云端 MCP（官方注册中心 5/5）+ 1 款开源 MCP · 13 款全检零安装离线桌面套件">10 Free Local Privacy Browser Tools · 5 Live Apify Cloud MCPs (Registry 5/5) + 1 OSS · 13 Verified Zero-Install Desktop Kits</span></div>
+      <h1 data-en="10 Free <span>Local Privacy Tools</span>, Cloud MCP Servers &amp; Offline Desktop Kits" data-zh="零上传 <span>10 大免费隐私交互工具</span>、5 大云端 MCP 与 13 款离线买断桌面套件">10 Free <span>Local Privacy Tools</span>, Cloud MCP Servers &amp; Offline Desktop Kits</h1>
+      <p data-en="Run 10 zero-backend interactive privacy tools right in your browser with 0 bytes uploaded — or connect our 5 live Apify Standby MCP servers (25 deterministic tools with 1-click public examples) and LeadForge OSS MCP into Claude, Codex, Cursor, ChatGPT, n8n, and Make, plus 13 verified zero-install offline desktop kits &amp; 15 Chinese AI suites." data-zh="无需安装、无需登录、0 字节云端上传，直接在浏览器免费畅用 10 款高价值本地隐私交互工具；一键接入 5 大 Apify 云端付费 MCP（官方注册中心 5/5 全收录，25 个工具配公开示例）与开源 LeadForge MCP，同时提供 13 款全检零安装离线买断桌面工作台与 15 款中文生产力套件与定制服务。">Run 10 zero-backend interactive privacy tools right in your browser with 0 bytes uploaded — or connect our 5 live Apify Standby MCP servers (25 deterministic tools with 1-click public examples) and LeadForge OSS MCP into Claude, Codex, Cursor, ChatGPT, n8n, and Make, plus 13 verified zero-install offline desktop kits &amp; 15 Chinese AI suites.</p>
       <div class="hero-cta">
-        <a class="btn btn-green" href="#demos">Try 4 Free Live Browser Demos</a>
+        <a class="btn btn-green" href="#demos">Launch 10 Free Privacy Tools</a>
         <a class="btn btn-primary" href="#mcp">Explore 5 Live MCPs + 1 OSS</a>
         <a class="btn" href="#quickstart">Copy 5-Server MCP Config</a>
         <a class="btn" href="https://registry.modelcontextprotocol.io/v0.1/servers?search=maudie0308" target="_blank" rel="noopener">Official MCP Registry (5/5)</a>
         <a class="btn btn-gold" href="https://paypal.me/maxmaudie0308" target="_blank" rel="noopener">Pro Kits &amp; License / PayPal</a>
       </div>
       <div class="stats">
-        <div class="stat"><strong>4 Free Demos</strong><span data-en="100% Local · 0 Cloud Upload" data-zh="浏览器即开 · 零云端上传">100% Local · 0 Cloud Upload</span></div>
+        <div class="stat"><strong>10 Free Tools</strong><span data-en="100% Local · 0 Cloud Upload" data-zh="10 款浏览器即开 · 零云端上传">100% Local · 0 Cloud Upload</span></div>
         <div class="stat"><strong>25 Live + 5 OSS</strong><span data-en="30 Pure-Node MCP Tools (5/5 Registry)" data-zh="30 个纯 Node MCP 工具 (5/5 收录)">30 Pure-Node MCP Tools (5/5 Registry)</span></div>
-        <div class="stat"><strong>6 Desktop Kits</strong><span data-en="Verified Zero-Install Offline Suites" data-zh="6 款全检零安装离线买断桌面套件">Verified Zero-Install Offline Suites</span></div>
-        <div class="stat"><strong>15 Kits &amp; Svcs</strong><span data-en="Chinese AI Engines &amp; Custom Builds" data-zh="中文离线套件与旺季极速定制">Chinese AI Engines &amp; Custom Builds</span></div>
+        <div class="stat"><strong>13 Desktop Kits</strong><span data-en="Verified Zero-Install Offline Suites" data-zh="13 款全检零安装离线买断套件">Verified Zero-Install Offline Suites</span></div>
+        <div class="stat"><strong>15 Kits + 14 Skills</strong><span data-en="Chinese AI Suites &amp; WorkBuddy Packs" data-zh="15 款套件服务 + 14 款付费技能包">Chinese AI Suites &amp; WorkBuddy Packs</span></div>
       </div>
     </section>
 
     <section id="demos">
       <div class="sec-head">
         <div>
-          <h2 data-en="Free Interactive Browser Demos (100% Local, Zero Cloud Upload)" data-zh="4 大免费交互式浏览器工具演示（100% 纯本地运行 · 0 字节云端上传）">Free Interactive Browser Demos (100% Local, Zero Cloud Upload)</h2>
-          <p data-en="Run real privacy-first utilities directly in your browser memory — zero backend, zero sign-up, zero file uploads. Need automated AI agent pipelines or the full air-gapped desktop ZIP package? Upgrade to our 5 Live Apify Cloud MCPs or Offline Pro Desktop Kits in one click." data-zh="所有文件解析、隐私擦除、BPE 分词与导图渲染均在本地浏览器内存中完成，零后端、零注册、零文件外传。如需自动化 API/MCP 接入或完整断网买断桌面包（含 Mac/Win 双击启动脚本与示例库），一键直达 Apify 云端 MCP 或 Pro 离线套件。">Run real privacy-first utilities directly in your browser memory — zero backend, zero sign-up, zero file uploads. Need automated AI agent pipelines or the full air-gapped desktop ZIP package? Upgrade to our 5 Live Apify Cloud MCPs or Offline Pro Desktop Kits in one click.</p>
+          <h2 data-en="10 Free Interactive Browser Privacy Tools (100% Local, Zero Cloud Upload)" data-zh="10 大免费交互式浏览器本地隐私工具中心（100% 纯本地运行 · 0 字节云端上传）">10 Free Interactive Browser Privacy Tools (100% Local, Zero Cloud Upload)</h2>
+          <p data-en="Zero backend, zero sign-up, zero CDN tracking, zero file uploads — every byte stays inside your browser RAM. Need automated AI agent pipelines or the full air-gapped desktop ZIP package (with Mac/Win 1-click launchers &amp; sample libraries)? Upgrade to our 5 Live Apify Cloud MCPs or 13 Offline Pro Desktop Kits in one click." data-zh="零后端、零注册、零第三方 CDN、零文件上传——所有数据解析、隐私擦除、图表计算与导图渲染均在本地浏览器内存中完成。如需 AI Agent 自动化流水线或完整拔网线买断桌面交付包（含 Mac/Win 双击启动脚本与示例文件库），一键直达 Apify 云端 MCP 或 Pro 离线桌面套件。">Zero backend, zero sign-up, zero CDN tracking, zero file uploads — every byte stays inside your browser RAM. Need automated AI agent pipelines or the full air-gapped desktop ZIP package (with Mac/Win 1-click launchers &amp; sample libraries)? Upgrade to our 5 Live Apify Cloud MCPs or 13 Offline Pro Desktop Kits in one click.</p>
         </div>
       </div>
       <div class="grid-2">
         <article class="card card-demo">
           <div>
-            <div class="card-top"><span class="tag">FREE LIVE DEMO · 0 UPLOAD</span><span class="price">100% Local · Single HTML</span></div>
+            <div class="card-top"><span class="tag">FREE LIVE TOOL #01 · 0 UPLOAD</span><span class="price">100% Local · Single HTML</span></div>
             <h3 data-en="ImgShield Studio — EXIF/GPS Privacy Scrubber, Watermark &amp; Compressor" data-zh="图盾工坊 ImgShield — 照片 EXIF/GPS 隐私擦除、证件水印与批量压图">ImgShield Studio — EXIF/GPS Privacy Scrubber, Watermark &amp; Compressor</h3>
             <p data-en="Losslessly scrub hidden GPS coordinates and camera EXIF metadata with 0-residual re-verification, stamp anti-leak diagonal ID watermarks, and batch-compress/crop PNG, JPEG &amp; WebP with built-in demo photos." data-zh="基于 piexifjs 无损剥离手机照片隐藏 GPS 定位与相机 EXIF 并二次复检 0 残留，支持入职/租房证件斜纹防盗水印与批量 WebP/JPEG/PNG 量化压图及比例裁剪，内置样片一键体验。">Losslessly scrub hidden GPS coordinates and camera EXIF metadata with 0-residual re-verification, stamp anti-leak diagonal ID watermarks, and batch-compress/crop PNG, JPEG &amp; WebP with built-in demo photos.</p>
             <ul class="tools">
@@ -244,15 +251,15 @@
             <div class="demo-funnel"><strong>Automate for AI Agents:</strong> Need headless cloud image compression, 1200×630 OG cards, QR &amp; barcodes via API? Connect <strong>ImageForge MCP</strong> ($0.004–$0.012/event).</div>
           </div>
           <div class="card-actions">
-            <a class="btn btn-green" href="./demos/img-shield/">Launch Free Demo →</a>
+            <a class="btn btn-green" href="./demos/img-shield/">Launch Free Tool →</a>
             <a class="btn btn-primary" href="https://apify.com/juicy_attic/imageforge-mcp" target="_blank" rel="noopener">ImageForge MCP ↗</a>
-            <a class="btn btn-gold" href="https://paypal.me/maxmaudie0308" target="_blank" rel="noopener">Offline Pro Kit (¥19.9 / $9)</a>
+            <a class="btn btn-gold" href="https://paypal.me/maxmaudie0308" target="_blank" rel="noopener">Pro ZIP (¥19.9 / $9)</a>
           </div>
         </article>
 
         <article class="card card-demo">
           <div>
-            <div class="card-top"><span class="tag">FREE LIVE DEMO · 30%–60% TOKEN SAVER</span><span class="price">o200k &amp; cl100k BPE</span></div>
+            <div class="card-top"><span class="tag">FREE LIVE TOOL #02 · 30%–60% TOKEN SAVER</span><span class="price">o200k &amp; cl100k BPE</span></div>
             <h3 data-en="TOON Saver &amp; Code Packer — Code-to-LLM Context &amp; Token Compressor" data-zh="喂码器 Pro — 项目代码/文档打包喂 AI 与 TOON 省 30%–60% Token 工坊">TOON Saver &amp; Code Packer — Code-to-LLM Context &amp; Token Compressor</h3>
             <p data-en="Drag entire local repos, Word (.docx) or HTML files into clean XML/Markdown LLM prompts with automatic API-key/secret redaction, exact offline BPE token counts, and lossless TOON encoding cutting JSON/CSV token costs by 30%–60%." data-zh="拖拽整个本地代码目录、Word(.docx)或网页自动过滤依赖并打包为结构化 XML/Markdown，企业级一键拦截 API Key/手机号/内网 IP，内置离线 BPE 精准计费与 TOON 双向无损压缩，立省 30%–60% Token 账单。">Drag entire local repos, Word (.docx) or HTML files into clean XML/Markdown LLM prompts with automatic API-key/secret redaction, exact offline BPE token counts, and lossless TOON encoding cutting JSON/CSV token costs by 30%–60%.</p>
             <ul class="tools">
@@ -263,15 +270,15 @@
             <div class="demo-funnel"><strong>Scale AI Workflows:</strong> Pair clean prompts with our <strong>5 Live Apify Cloud MCPs</strong> (25 deterministic tools for Office, Data, Image, SEO &amp; Finance) in Claude, Cursor &amp; Codex.</div>
           </div>
           <div class="card-actions">
-            <a class="btn btn-green" href="./demos/toon-saver/">Launch Free Demo →</a>
+            <a class="btn btn-green" href="./demos/toon-saver/">Launch Free Tool →</a>
             <a class="btn btn-primary" href="#mcp">5 Live Apify MCPs</a>
-            <a class="btn btn-gold" href="https://paypal.me/maxmaudie0308" target="_blank" rel="noopener">Offline Pro Kit (¥29.9 / $12)</a>
+            <a class="btn btn-gold" href="https://paypal.me/maxmaudie0308" target="_blank" rel="noopener">Pro ZIP (¥29.9 / $12)</a>
           </div>
         </article>
 
         <article class="card card-demo">
           <div>
-            <div class="card-top"><span class="tag">FREE LIVE DEMO · 18 TEMPLATES</span><span class="price">MindMap + Markmap + Mermaid</span></div>
+            <div class="card-top"><span class="tag">FREE LIVE TOOL #03 · 18 TEMPLATES</span><span class="price">MindMap + Markmap + Mermaid</span></div>
             <h3 data-en="MindDiagram Workbench — AI Outline to MindMap &amp; Mermaid Studio" data-zh="秒图工作台 MindDiagram — AI 大纲秒变思维导图与 Mermaid 流程图三合一">MindDiagram Workbench — AI Outline to MindMap &amp; Mermaid Studio</h3>
             <p data-en="3-in-1 visual diagramming studio: drag-and-drop MindMap (6 layouts, 6 themes), instant AI Markdown outline to interactive Markmap, and AI Mermaid flowcharts/sequence/architecture diagrams with 18 built-in templates and HD SVG/2x PNG export." data-zh="三合一离线可视化出图工坊：自由视觉思维导图（6 种布局 + 6 套主题）、AI Markdown 大纲秒变交互 Markmap、AI 文本秒画 Mermaid 流程图与系统架构图，内置 18 套场景模板与无损 SVG / 2x 高清 PNG 导出。">3-in-1 visual diagramming studio: drag-and-drop MindMap (6 layouts, 6 themes), instant AI Markdown outline to interactive Markmap, and AI Mermaid flowcharts/sequence/architecture diagrams with 18 built-in templates and HD SVG/2x PNG export.</p>
             <ul class="tools">
@@ -282,15 +289,15 @@
             <div class="demo-funnel"><strong>Auto-Deliver Client Reports:</strong> Need AI agents to emit Excel, Word, PDF &amp; SVG charts programmatically? Connect <strong>DocForge MCP</strong> ($0.008–$0.020/event).</div>
           </div>
           <div class="card-actions">
-            <a class="btn btn-green" href="./demos/mind-diagram/">Launch Free Demo →</a>
+            <a class="btn btn-green" href="./demos/mind-diagram/">Launch Free Tool →</a>
             <a class="btn btn-primary" href="https://apify.com/juicy_attic/docforge-mcp" target="_blank" rel="noopener">DocForge MCP ↗</a>
-            <a class="btn btn-gold" href="https://paypal.me/maxmaudie0308" target="_blank" rel="noopener">Offline Pro Kit (¥29.9 / $12)</a>
+            <a class="btn btn-gold" href="https://paypal.me/maxmaudie0308" target="_blank" rel="noopener">Pro ZIP (¥29.9 / $12)</a>
           </div>
         </article>
 
         <article class="card card-demo">
           <div>
-            <div class="card-top"><span class="tag">FREE LIVE DEMO · 6 PDF MODULES</span><span class="price">Zero Cloud Upload</span></div>
+            <div class="card-top"><span class="tag">FREE LIVE TOOL #04 · 6 PDF MODULES</span><span class="price">Zero Cloud Upload</span></div>
             <h3 data-en="PDF Privacy Studio — Local PDF Merge, Chinese Watermark &amp; Scrubber" data-zh="PDF 隐私工坊 Pro — 纯本地 PDF 合并拆分、中文防盗水印与元数据擦除">PDF Privacy Studio — Local PDF Merge, Chinese Watermark &amp; Scrubber</h3>
             <p data-en="Desktop-grade PDF toolkit running 100% in browser memory: visual thumbnail drag-reorder/merge/rotate, range split to ZIP, 1.5x–3x PDF-to-image/long-image, A4 invoice 2-up PDF builder, crisp Chinese diagonal watermark &amp; deep metadata scrub." data-zh="六大核心隐私模块一站搞定：可视化缩略图拖拽合并旋转、自定义页码拆分打包 ZIP、3 倍超清转图与拼接长图、发票多图 A4 双拼合成 PDF、矢量栅格防乱码中文斜纹水印与隐藏作者/软件元数据深度体检擦除。">Desktop-grade PDF toolkit running 100% in browser memory: visual thumbnail drag-reorder/merge/rotate, range split to ZIP, 1.5x–3x PDF-to-image/long-image, A4 invoice 2-up PDF builder, crisp Chinese diagonal watermark &amp; deep metadata scrub.</p>
             <ul class="tools">
@@ -301,9 +308,123 @@
             <div class="demo-funnel"><strong>Automate PDF &amp; RAG Pipelines:</strong> Generate themed PDFs with <strong>DocForge MCP</strong> or extract page-by-page PDF text to Markdown via <strong>DataForge MCP</strong>.</div>
           </div>
           <div class="card-actions">
-            <a class="btn btn-green" href="./demos/pdf-privacy/">Launch Free Demo →</a>
+            <a class="btn btn-green" href="./demos/pdf-privacy/">Launch Free Tool →</a>
             <a class="btn btn-primary" href="https://apify.com/juicy_attic/docforge-mcp" target="_blank" rel="noopener">DocForge MCP ↗</a>
             <a class="btn" href="https://apify.com/juicy_attic/dataforge-mcp" target="_blank" rel="noopener">DataForge MCP ↗</a>
+          </div>
+        </article>
+
+        <article class="card card-demo">
+          <div>
+            <div class="card-top"><span class="tag tag-blue">NEW · FREE LIVE TOOL #05 · BI &amp; PIVOT</span><span class="price">CSV / Excel · Apache ECharts</span></div>
+            <h3 data-en="SmartBI Dashboard Studio — Local CSV/Excel BI &amp; Interactive Pivot" data-zh="智数看板 SmartBI — 纯本地 CSV/Excel 商业 BI 大屏与联动透视分析工坊">SmartBI Dashboard Studio — Local CSV/Excel BI &amp; Interactive Pivot</h3>
+            <p data-en="Drop any GBK/UTF-8 CSV or multi-sheet .xlsx workbook into a full executive BI dashboard: 5 auto-computed KPI cards, 4 linked cross-filtering Apache ECharts views across 6 visual themes, pivot tables, and 1-click HD report export." data-zh="拖入任意 GBK/UTF-8 中文 CSV 或多 Sheet Excel 表格即刻生成高管商业 BI 大屏：自动计算 5 大核心 KPI、4 张 Apache ECharts 点击联动筛选图表、6 套视觉皮肤、交互透视汇总表与一键高清汇报导出。">Drop any GBK/UTF-8 CSV or multi-sheet .xlsx workbook into a full executive BI dashboard: 5 auto-computed KPI cards, 4 linked cross-filtering Apache ECharts views across 6 visual themes, pivot tables, and 1-click HD report export.</p>
+            <ul class="tools">
+              <li><code>Auto GBK + XLSX</code> — Instant PapaParse &amp; ExcelJS ingestion with zero garbled Chinese</li>
+              <li><code>Linked Cross-Filter</code> — Click any chart slice/bar to dynamically cross-filter all KPIs</li>
+              <li><code>6 Executive Themes</code> — Export HD PNG dashboards &amp; clean UTF-8 BOM pivot tables</li>
+            </ul>
+            <div class="demo-funnel"><strong>Automate Data-to-Office:</strong> Parse spreadsheets with <strong>DataForge MCP</strong> and emit multi-sheet formula Excel &amp; PDF reports via <strong>DocForge MCP</strong>.</div>
+          </div>
+          <div class="card-actions">
+            <a class="btn btn-green" href="./demos/bi-dashboard/">Launch Free Tool →</a>
+            <a class="btn btn-primary" href="https://apify.com/juicy_attic/dataforge-mcp" target="_blank" rel="noopener">DataForge MCP ↗</a>
+            <a class="btn" href="https://apify.com/juicy_attic/docforge-mcp" target="_blank" rel="noopener">DocForge MCP ↗</a>
+          </div>
+        </article>
+
+        <article class="card card-demo">
+          <div>
+            <div class="card-top"><span class="tag tag-blue">NEW · FREE LIVE TOOL #06 · EDITABLE PPTX</span><span class="price">8 Themes · KaTeX + Code</span></div>
+            <h3 data-en="MD Slide Studio — Markdown to Editable PowerPoint (.pptx) Workbench" data-zh="笔映幻灯 MD Slide — Markdown 秒变原生可编辑 PPTX 与交互演说稿工坊">MD Slide Studio — Markdown to Editable PowerPoint (.pptx) Workbench</h3>
+            <p data-en="Split-pane Markdown presentation workbench with 8 curated Chinese visual themes, bundled offline KaTeX math &amp; 26-language syntax highlighting, fullscreen presenter mode with speaker notes, and true editable native .pptx export." data-zh="左右分屏 Markdown 实时制片工坊：内置 8 套精调中文商务与学术主题、离线 KaTeX 数学公式与 26 种代码高亮、全屏提词演讲模式，一键导出 WPS/PowerPoint 可二次编辑的原生 .pptx 与单文件离线 HTML 演示稿。">Split-pane Markdown presentation workbench with 8 curated Chinese visual themes, bundled offline KaTeX math &amp; 26-language syntax highlighting, fullscreen presenter mode with speaker notes, and true editable native .pptx export.</p>
+            <ul class="tools">
+              <li><code>Native .pptx Export</code> — PptxGenJS generates truly editable PowerPoint/WPS slides</li>
+              <li><code>Offline KaTeX &amp; Code</code> — Crisp math formulas &amp; highlighted code blocks with 0 CDN</li>
+              <li><code>Presenter Mode</code> — Fullscreen slide deck with timer, notes &amp; standalone HTML export</li>
+            </ul>
+            <div class="demo-funnel"><strong>Automate Office Deliverables:</strong> Let AI agents generate Excel, DOCX, PDF &amp; charts on demand via <strong>DocForge MCP</strong> ($0.008–$0.020/event).</div>
+          </div>
+          <div class="card-actions">
+            <a class="btn btn-green" href="./demos/md-slides/">Launch Free Tool →</a>
+            <a class="btn btn-primary" href="https://apify.com/juicy_attic/docforge-mcp" target="_blank" rel="noopener">DocForge MCP ↗</a>
+            <a class="btn btn-gold" href="https://paypal.me/maxmaudie0308" target="_blank" rel="noopener">Pro ZIP (¥39.9 / $15)</a>
+          </div>
+        </article>
+
+        <article class="card card-demo">
+          <div>
+            <div class="card-top"><span class="tag tag-blue">NEW · FREE LIVE TOOL #07 · BILINGUAL SRT/ASS</span><span class="price">Single HTML · Zero Upload</span></div>
+            <h3 data-en="SubtitleKnife Studio — Bilingual SRT/ASS/VTT Sync &amp; Timeline Workbench" data-zh="字幕快刀 SubtitleKnife — 双语 SRT/ASS/VTT 批量校对、时间轴对齐与洗稿工作台">SubtitleKnife Studio — Bilingual SRT/ASS/VTT Sync &amp; Timeline Workbench</h3>
+            <p data-en="Ultra-fast local subtitle post-production workbench: millisecond timeline shift &amp; FPS stretch, dual-track bilingual SRT/VTT merge &amp; swap, CPS reading-speed audit, overlap repair, styled 1080p ASS export, and clean article washing." data-zh="专为视频创作者与译制团队打造的纯本地字幕工坊：支持毫秒级整体偏移与帧率拉伸、双语时间轴智能合并与上下轨互换、超速 CPS 体检与重叠修复、1080p 特效双语 ASS 导出以及口播洗稿与 AI 编号翻译切块。">Ultra-fast local subtitle post-production workbench: millisecond timeline shift &amp; FPS stretch, dual-track bilingual SRT/VTT merge &amp; swap, CPS reading-speed audit, overlap repair, styled 1080p ASS export, and clean article washing.</p>
+            <ul class="tools">
+              <li><code>Timeline Shift &amp; FPS</code> — Millisecond offset, frame-rate stretch &amp; overlap auto-fix</li>
+              <li><code>Bilingual Merge &amp; ASS</code> — Dual-track SRT/VTT align, track swap &amp; styled 1080p ASS</li>
+              <li><code>AI Translation Prep</code> — Indexed batch slices, jsdiff QA &amp; clean spoken script wash</li>
+            </ul>
+            <div class="demo-funnel"><strong>Scale Creator Pipelines:</strong> Connect all <strong>5 Live Apify Cloud MCPs</strong> (25 tools for docs, OG cards, data ETL, SEO &amp; quant) in Claude, Cursor &amp; n8n.</div>
+          </div>
+          <div class="card-actions">
+            <a class="btn btn-green" href="./demos/subtitle-knife/">Launch Free Tool →</a>
+            <a class="btn btn-primary" href="#mcp">5 Live Apify MCPs</a>
+            <a class="btn btn-gold" href="https://paypal.me/maxmaudie0308" target="_blank" rel="noopener">Pro ZIP (¥24.9 / $10)</a>
+          </div>
+        </article>
+
+        <article class="card card-demo">
+          <div>
+            <div class="card-top"><span class="tag tag-blue">NEW · FREE LIVE TOOL #08 · 23 PRIVACY TOOLS</span><span class="price">5 Suites · Ctrl/Cmd+K</span></div>
+            <h3 data-en="Privacy Dev Vault — Local Codec, JSON Graph, Contract Diff &amp; QR Suite" data-zh="密盒百宝箱 Privacy Vault — 23 合 1 离线隐私编解码、JSON 图谱、合同比对与二维码工坊">Privacy Dev Vault — Local Codec, JSON Graph, Contract Diff &amp; QR Suite</h3>
+            <p data-en="23-in-1 air-gapped developer &amp; operations privacy vault: interactive ECharts JSON Tree Graph &amp; YAML/CSV/TS converters, side-by-side Chinese contract red-green diff, stackable encode/decode recipes, JWT/Hash/secret redactor, batch QR ZIP &amp; offline QR decoder." data-zh="23 款高频开发/法务/财务隐私工具一站离线集成：ECharts 交互式 JSON 树图谱、合同/代码并排红绿差异比对与签审报告、可编排链式编解码流水线、JWT/哈希/脱敏/人民币大写/身份证校验、批量标签二维码打包与离线扫码识别。">23-in-1 air-gapped developer &amp; operations privacy vault: interactive ECharts JSON Tree Graph &amp; YAML/CSV/TS converters, side-by-side Chinese contract red-green diff, stackable encode/decode recipes, JWT/Hash/secret redactor, batch QR ZIP &amp; offline QR decoder.</p>
+            <ul class="tools">
+              <li><code>JSON Graph &amp; Diff</code> — ECharts tree viewer + side-by-side red/green contract diff</li>
+              <li><code>Codec &amp; Redactor</code> — Stackable Base64/URL/JWT/SHA-256 pipeline &amp; 8-rule secret scrub</li>
+              <li><code>Batch QR + Cron</code> — Labeled QR PNG ZIP factory, offline jsQR decode &amp; Cron explainer</li>
+            </ul>
+            <div class="demo-funnel"><strong>Automate Audits &amp; ETL:</strong> Run TLS/OWASP/DNS/GEO site audits with <strong>SEOForge MCP</strong> or structured PDF/RSS/Sitemap ETL via <strong>DataForge MCP</strong>.</div>
+          </div>
+          <div class="card-actions">
+            <a class="btn btn-green" href="./demos/privacy-vault/">Launch Free Tool →</a>
+            <a class="btn btn-primary" href="https://apify.com/juicy_attic/seoforge-mcp" target="_blank" rel="noopener">SEOForge MCP ↗</a>
+            <a class="btn" href="https://apify.com/juicy_attic/dataforge-mcp" target="_blank" rel="noopener">DataForge MCP ↗</a>
+          </div>
+        </article>
+
+        <article class="card card-demo">
+          <div>
+            <div class="card-top"><span class="tag tag-blue">NEW · FREE LIVE TOOL #09 · FSRS v6 ENGINE</span><span class="price">55 Built-in Cards · KaTeX</span></div>
+            <h3 data-en="FSRS Memory Studio — Local FSRS v6 Spaced-Repetition Flashcard Workbench" data-zh="忆轨 FSRS — 科学抗遗忘 FSRS v6 刷卡、数学公式挖空与 365 天热力图离线工坊">FSRS Memory Studio — Local FSRS v6 Spaced-Repetition Flashcard Workbench</h3>
+            <p data-en="Authentic FSRS v6 spaced-repetition memory studio preloaded with 55 cards across 5 decks: native {{c1::cloze}} cards, offline KaTeX math fonts, forgetting-curve &amp; 365-day heatmap charts, 25/5 Pomodoro timer, and CSV/TSV/Markdown/JSON import-export." data-zh="内置真实 FSRS v6 科学抗遗忘调度引擎，预装 5 大精选牌组 55 张实卡即开即背：支持双花括号挖空填空、20 套本地 KaTeX 数学公式字体、365 天活跃热力图与遗忘预测曲线、25/5 番茄专注计时器以及 CSV/TSV/MD 批量导入与快照备份。">Authentic FSRS v6 spaced-repetition memory studio preloaded with 55 cards across 5 decks: native {{c1::cloze}} cards, offline KaTeX math fonts, forgetting-curve &amp; 365-day heatmap charts, 25/5 Pomodoro timer, and CSV/TSV/Markdown/JSON import-export.</p>
+            <ul class="tools">
+              <li><code>Authentic FSRS v6</code> — Dynamic Stability/Difficulty/Retrievability scheduling &amp; 1-4 hotkeys</li>
+              <li><code>Cloze + KaTeX + Code</code> — Offline math fonts, syntax highlighting &amp; 5 preloaded decks</li>
+              <li><code>Analytics + Pomodoro</code> — 365-day heatmap, forgetting curves &amp; TSV/JSON backup</li>
+            </ul>
+            <div class="demo-funnel"><strong>Automate Study &amp; Knowledge Ops:</strong> Connect all <strong>5 Live Apify Cloud MCPs</strong> (25 tools) to turn research PDFs, feeds &amp; spreadsheets into structured deliverables.</div>
+          </div>
+          <div class="card-actions">
+            <a class="btn btn-green" href="./demos/fsrs-study/">Launch Free Tool →</a>
+            <a class="btn btn-primary" href="#mcp">5 Live Apify MCPs</a>
+            <a class="btn btn-gold" href="https://paypal.me/maxmaudie0308" target="_blank" rel="noopener">Pro ZIP (¥29.9 / $12)</a>
+          </div>
+        </article>
+
+        <article class="card card-demo">
+          <div>
+            <div class="card-top"><span class="tag tag-blue">NEW · FREE LIVE TOOL #10 · 10 SKINS · 0 WATERMARK</span><span class="price">3:4 / 1:1 / 9:16 / Long PNG</span></div>
+            <h3 data-en="CardPoster Studio — Markdown to Social Carousel Cards &amp; Code Posters" data-zh="图印卡片 CardPoster — Markdown 秒变高颜值图文滑动卡片、知识长图与代码海报工坊">CardPoster Studio — Markdown to Social Carousel Cards &amp; Code Posters</h3>
+            <p data-en="Paste AI-written Markdown and paginate with --- into multi-slide knowledge carousels across 10 curated Chinese visual skins, 4 aspect ratios (3:4, 1:1, 9:16, long image), offline KaTeX math, 26-language code highlights, and 2x/3x watermark-free PNG/ZIP export." data-zh="粘贴大模型干货文稿，用 --- 一键分页切出整套高颜值知识卡片：10 套原创中文视觉皮肤秒换、四大画幅（3:4/1:1/9:16/长图）自由切换、内置离线 KaTeX 公式与 26 种代码高亮窗口、6 套爆款模板，支持 2x/3x 无水印单张、整套 ZIP 与长图导出。">Paste AI-written Markdown and paginate with --- into multi-slide knowledge carousels across 10 curated Chinese visual skins, 4 aspect ratios (3:4, 1:1, 9:16, long image), offline KaTeX math, 26-language code highlights, and 2x/3x watermark-free PNG/ZIP export.</p>
+            <ul class="tools">
+              <li><code>10 Skins &amp; 4 Ratios</code> — Switch Cream Note, Dark Code, Ink Paper, Glass &amp; 3:4/1:1/9:16/Long</li>
+              <li><code>KaTeX &amp; Code Cards</code> — Bundled math fonts, Highlight.js, callout quotes &amp; checklists</li>
+              <li><code>Batch HD PNG ZIP</code> — 1-click 2x/3x watermark-free single PNG, multi-card ZIP &amp; long PNG</li>
+            </ul>
+            <div class="demo-funnel"><strong>Automate Visual Assets via API:</strong> Generate 1200×630 OG cards, Sharp WebP/AVIF conversions, QR &amp; barcodes via <strong>ImageForge MCP</strong> ($0.004–$0.012/event).</div>
+          </div>
+          <div class="card-actions">
+            <a class="btn btn-green" href="./demos/card-poster/">Launch Free Tool →</a>
+            <a class="btn btn-primary" href="https://apify.com/juicy_attic/imageforge-mcp" target="_blank" rel="noopener">ImageForge MCP ↗</a>
+            <a class="btn btn-gold" href="https://paypal.me/maxmaudie0308" target="_blank" rel="noopener">Pro ZIP (¥19.9 / $9)</a>
           </div>
         </article>
       </div>
@@ -482,19 +603,77 @@
     <section id="desktop-kits">
       <div class="sec-head">
         <div>
-          <h2 data-en="6 Verified Zero-Install Offline Desktop Kits (Batch 1 &amp; Batch 2)" data-zh="6 款全检零安装离线桌面买断套件（Batch 1 &amp; Batch 2 · 拔网线可用）">6 Verified Zero-Install Offline Desktop Kits (Batch 1 &amp; Batch 2)</h2>
-          <p data-en="Air-gapped, permissive-licensed (MIT / Apache-2.0 / BSD) desktop ZIP suites verified with 0 external requests, 0 console errors, 1-click Mac (.command) &amp; Windows (.bat) launchers, real sample files, Chinese manual, and verbatim THIRD_PARTY_LICENSES.txt. One-time buyout — zero subscription fees." data-zh="全部通过断网零外联、无控制台报错、全链路实机测试与开源协议合规核验（仅采用 MIT / Apache-2.0 / BSD 宽松许可）；每个交付包均附带 Mac/Windows 双击一键启动脚本、实战示例文件、中文使用说明与完整开源许可声明，一次买断永久本机使用。">Air-gapped, permissive-licensed (MIT / Apache-2.0 / BSD) desktop ZIP suites verified with 0 external requests, 0 console errors, 1-click Mac (.command) &amp; Windows (.bat) launchers, real sample files, Chinese manual, and verbatim THIRD_PARTY_LICENSES.txt. One-time buyout — zero subscription fees.</p>
+          <h2 data-en="13 Verified Zero-Install Offline Desktop Kits (Batches 1–4 + Bonus #14)" data-zh="13 款全检零安装离线桌面买断套件（Batches 1–4 + Bonus #14 · 拔网线可用）">13 Verified Zero-Install Offline Desktop Kits (Batches 1–4 + Bonus #14)</h2>
+          <p data-en="Every kit below passed 6/6 independent verification: strictly permissive open-source upstream libraries ONLY (MIT / Apache-2.0 / BSD / ISC / 0BSD / Zlib — zero GPL/AGPL/LGPL/MPL elected) with verbatim THIRD_PARTY_LICENSES.txt, 0 external network requests offline, 0 JS console errors, 1-click Mac (.command) &amp; Windows (.bat) launchers, real Chinese sample libraries, and illustrated manuals. One-time buyout (¥19.9–¥49.9) — zero monthly subscriptions." data-zh="全部 13 款桌面套件均通过 6/6 独立验收：底层严格选用 MIT / Apache-2.0 / BSD / ISC / 0BSD / Zlib 商业友好宽松开源许可（0 GPL/AGPL/LGPL/MPL）并逐字附带 THIRD_PARTY_LICENSES.txt；断网零外联、零报错、全链路实机 E2E 通过；均含 Mac/Win 双击一键启动脚本、实战示例库与中文使用说明书，一次买断 ¥19.9–¥49.9 永久本机使用。">Every kit below passed 6/6 independent verification: strictly permissive open-source upstream libraries ONLY (MIT / Apache-2.0 / BSD / ISC / 0BSD / Zlib — zero GPL/AGPL/LGPL/MPL elected) with verbatim THIRD_PARTY_LICENSES.txt, 0 external network requests offline, 0 JS console errors, 1-click Mac (.command) &amp; Windows (.bat) launchers, real Chinese sample libraries, and illustrated manuals. One-time buyout (¥19.9–¥49.9) — zero monthly subscriptions.</p>
         </div>
       </div>
+
+      <div class="sub-label" data-en="Batch 4 Flagships &amp; Bonus #14 — Highest-Demand Enterprise &amp; Creator Suites (4)" data-zh="Batch 4 旗舰爆款与 Bonus #14 — 证书套打、AI 拆书、断网中文 OCR 与图文卡片（4 款）">Batch 4 Flagships &amp; Bonus #14 — Highest-Demand Enterprise &amp; Creator Suites (4)</div>
+      <div class="grid-2">
+        <article class="card card-kit-hot">
+          <div>
+            <div class="card-top"><span class="tag tag-gold">BATCH 4 · #10 FLAGSHIP B2B</span><span class="price">¥49.9 / $19</span></div>
+            <h3>印模工坊·批量证书/工牌/合同/价签套打器 v1.0</h3>
+            <p>Visual drag-and-drop mail-merge &amp; 300 DPI batch PDF generator: upload any custom PNG/JPG background or use 6 built-in commercial templates (certificates, staff badges with dynamic QR, VIP invites, shelf price tags, quotes, fee notices). Auto-decodes GBK/UTF-8 CSV or Excel paste, and exports merged multi-page PDF or per-person named PDF ZIP.</p>
+            <div class="lic-note">Upstream SPDX: MIT, 0BSD, Zlib (pdf-lib, papaparse, qrcode, fflate) · ZIP 279 KB · Desktop Buyout</div>
+          </div>
+          <div class="card-actions">
+            <a class="btn btn-gold" href="https://paypal.me/maxmaudie0308" target="_blank" rel="noopener">Buy Full ZIP (¥49.9 / $19)</a>
+            <a class="btn" href="mailto:gaojunfeng0308@gmail.com?subject=Batch%20Cert%20Studio%20Offline%20Kit">Request Delivery</a>
+          </div>
+        </article>
+
+        <article class="card card-kit-hot">
+          <div>
+            <div class="card-top"><span class="tag tag-gold">BATCH 4 · #11 AI READING</span><span class="price">¥29.9 / $12</span></div>
+            <h3>阅双·离线 EPUB/Word 精读与 AI 拆书工作台 v1.0</h3>
+            <p>Air-gapped EPUB2/EPUB3, Word (<code>.docx</code>), TXT &amp; bilingual Markdown reader: 4 eye-care themes, bilingual side-by-side layout, 4-color semantic highlights &amp; margin notes, per-chapter token bar chart, 1-click chapter-by-chapter Markdown ZIP pack with 4 deep-reading AI prompts, plus dual-link notes &amp; flashcard TSV export.</p>
+            <div class="lic-note">Upstream SPDX: MIT, Apache-2.0 (elected), BSD-2-Clause, ISC, Zlib (fflate, mammoth, turndown, dompurify) · ZIP 206 KB · Desktop Buyout</div>
+          </div>
+          <div class="card-actions">
+            <a class="btn btn-gold" href="https://paypal.me/maxmaudie0308" target="_blank" rel="noopener">Buy Full ZIP (¥29.9 / $12)</a>
+            <a class="btn" href="mailto:gaojunfeng0308@gmail.com?subject=EPUB%20AI%20Reader%20Offline%20Kit">Request Delivery</a>
+          </div>
+        </article>
+
+        <article class="card card-kit-hot">
+          <div>
+            <div class="card-top"><span class="tag tag-gold">BATCH 4 · #12 AIR-GAPPED OCR</span><span class="price">¥39.9 / $15</span></div>
+            <h3>识字镜·断网离线中文 OCR 与扫描 PDF 提字工坊 v1.0</h3>
+            <p>True air-gapped Chinese + English OCR running WebAssembly Tesseract LSTM + local <code>chi_sim</code> &amp; <code>eng</code> models inside Web Workers (zero cloud calls): Ctrl/Cmd+V clipboard screenshot OCR, CropperJS regional table/block crop, multi-page image-only scanned PDF page-by-page extraction via local PDF.js, and batch ZIP export.</p>
+            <div class="lic-note">Upstream SPDX: Apache-2.0, MIT, BSD-3-Clause (tesseract.js, tessdata_fast, pdfjs-dist, cropperjs, fflate) · ZIP 9.12 MB · Desktop Buyout</div>
+          </div>
+          <div class="card-actions">
+            <a class="btn btn-gold" href="https://paypal.me/maxmaudie0308" target="_blank" rel="noopener">Buy Full ZIP (¥39.9 / $15)</a>
+            <a class="btn" href="mailto:gaojunfeng0308@gmail.com?subject=Offline%20OCR%20Studio%20Kit">Request Delivery</a>
+          </div>
+        </article>
+
+        <article class="card card-kit-hot">
+          <div>
+            <div class="card-top"><span class="tag">BONUS · #14 CREATOR CARDS</span><span class="price">¥19.9 / $9</span></div>
+            <h3>图印卡片·Markdown 秒变高颜值图文卡片工坊 v1.0</h3>
+            <p>Instant offline Markdown to multi-slide social knowledge carousels, code posters &amp; stitched long images: 10 curated Chinese visual skins, 4 aspect ratios (3:4 / 1:1 / 9:16 / long), bundled KaTeX math fonts &amp; 26-language Highlight.js, 6 creator templates, and 2x/3x watermark-free batch PNG ZIP export.</p>
+            <div class="lic-note">Upstream SPDX: MIT, BSD-3-Clause, BSD-2-Clause (markdown-it, html-to-image, highlight.js, katex, fflate) · ZIP 746 KB</div>
+          </div>
+          <div class="card-actions">
+            <a class="btn btn-green" href="./demos/card-poster/">Free Live Tool</a>
+            <a class="btn btn-gold" href="https://paypal.me/maxmaudie0308" target="_blank" rel="noopener">Buy Full ZIP</a>
+          </div>
+        </article>
+      </div>
+
+      <div class="sub-label" data-en="Batches 1–3 — 9 Verified Air-Gapped Desktop Suites (All 9 Include Free Live Browser Demos Above)" data-zh="Batches 1–3 — 9 款全检离线桌面工作台（全部提供上方免费浏览器实时体验）">Batches 1–3 — 9 Verified Air-Gapped Desktop Suites (All 9 Include Free Live Browser Demos Above)</div>
       <div class="grid-3">
         <article class="card card-kit">
           <div>
             <div class="card-top"><span class="tag">BATCH 1 · #01 VERIFIED</span><span class="price">¥29.9 / $12</span></div>
             <h3>全能本地 PDF 隐私工坊 Pro v1.0</h3>
-            <p>6-in-1 air-gapped PDF desktop suite (<code>pdf-lib</code> + local <code>PDF.js</code> + CJK CMaps): merge/reorder/rotate, range split to ZIP, 3x HD PDF-to-image/long-image, A4 invoice 2-up builder, anti-garble Chinese watermark &amp; deep metadata scrub. Includes 3 sample files &amp; Mac/Win launchers.</p>
+            <p>6-in-1 air-gapped PDF desktop suite: visual thumbnail merge/reorder/rotate, range split to ZIP, 3x HD PDF-to-image/long-image, A4 invoice 2-up builder, anti-garble Chinese watermark &amp; deep metadata scrub. Includes 3 sample files &amp; Mac/Win launchers.</p>
+            <div class="lic-note">SPDX: MIT, Apache-2.0, BSD-3-Clause · ZIP 2.72 MB</div>
           </div>
           <div class="card-actions">
-            <a class="btn btn-green" href="./demos/pdf-privacy/">Free Live Demo</a>
+            <a class="btn btn-green" href="./demos/pdf-privacy/">Free Live Tool</a>
             <a class="btn btn-gold" href="https://paypal.me/maxmaudie0308" target="_blank" rel="noopener">Buy Full ZIP</a>
           </div>
         </article>
@@ -502,11 +681,12 @@
         <article class="card card-kit">
           <div>
             <div class="card-top"><span class="tag">BATCH 1 · #02 VERIFIED</span><span class="price">¥29.9 / $12</span></div>
-            <h3>秒图·思维导图与流程图离线工作台 v1.0</h3>
+            <h3>秒图·中文思维导图与流程图离线工作台 v1.0</h3>
             <p>3-in-1 offline visual diagramming workbench: free visual MindMap (6 layouts, 6 themes), AI Markdown outline to interactive Markmap, and AI Mermaid flowcharts/architecture diagrams with 18 templates, sample source files, and SVG / 2x PNG / workspace ZIP export.</p>
+            <div class="lic-note">SPDX: MIT, ISC, BSD-2/3-Clause · ZIP 1.27 MB</div>
           </div>
           <div class="card-actions">
-            <a class="btn btn-green" href="./demos/mind-diagram/">Free Live Demo</a>
+            <a class="btn btn-green" href="./demos/mind-diagram/">Free Live Tool</a>
             <a class="btn btn-gold" href="https://paypal.me/maxmaudie0308" target="_blank" rel="noopener">Buy Full ZIP</a>
           </div>
         </article>
@@ -516,9 +696,10 @@
             <div class="card-top"><span class="tag">BATCH 1 · #03 VERIFIED</span><span class="price">¥19.9 / $9</span></div>
             <h3>图盾·批量压图、证件水印与隐私擦除工坊 v1.0</h3>
             <p>Single-file offline photo privacy shield: lossless EXIF/GPS coordinate inspection &amp; 0-residual scrubbing (<code>piexifjs</code>), anti-leak Chinese ID diagonal watermark studio, and batch UPNG/CompressorJS/CropperJS target-KB compression with GPS/PNG test samples.</p>
+            <div class="lic-note">SPDX: MIT, Zlib · ZIP 1.11 MB</div>
           </div>
           <div class="card-actions">
-            <a class="btn btn-green" href="./demos/img-shield/">Free Live Demo</a>
+            <a class="btn btn-green" href="./demos/img-shield/">Free Live Tool</a>
             <a class="btn btn-gold" href="https://paypal.me/maxmaudie0308" target="_blank" rel="noopener">Buy Full ZIP</a>
           </div>
         </article>
@@ -527,11 +708,12 @@
           <div>
             <div class="card-top"><span class="tag tag-blue">BATCH 2 · #04 VERIFIED</span><span class="price">¥39.9 / $15</span></div>
             <h3>智数看板·离线 CSV/Excel 商业 BI 工作台 v1.0</h3>
-            <p>100% air-gapped business intelligence &amp; interactive pivot workstation: auto-detects GBK/GB18030/UTF-8 CSV and multi-sheet <code>.xlsx</code> workbooks, renders 5 executive KPI cards + 4 linked interactive cross-filtering charts across 6 themes with 1-click HD report export.</p>
+            <p>100% air-gapped business intelligence &amp; interactive pivot workstation: auto-detects GBK/GB18030/UTF-8 CSV and multi-sheet <code>.xlsx</code> workbooks, renders 5 executive KPI cards + 4 linked interactive cross-filtering ECharts across 6 themes with 1-click HD report export.</p>
+            <div class="lic-note">SPDX: Apache-2.0, MIT, BSD-3-Clause, ISC, 0BSD, Zlib · ZIP 733 KB</div>
           </div>
           <div class="card-actions">
-            <a class="btn btn-gold" href="https://paypal.me/maxmaudie0308" target="_blank" rel="noopener">Buy Full ZIP (¥39.9 / $15)</a>
-            <a class="btn" href="mailto:gaojunfeng0308@gmail.com?subject=BI%20Dashboard%20Studio%20Offline%20Kit">Request Delivery</a>
+            <a class="btn btn-green" href="./demos/bi-dashboard/">Free Live Tool</a>
+            <a class="btn btn-gold" href="https://paypal.me/maxmaudie0308" target="_blank" rel="noopener">Buy Full ZIP</a>
           </div>
         </article>
 
@@ -540,9 +722,10 @@
             <div class="card-top"><span class="tag tag-blue">BATCH 2 · #05 VERIFIED</span><span class="price">¥29.9 / $12</span></div>
             <h3>喂码器 Pro·代码打包与 TOON 省钱工坊 v1.0</h3>
             <p>Offline developer &amp; AI context packer: drag entire code folders, Word <code>.docx</code>, and HTML into LLM XML/Markdown with live <code>o200k</code>/<code>cl100k</code> BPE token counts, instant secret redaction, and lossless TOON tabular compression saving 30%–60% on API bills.</p>
+            <div class="lic-note">SPDX: MIT, BSD-2-Clause, ISC, Zlib · ZIP 1.62 MB</div>
           </div>
           <div class="card-actions">
-            <a class="btn btn-green" href="./demos/toon-saver/">Free Live Demo</a>
+            <a class="btn btn-green" href="./demos/toon-saver/">Free Live Tool</a>
             <a class="btn btn-gold" href="https://paypal.me/maxmaudie0308" target="_blank" rel="noopener">Buy Full ZIP</a>
           </div>
         </article>
@@ -552,10 +735,50 @@
             <div class="card-top"><span class="tag tag-blue">BATCH 2 · #06 VERIFIED</span><span class="price">¥39.9 / $15</span></div>
             <h3>笔映幻灯·Markdown 秒变可编辑 PPTX 工坊 v1.0</h3>
             <p>Air-gapped split-pane Markdown slide studio: 8 curated Chinese visual themes, bundled offline KaTeX math &amp; 26-language syntax highlighting, fullscreen presenter mode with speaker notes, and real editable native <code>.pptx</code> + standalone offline HTML deck export.</p>
+            <div class="lic-note">SPDX: MIT, BSD-2/3-Clause, ISC, Zlib · ZIP 906 KB</div>
           </div>
           <div class="card-actions">
-            <a class="btn btn-gold" href="https://paypal.me/maxmaudie0308" target="_blank" rel="noopener">Buy Full ZIP (¥39.9 / $15)</a>
-            <a class="btn" href="mailto:gaojunfeng0308@gmail.com?subject=MD%20Slide%20Studio%20Offline%20Kit">Request Delivery</a>
+            <a class="btn btn-green" href="./demos/md-slides/">Free Live Tool</a>
+            <a class="btn btn-gold" href="https://paypal.me/maxmaudie0308" target="_blank" rel="noopener">Buy Full ZIP</a>
+          </div>
+        </article>
+
+        <article class="card card-kit">
+          <div>
+            <div class="card-top"><span class="tag tag-rose">BATCH 3 · #07 VERIFIED</span><span class="price">¥24.9 / $10</span></div>
+            <h3>字幕快刀·双语 SRT/ASS 批量校对工作台 v1.0</h3>
+            <p>Single-file offline subtitle studio + Python CLI: millisecond timeline shift &amp; FPS stretch, dual-track bilingual merge/swap, CPS speed check &amp; overlap auto-fix, styled 1080p ASS export, indexed AI translation slices, and clean spoken script washing.</p>
+            <div class="lic-note">SPDX: BSD-3-Clause, MIT (diff, fflate) · ZIP 65.5 KB</div>
+          </div>
+          <div class="card-actions">
+            <a class="btn btn-green" href="./demos/subtitle-knife/">Free Live Tool</a>
+            <a class="btn btn-gold" href="https://paypal.me/maxmaudie0308" target="_blank" rel="noopener">Buy Full ZIP</a>
+          </div>
+        </article>
+
+        <article class="card card-kit">
+          <div>
+            <div class="card-top"><span class="tag tag-rose">BATCH 3 · #08 VERIFIED</span><span class="price">¥29.9 / $12</span></div>
+            <h3>密盒百宝箱·离线隐私编解码与合同比对工坊 v1.0</h3>
+            <p>23-tool offline security/dev/legal suite with Ctrl/Cmd+K command palette: ECharts JSON Tree Graph, side-by-side contract red-green diff + sign-off HTML report, stackable codec pipelines, JWT/hash/secret redactor, RMB uppercase, batch QR ZIP &amp; offline QR scan.</p>
+            <div class="lic-note">SPDX: Apache-2.0 (elected), MIT, BSD-3-Clause, 0BSD · ZIP 348 KB</div>
+          </div>
+          <div class="card-actions">
+            <a class="btn btn-green" href="./demos/privacy-vault/">Free Live Tool</a>
+            <a class="btn btn-gold" href="https://paypal.me/maxmaudie0308" target="_blank" rel="noopener">Buy Full ZIP</a>
+          </div>
+        </article>
+
+        <article class="card card-kit">
+          <div>
+            <div class="card-top"><span class="tag tag-rose">BATCH 3 · #09 VERIFIED</span><span class="price">¥29.9 / $12</span></div>
+            <h3>忆轨 FSRS·科学抗遗忘刷卡学习工坊 v1.0</h3>
+            <p>Authentic FSRS v6 spaced-repetition memory studio: 55 preloaded cards across 5 exam/language/coding decks, native cloze + 20 bundled KaTeX math fonts, 365-day heatmap &amp; forgetting curve charts, 25/5 Pomodoro timer, and CSV/TSV/MD/JSON sync.</p>
+            <div class="lic-note">SPDX: MIT, BSD-3-Clause, BSD-2-Clause (ts-fsrs, katex, markdown-it) · ZIP 504 KB</div>
+          </div>
+          <div class="card-actions">
+            <a class="btn btn-green" href="./demos/fsrs-study/">Free Live Tool</a>
+            <a class="btn btn-gold" href="https://paypal.me/maxmaudie0308" target="_blank" rel="noopener">Buy Full ZIP</a>
           </div>
         </article>
       </div>
@@ -564,8 +787,8 @@
     <section id="offline">
       <div class="sec-head">
         <div>
-          <h2 data-en="15 Live Chinese AI Productivity Kits &amp; Custom Services" data-zh="15 款纯本地离线中文生产力套件与旺季极速定制服务（数据零外传）">15 Live Chinese AI Productivity Kits &amp; Custom Services</h2>
-          <p data-en="10 pure-Python zero-dependency offline suites + 1 ¥9.9 impulse starter bundle + 4 peak-season custom services (PPT design, Excel/VBA automation, Coze/Dify/Feishu workflows &amp; private MCP builds). Zero cloud upload and transparent pricing." data-zh="包含 1 款 9.9 元职场效率破冰体验大礼包、4 项高频定制服务（年终 PPT 美化、Excel/VBA 财务自动化、Coze/Dify 与飞书多维表格搭建、私有化 MCP 定制），以及 10 款纯 Python 3 标准库零依赖本地离线工具套件（同步适配 WorkBuddy 与 Mac/Windows 双击交付）。">10 pure-Python zero-dependency offline suites + 1 ¥9.9 impulse starter bundle + 4 peak-season custom services (PPT design, Excel/VBA automation, Coze/Dify/Feishu workflows &amp; private MCP builds). Zero cloud upload and transparent pricing.</p>
+          <h2 data-en="15 Live Chinese AI Productivity Kits, Custom Services &amp; 14 WorkBuddy Paid Skills" data-zh="15 款纯本地离线中文生产力套件、旺季定制服务与 14 款 WorkBuddy 付费技能">15 Live Chinese AI Productivity Kits, Custom Services &amp; 14 WorkBuddy Paid Skills</h2>
+          <p data-en="10 pure-Python zero-dependency offline suites + 1 ¥9.9 impulse starter bundle + 4 peak-season custom services (PPT design, Excel/VBA automation, Coze/Dify/Feishu workflows &amp; private MCP builds), paired with 14 verified WorkBuddy Paid Skills (including 5 new OSS-powered skills: BI Dashboard, TOON Packer, MindDiagram, FSRS Study Deck &amp; SubtitleKnife)." data-zh="包含 1 款 9.9 元职场效率破冰体验大礼包、4 项高频定制服务（年终 PPT 美化、Excel/VBA 财务自动化、Coze/Dify 与飞书多维表格搭建、私有化 MCP 定制），以及 10 款纯 Python 3 标准库零依赖本地离线工具套件（同步打包 14 款全检通过的 WorkBuddy 付费技能，含 5 款全新 OSS 转化技能）。">10 pure-Python zero-dependency offline suites + 1 ¥9.9 impulse starter bundle + 4 peak-season custom services (PPT design, Excel/VBA automation, Coze/Dify/Feishu workflows &amp; private MCP builds), paired with 14 verified WorkBuddy Paid Skills (including 5 new OSS-powered skills: BI Dashboard, TOON Packer, MindDiagram, FSRS Study Deck &amp; SubtitleKnife).</p>
         </div>
       </div>
 
@@ -703,11 +926,17 @@
 
   <footer class="wrap">
     <div>© 2026 MAX AI Studio · Built by <a href="https://github.com/maudie0308" target="_blank" rel="noopener" style="text-decoration:underline;">@maudie0308</a></div>
-    <div>
-      <a href="./demos/img-shield/">ImgShield Demo</a> ·
-      <a href="./demos/toon-saver/">TOON Saver Demo</a> ·
-      <a href="./demos/mind-diagram/">MindDiagram Demo</a> ·
-      <a href="./demos/pdf-privacy/">PDF Privacy Demo</a> ·
+    <div class="footer-links">
+      <a href="./demos/img-shield/">ImgShield</a> ·
+      <a href="./demos/toon-saver/">TOON Saver</a> ·
+      <a href="./demos/mind-diagram/">MindDiagram</a> ·
+      <a href="./demos/pdf-privacy/">PDF Privacy</a> ·
+      <a href="./demos/bi-dashboard/">SmartBI</a> ·
+      <a href="./demos/md-slides/">MD Slides</a> ·
+      <a href="./demos/subtitle-knife/">SubtitleKnife</a> ·
+      <a href="./demos/privacy-vault/">Privacy Vault</a> ·
+      <a href="./demos/fsrs-study/">FSRS Study</a> ·
+      <a href="./demos/card-poster/">CardPoster</a> ·
       <a href="https://apify.com/juicy_attic/docforge-mcp" target="_blank" rel="noopener">DocForge</a> ·
       <a href="https://apify.com/juicy_attic/imageforge-mcp" target="_blank" rel="noopener">ImageForge</a> ·
       <a href="https://apify.com/juicy_attic/dataforge-mcp" target="_blank" rel="noopener">DataForge</a> ·
