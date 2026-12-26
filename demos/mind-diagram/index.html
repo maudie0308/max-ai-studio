@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MindDiagram Workbench — Free Local AI Outline to MindMap &amp; Mermaid Studio | 秒图工作台 · MAX AI Studio</title>
+  <meta name="description" content="100% local zero-upload 3-in-1 visual MindMap (6 layouts), AI Markdown outline to Markmap, and Mermaid flowchart/architecture studio with 18 templates and HD SVG/PNG export." />
+  <link rel="canonical" href="https://maudie0308.github.io/max-ai-studio/demos/mind-diagram/" />
+  <meta property="og:title" content="MindDiagram Workbench — Free Local MindMap, Markmap &amp; Mermaid Studio | MAX AI Studio" />
+  <meta property="og:description" content="Turn AI outlines into interactive MindMaps, Markmaps, and Mermaid flowcharts 100% locally in your browser with 18 templates and 2x PNG/SVG export." />
+  <meta property="og:url" content="https://maudie0308.github.io/max-ai-studio/demos/mind-diagram/" />
+  <meta property="og:image" content="https://maudie0308.github.io/max-ai-studio/assets/og-cover.png" />
+  <meta property="og:type" content="website" />
+  <link rel="stylesheet" href="./styles.css" />
+  <style>.max-demo-bar{flex-shrink:0;background:linear-gradient(90deg,#0b1020 0%,#172554 55%,#064e3b 100%);border-bottom:1px solid rgba(56,189,248,.32);color:#e2e8f0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;font-size:12px;line-height:1.4;padding:5px 14px;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;z-index:60}.max-demo-left,.max-demo-right{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.max-demo-home{color:#fff;font-weight:750;text-decoration:none;display:inline-flex;align-items:center;gap:5px;padding:2px 9px;border-radius:6px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.16)}.max-demo-home:hover{background:rgba(255,255,255,.18)}.max-demo-badge{background:rgba(16,185,129,.18);border:1px solid rgba(52,211,153,.4);color:#6ee7b7;font-weight:700;padding:2px 8px;border-radius:999px;font-size:11px;white-space:nowrap}.max-demo-copy{color:#cbd5e1;font-size:12px}.max-demo-link{color:#e2e8f0;text-decoration:none;font-weight:650;padding:2px 9px;border-radius:6px;border:1px solid rgba(148,163,184,.28);background:rgba(15,23,42,.65);white-space:nowrap;transition:.15s}.max-demo-link:hover{border-color:#38bdf8;color:#fff}.max-demo-cta{background:linear-gradient(135deg,#059669,#10b981);border-color:transparent;color:#022c22;font-weight:800}.max-demo-cta:hover{filter:brightness(1.08);color:#022c22}.max-demo-gold{background:linear-gradient(135deg,#f59e0b,#fbbf24);border-color:transparent;color:#1c1917;font-weight:800}.max-demo-gold:hover{filter:brightness(1.06);color:#1c1917}.max-demo-lic{color:#94a3b8;text-decoration:underline;font-size:11.5px;white-space:nowrap}.max-demo-lic:hover{color:#e2e8f0}</style>
+</head>
+<body>
+  <div class="app-shell">
+    <div id="max-studio-banner" class="max-demo-bar" role="region" aria-label="MAX AI Studio">
+      <div class="max-demo-left">
+        <a class="max-demo-home" href="https://maudie0308.github.io/max-ai-studio/">← MAX AI Studio</a>
+        <span class="max-demo-badge">FREE LOCAL DEMO · 零上传</span>
+        <span class="max-demo-copy">Generate client-ready Excel, Word, PDF &amp; SVG charts directly from AI Agents:</span>
+      </div>
+      <div class="max-demo-right">
+        <a class="max-demo-link max-demo-cta" href="https://apify.com/juicy_attic/docforge-mcp" target="_blank" rel="noopener">DocForge MCP ↗</a>
+        <a class="max-demo-link" href="https://maudie0308.github.io/max-ai-studio/#mcp">5 Live Apify MCPs</a>
+        <a class="max-demo-link" href="https://maudie0308.github.io/max-ai-studio/#desktop-kits">Offline Pro Kits</a>
+        <a class="max-demo-link max-demo-gold" href="https://paypal.me/maxmaudie0308" target="_blank" rel="noopener">Pro Kit / PayPal</a>
+        <a class="max-demo-lic" href="./THIRD_PARTY_LICENSES.txt" target="_blank" rel="noopener">Licenses</a>
+      </div>
+    </div>
+    <!-- Top Header -->
+    <header class="top-header">
+      <div class="brand-area">
+        <div class="brand-logo" aria-hidden="true">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="5" cy="12" r="2.6" fill="#ffffff" />
+            <circle cx="19" cy="6" r="2.2" />
+            <circle cx="19" cy="12" r="2.2" />
+            <circle cx="19" cy="18" r="2.2" />
+            <path d="M7.6 12h4.2c1.2 0 1.8-6 4.8-6M7.6 12h9.2M7.6 12h4.2c1.2 0 1.8 6 4.8 6" />
+          </svg>
+        </div>
+        <div>
+          <div class="brand-title">秒图工作台</div>
+          <div class="brand-sub">思维导图 · AI大纲 · 流程图 三合一</div>
+        </div>
+      </div>
+
+      <nav class="mode-tabs" role="tablist" aria-label="工作台模式切换">
+        <button class="mode-tab active" data-tab="mindmap" role="tab" aria-selected="true" id="tabBtnMindmap">
+          自由视觉思维导图 <span class="tab-badge">6布局</span>
+        </button>
+        <button class="mode-tab" data-tab="markmap" role="tab" aria-selected="false" id="tabBtnMarkmap">
+          AI 大纲秒变导图 <span class="tab-badge">Markmap</span>
+        </button>
+        <button class="mode-tab" data-tab="mermaid" role="tab" aria-selected="false" id="tabBtnMermaid">
+          AI 文本秒画流程图 <span class="tab-badge">Mermaid</span>
+        </button>
+      </nav>
+
+      <div class="header-actions">
+        <span class="offline-pill" title="全部引擎已预打包本地运行，断网同样可用">
+          <span class="offline-dot"></span>100% 离线本地运行
+        </span>
+        <button class="btn-header btn-header-accent" id="btnOpenTemplates">
+          18 套模板库
+        </button>
+        <button class="btn-header" id="btnExportWorkspaceZip" title="将三个模块当前作品一键打包为离线 ZIP 备份">
+          打包备份 ZIP
+        </button>
+      </div>
+    </header>
+
+    <main class="workspace-main">
+      <!-- ==================== TAB 1: 自由视觉思维导图 ==================== -->
+      <section class="tab-panel active" id="panel-mindmap" aria-labelledby="tabBtnMindmap">
+        <div class="sub-toolbar">
+          <div class="toolbar-group">
+            <button class="btn btn-soft" id="mmAddChild" title="在选中节点下新增子节点 (快捷键 Tab)">+子节点</button>
+            <button class="btn" id="mmAddSibling" title="新增同级节点 (快捷键 Enter)">+同级</button>
+            <button class="btn" id="mmToggleFold" title="折叠或展开当前分支">折叠</button>
+            <button class="btn btn-danger-ghost" id="mmDeleteNode" title="删除选中节点 (快捷键 Delete)">删除</button>
+            <div class="toolbar-divider"></div>
+            <button class="btn" id="mmUndo" title="撤销上一步 (Ctrl/Cmd + Z)">撤销</button>
+            <button class="btn" id="mmRedo" title="重做 (Ctrl/Cmd + Y)">重做</button>
+            <div class="toolbar-divider"></div>
+            <span class="tool-label">布局</span>
+            <select class="select-input" id="mmLayoutSelect" aria-label="思维导图布局">
+              <option value="mindMap">思维导图</option>
+              <option value="logicalStructure">逻辑结构图</option>
+              <option value="organizationStructure">组织架构图</option>
+              <option value="fishbone">鱼骨图</option>
+              <option value="timeline">横向时间轴</option>
+              <option value="catalogOrganization">目录组织图</option>
+            </select>
+            <span class="tool-label">主题</span>
+            <select class="select-input" id="mmThemeSelect" aria-label="视觉配色主题">
+              <option value="indigoPro">商务靛蓝</option>
+              <option value="emeraldFresh">翡翠清雅</option>
+              <option value="amberExec">暖金述职</option>
+              <option value="midnightDark">暗夜极客</option>
+              <option value="coralEnergy">活力珊瑚</option>
+              <option value="minimalInk">极简水墨</option>
+            </select>
+            <button class="btn active-toggle" id="mmRainbowBtn" title="开启或关闭彩色多分支线条">彩虹线</button>
+          </div>
+
+          <div class="toolbar-group">
+            <button class="btn" id="mmImportBtn" title="导入本地 .json 或 .md 导图文件">导入</button>
+            <button class="btn" id="mmExportJsonBtn" title="保存为 .json 可再次编辑">JSON</button>
+            <button class="btn" id="mmExportMdBtn" title="导出标准 Markdown 大纲">MD</button>
+            <button class="btn" id="mmSendToMarkmap" title="同步到 Tab 2 交互大纲">转大纲</button>
+            <div class="toolbar-divider"></div>
+            <button class="btn btn-emerald" id="mmExportSvgBtn">导出 SVG</button>
+            <button class="btn btn-primary" id="mmExportPngBtn">导出 2x PNG</button>
+          </div>
+        </div>
+
+        <div class="mindmap-stage-wrap">
+          <aside class="quick-rail">
+            <div class="rail-title">
+              <span>常用场景一键加载</span>
+              <span>6 套</span>
+            </div>
+            <div id="mmQuickTemplates"></div>
+            <div class="rail-shortcuts">
+              <strong>键盘高效操作</strong>
+              <div><span class="kbd">Tab</span>新增子节点</div>
+              <div><span class="kbd">Enter</span>新增同级节点</div>
+              <div><span class="kbd">双击</span>编辑节点文字</div>
+              <div><span class="kbd">Del</span>删除选中节点</div>
+              <div><span class="kbd">拖拽</span>调整节点层级</div>
+            </div>
+          </aside>
+
+          <div class="mindmap-canvas-host">
+            <div id="mindMapContainer"></div>
+            <div class="canvas-status-chip" id="mmStatusChip">就绪 · 单击节点后按 Tab 加子节点，双击改字</div>
+            <div class="canvas-hud">
+              <button class="hud-btn" id="mmZoomOut" title="缩小">－</button>
+              <button class="hud-btn" id="mmZoomFit" title="居中适应画布">居中适应</button>
+              <button class="hud-btn" id="mmZoomIn" title="放大">＋</button>
+              <span class="hud-sep"></span>
+              <button class="hud-btn" id="mmExpandAll">全展开</button>
+              <button class="hud-btn" id="mmFoldLevel2">折叠二级</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== TAB 2: AI 大纲秒变导图 (Markmap) ==================== -->
+      <section class="tab-panel" id="panel-markmap" aria-labelledby="tabBtnMarkmap">
+        <div class="sub-toolbar">
+          <div class="toolbar-group">
+            <span class="tool-label">大纲模板</span>
+            <select class="select-input" id="mkTemplateSelect" aria-label="大纲模板"></select>
+            <span class="tool-label">分支色系</span>
+            <select class="select-input" id="mkPaletteSelect" aria-label="分支配色">
+              <option value="business">商务蓝青</option>
+              <option value="vivid">活力多色</option>
+              <option value="forest">青翠考学</option>
+              <option value="warm">暖金汇报</option>
+            </select>
+            <button class="btn" id="mkImportMdBtn">导入 .md</button>
+            <button class="btn btn-soft" id="mkCopyPromptBtn" title="复制给 DeepSeek/Kimi/ChatGPT 的标准出图指令">复制 AI 提问词</button>
+            <button class="btn" id="mkSyncToMindmap" title="将此 Markdown 大纲导入 Tab 1 自由视觉脑图继续精修">转自由脑图编辑</button>
+          </div>
+          <div class="toolbar-group">
+            <button class="btn" id="mkExportHtmlBtn">导出独立离线 HTML</button>
+            <button class="btn btn-emerald" id="mkExportSvgBtn">导出 SVG</button>
+            <button class="btn btn-primary" id="mkExportPngBtn">导出 2x 高清 PNG</button>
+          </div>
+        </div>
+
+        <div class="split-layout">
+          <div class="editor-pane">
+            <div class="pane-header">
+              <div class="pane-title">Markdown 大纲（粘贴 DeepSeek / Kimi / ChatGPT）</div>
+              <span class="pane-meta" id="mkStats">0 行 · 0 节点</span>
+            </div>
+            <div class="snippet-bar">
+              <span class="tool-label">快捷插入：</span>
+              <button class="chip-btn" data-mk-insert="&#10;## 新一级分支&#10;- 子要点 1&#10;- 子要点 2">+ 一级分支</button>
+              <button class="chip-btn" data-mk-insert="&#10;### 新二级模块&#10;- 细节说明">+ 二级模块</button>
+              <button class="chip-btn" data-mk-insert="&#10;- **重点结论**：补充数据支撑">+ 重点列表</button>
+            </div>
+            <textarea class="code-editor" id="mkInput" spellcheck="false" placeholder="在这里粘贴 Markdown 多级标题或列表（# / ## / -），右侧 0.1 秒自动渲染交互思维导图..."></textarea>
+          </div>
+
+          <div class="preview-pane">
+            <div class="preview-canvas">
+              <svg id="markmapSvg"></svg>
+              <div class="canvas-status-chip">提示：点击节点末端小圆点可折叠/展开分支，滚轮缩放，拖拽画布</div>
+              <div class="canvas-hud">
+                <button class="hud-btn" id="mkZoomOut">－</button>
+                <button class="hud-btn" id="mkFitBtn">居中适应</button>
+                <button class="hud-btn" id="mkZoomIn">＋</button>
+                <span class="hud-sep"></span>
+                <button class="hud-btn" id="mkExpandAll">全展开</button>
+                <button class="hud-btn" id="mkCollapseL2">仅看二级</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== TAB 3: AI 文本秒画流程图 (Mermaid) ==================== -->
+      <section class="tab-panel" id="panel-mermaid" aria-labelledby="tabBtnMermaid">
+        <div class="sub-toolbar">
+          <div class="toolbar-group">
+            <span class="tool-label">图表模板</span>
+            <select class="select-input" id="mmdTemplateSelect" aria-label="流程图模板"></select>
+            <span class="tool-label">主题风格</span>
+            <select class="select-input" id="mmdThemeSelect" aria-label="图表主题">
+              <option value="default">经典商务</option>
+              <option value="forest">森林青绿</option>
+              <option value="neutral">极简打印</option>
+              <option value="base">暖金清晰</option>
+              <option value="dark">科技暗黑</option>
+            </select>
+            <button class="btn" id="mmdImportBtn">导入 .mmd</button>
+            <button class="btn" id="mmdFixPunctBtn" title="自动把 AI 常误输出的全角括号、分号、冒号转为半角语法">一键修复中文标点</button>
+          </div>
+          <div class="toolbar-group">
+            <span class="tool-label">导出清晰度</span>
+            <select class="select-input" id="mmdScaleSelect" aria-label="PNG 导出倍率">
+              <option value="2">2x 超清 PNG</option>
+              <option value="3" selected>3x 印刷级 PNG</option>
+            </select>
+            <button class="btn btn-emerald" id="mmdExportSvgBtn">导出 SVG</button>
+            <button class="btn btn-primary" id="mmdExportPngBtn">导出高清 PNG</button>
+          </div>
+        </div>
+
+        <div class="split-layout">
+          <div class="editor-pane">
+            <div class="pane-header">
+              <div class="pane-title">Mermaid 代码（流程 / 架构 / 时序 / 甘特 / ER图）</div>
+              <span class="pane-meta" id="mmdStatusText">语法正常</span>
+            </div>
+            <div class="snippet-bar">
+              <span class="tool-label">快速片段：</span>
+              <button class="chip-btn" data-mmd-insert="&#10;    N1[新增步骤节点] --> N2[下一步]">+ 步骤节点</button>
+              <button class="chip-btn" data-mmd-insert="&#10;    D1{条件判断?} -->|是| Y1[执行方案A]&#10;    D1 -->|否| N1[执行方案B]">+ 条件分支</button>
+              <button class="chip-btn" data-mmd-insert="&#10;    subgraph 模块分组&#10;        S1[子模块A] --> S2[子模块B]&#10;    end">+ 子图分组</button>
+            </div>
+            <textarea class="code-editor" id="mmdInput" spellcheck="false" placeholder="粘贴或编写 Mermaid 语法（支持 flowchart / sequenceDiagram / gantt / erDiagram / stateDiagram-v2）..."></textarea>
+            <div class="mermaid-error-box" id="mmdErrorBox">
+              <div class="mermaid-error-head">
+                <span>语法解析提示（已保留上一版正常预览）</span>
+                <button class="btn btn-soft" id="mmdErrorAutoFix">尝试一键修复全角标点</button>
+              </div>
+              <div class="mermaid-error-detail" id="mmdErrorDetail"></div>
+            </div>
+          </div>
+
+          <div class="preview-pane" id="mmdPreviewPane">
+            <div class="mermaid-viewport" id="mmdViewport">
+              <div class="mermaid-transform-layer" id="mmdRenderTarget"></div>
+            </div>
+            <div class="canvas-status-chip" id="mmdZoomChip">缩放 100% · 支持滚轮缩放与按住鼠标拖拽画布</div>
+            <div class="canvas-hud">
+              <button class="hud-btn" id="mmdZoomOut">－</button>
+              <button class="hud-btn" id="mmdZoomReset">适应居中</button>
+              <button class="hud-btn" id="mmdZoomIn">＋</button>
+              <span class="hud-sep"></span>
+              <button class="hud-btn" id="mmdCopyCodeBtn">复制代码</button>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- 18-Template Gallery Modal -->
+  <div class="modal-backdrop" id="templateModal" role="dialog" aria-modal="true" aria-labelledby="templateModalTitle">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <div>
+          <div class="modal-title" id="templateModalTitle">内置 18 套职场与考学场景模板库</div>
+          <div class="modal-subtitle">点击任意模板即可一键加载并自动切换到对应工作台，全部支持直接二次修改与高清导出</div>
+        </div>
+        <button class="btn" id="btnCloseTemplates">关闭 ✕</button>
+      </div>
+      <div class="modal-filters" id="templateFilters">
+        <button class="filter-pill active" data-filter="all">全部 18 套</button>
+        <button class="filter-pill" data-filter="mindmap">自由视觉脑图 (6)</button>
+        <button class="filter-pill" data-filter="markmap">AI 大纲导图 (6)</button>
+        <button class="filter-pill" data-filter="mermaid">流程图与架构图 (6)</button>
+      </div>
+      <div class="template-grid" id="templateGrid"></div>
+    </div>
+  </div>
+
+  <!-- Hidden File Inputs -->
+  <input type="file" id="mmFileInput" class="hidden-input" accept=".json,.md,.markdown,.txt" />
+  <input type="file" id="mkFileInput" class="hidden-input" accept=".md,.markdown,.txt" />
+  <input type="file" id="mmdFileInput" class="hidden-input" accept=".mmd,.mermaid,.txt,.md" />
+
+  <!-- Toast -->
+  <div class="toast-box" id="toastBox" role="status" aria-live="polite"></div>
+
+  <!-- 100% Offline Local Vendor Scripts (Zero External CDN / Network Requests) -->
+  <script src="./vendor/mindmap.bundle.js"></script>
+  <script src="./vendor/markmap.bundle.js"></script>
+  <script src="./vendor/mermaid.min.js"></script>
+  <script src="./templates.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>

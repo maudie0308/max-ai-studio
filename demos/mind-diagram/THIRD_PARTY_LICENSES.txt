@@ -1,0 +1,357 @@
+================================================================================
+THIRD-PARTY OPEN SOURCE SOFTWARE LICENSES & NOTICES
+Product: 秒图·中文思维导图与流程图离线工作台 v1.0
+================================================================================
+
+This product bundles ONLY strictly permissive open-source software libraries
+(MIT, ISC, BSD-2-Clause, BSD-3-Clause). Zero GPL/AGPL/LGPL/MPL code is included.
+All upstream brand names and trademarks belong to their respective owners.
+
+--------------------------------------------------------------------------------
+1. CORE UPSTREAM LIBRARIES (WITH FULL LICENSE TEXTS)
+--------------------------------------------------------------------------------
+
+>>> simple-mind-map v0.14.0-fix.3
+    License : MIT
+    Upstream: https://github.com/wanglin2/mind-map
+    Purpose : Interactive visual mind map layout and canvas engine
+
+The MIT License (MIT)
+
+Copyright (c) 2021-2023 The MindMap Team (wanglin2 / simple-mind-map)
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+--------------------------------------------------------------------------------
+
+>>> markmap-lib v0.18.13
+    License : MIT
+    Upstream: https://github.com/markmap/markmap
+    Purpose : Markdown outline to Markmap AST transformer
+
+MIT License
+
+Copyright (c) 2020 Gerald
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+--------------------------------------------------------------------------------
+
+>>> markmap-view v0.18.13
+    License : MIT
+    Upstream: https://github.com/markmap/markmap
+    Purpose : Interactive collapsible SVG Markmap renderer
+
+MIT License
+
+Copyright (c) 2020 Gerald
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+--------------------------------------------------------------------------------
+
+>>> mermaid v13.0.0
+    License : MIT
+    Upstream: https://github.com/mermaid-js/mermaid
+    Purpose : Text-to-diagram flowchart/sequence/gantt/architecture renderer
+
+The MIT License (MIT)
+
+Copyright (c) 2014 - 2026 Knut Sveidqvist
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+--------------------------------------------------------------------------------
+
+>>> d3 v7.9.2
+    License : ISC
+    Upstream: https://github.com/d3/d3
+    Purpose : SVG visualization & zoom/pan engine (dependency of markmap-view)
+
+Copyright 2010-2026 Mike Bostock
+
+Permission to use, copy, modify, and/or distribute this software for any purpose
+with or without fee is hereby granted, provided that the above copyright notice
+and this permission notice appear in all copies.
+
+THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES WITH
+REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF MERCHANTABILITY AND
+FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR ANY SPECIAL, DIRECT,
+INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES WHATSOEVER RESULTING FROM LOSS
+OF USE, DATA OR PROFITS, WHETHER IN AN ACTION OF CONTRACT, NEGLIGENCE OR OTHER
+TORTIOUS ACTION, ARISING OUT OF OR IN CONNECTION WITH THE USE OR PERFORMANCE OF
+THIS SOFTWARE.
+
+--------------------------------------------------------------------------------
+
+>>> fflate v0.8.4
+    License : MIT
+    Upstream: https://github.com/101arrowz/fflate
+    Purpose : Fast pure-JS ZIP compression library
+
+MIT License
+
+Copyright (c) 2026 Arjun Barrett
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+--------------------------------------------------------------------------------
+
+2. COMPLETE MANIFEST OF ALL BUNDLED TRANSITIVE PACKAGES (PERMISSIVE ONLY)
+--------------------------------------------------------------------------------
+
+- @svgdotjs/svg.js@3.2.0 | License: MIT | https://github.com/svgdotjs/svg.js
+- d3@7.9.2 | License: ISC | https://github.com/d3/d3
+- d3-array@3.2.5 | License: ISC | https://github.com/d3/d3-array
+- d3-axis@3.0.1 | License: ISC | https://github.com/d3/d3-axis
+- d3-brush@3.0.1 | License: ISC | https://github.com/d3/d3-brush
+- d3-chord@3.0.2 | License: ISC | https://github.com/d3/d3-chord
+- d3-color@3.1.1 | License: ISC | https://github.com/d3/d3-color
+- d3-contour@4.0.3 | License: ISC | https://github.com/d3/d3-contour
+- d3-delaunay@6.0.6 | License: ISC | https://github.com/d3/d3-delaunay
+- d3-dispatch@3.0.2 | License: ISC | https://github.com/d3/d3-dispatch
+- d3-drag@3.0.1 | License: ISC | https://github.com/d3/d3-drag
+- d3-dsv@3.0.2 | License: ISC | https://github.com/d3/d3-dsv
+- d3-ease@3.0.2 | License: BSD-3-Clause | https://github.com/d3/d3-ease
+- d3-fetch@3.0.2 | License: ISC | https://github.com/d3/d3-fetch
+- d3-force@3.0.1 | License: ISC | https://github.com/d3/d3-force
+- d3-format@3.1.3 | License: ISC | https://github.com/d3/d3-format
+- d3-geo@3.1.2 | License: ISC | https://github.com/d3/d3-geo
+- d3-hierarchy@3.1.3 | License: ISC | https://github.com/d3/d3-hierarchy
+- d3-interpolate@3.0.2 | License: ISC | https://github.com/d3/d3-interpolate
+- d3-path@3.1.1 | License: ISC | https://github.com/d3/d3-path
+- d3-polygon@3.0.2 | License: ISC | https://github.com/d3/d3-polygon
+- d3-quadtree@3.0.2 | License: ISC | https://github.com/d3/d3-quadtree
+- d3-random@3.0.2 | License: ISC | https://github.com/d3/d3-random
+- d3-scale@4.0.3 | License: ISC | https://github.com/d3/d3-scale
+- d3-scale-chromatic@3.1.1 | License: ISC | https://github.com/d3/d3-scale-chromatic
+- d3-selection@3.0.1 | License: ISC | https://github.com/d3/d3-selection
+- d3-shape@3.2.1 | License: ISC | https://github.com/d3/d3-shape
+- d3-time@3.1.1 | License: ISC | https://github.com/d3/d3-time
+- d3-time-format@4.1.1 | License: ISC | https://github.com/d3/d3-time-format
+- d3-timer@3.0.2 | License: ISC | https://github.com/d3/d3-timer
+- d3-transition@3.0.2 | License: ISC | https://github.com/d3/d3-transition
+- d3-zoom@3.0.1 | License: ISC | https://github.com/d3/d3-zoom
+- decode-named-character-reference@1.3.0 | License: MIT | wooorm/decode-named-character-reference
+- deepmerge@1.5.2 | License: MIT | git://github.com/KyleAMathews/deepmerge
+- entities@4.5.0 | License: BSD-2-Clause | git://github.com/fb55/entities
+- eventemitter3@4.0.7 | License: MIT | git://github.com/primus/eventemitter3
+- fflate@0.8.4 | License: MIT | https://github.com/101arrowz/fflate
+- linkify-it@5.0.4 | License: MIT | markdown-it/linkify-it
+- markdown-it@14.4.0 | License: MIT | markdown-it/markdown-it
+- markdown-it-ins@4.0.0 | License: MIT | markdown-it/markdown-it-ins
+- markdown-it-mark@4.0.0 | License: MIT | markdown-it/markdown-it-mark
+- markdown-it-sub@2.0.0 | License: MIT | markdown-it/markdown-it-sub
+- markdown-it-sup@2.0.0 | License: MIT | markdown-it/markdown-it-sup
+- markmap-common@0.18.9 | License: MIT | https://github.com/markmap/markmap
+- markmap-html-parser@0.18.11 | License: MIT | https://github.com/markmap/markmap
+- markmap-lib@0.18.13 | License: MIT | https://github.com/markmap/markmap
+- markmap-view@0.18.13 | License: MIT | https://github.com/markmap/markmap
+- mdast-util-from-markdown@1.3.1 | License: MIT | syntax-tree/mdast-util-from-markdown
+- mdast-util-to-string@3.2.0 | License: MIT | syntax-tree/mdast-util-to-string
+- mdurl@2.1.0 | License: MIT | https://github.com/markdown-it/mdurl
+- mermaid@13.0.0 | License: MIT | https://github.com/mermaid-js/mermaid
+- micromark@3.2.0 | License: MIT | https://github.com/micromark/micromark/tree/main/packages/micromark
+- micromark-core-commonmark@1.1.0 | License: MIT | https://github.com/micromark/micromark/tree/main/packages/micromark-core-commonmark
+- micromark-factory-destination@1.1.0 | License: MIT | https://github.com/micromark/micromark/tree/main/packages/micromark-factory-destination
+- micromark-factory-label@1.1.0 | License: MIT | https://github.com/micromark/micromark/tree/main/packages/micromark-factory-label
+- micromark-factory-space@1.1.0 | License: MIT | https://github.com/micromark/micromark/tree/main/packages/micromark-factory-space
+- micromark-factory-title@1.1.0 | License: MIT | https://github.com/micromark/micromark/tree/main/packages/micromark-factory-title
+- micromark-factory-whitespace@1.1.0 | License: MIT | https://github.com/micromark/micromark/tree/main/packages/micromark-factory-whitespace
+- micromark-util-character@1.2.0 | License: MIT | https://github.com/micromark/micromark/tree/main/packages/micromark-util-character
+- micromark-util-chunked@1.1.0 | License: MIT | https://github.com/micromark/micromark/tree/main/packages/micromark-util-chunked
+- micromark-util-classify-character@1.1.0 | License: MIT | https://github.com/micromark/micromark/tree/main/packages/micromark-util-classify-character
+- micromark-util-combine-extensions@1.1.0 | License: MIT | https://github.com/micromark/micromark/tree/main/packages/micromark-util-combine-extensions
+- micromark-util-decode-numeric-character-reference@1.1.0 | License: MIT | https://github.com/micromark/micromark/tree/main/packages/micromark-util-decode-numeric-character-reference
+- micromark-util-decode-string@1.1.0 | License: MIT | https://github.com/micromark/micromark/tree/main/packages/micromark-util-decode-string
+- micromark-util-html-tag-name@1.2.0 | License: MIT | https://github.com/micromark/micromark/tree/main/packages/micromark-util-html-tag-name
+- micromark-util-normalize-identifier@1.1.0 | License: MIT | https://github.com/micromark/micromark/tree/main/packages/micromark-util-normalize-identifier
+- micromark-util-resolve-all@1.1.0 | License: MIT | https://github.com/micromark/micromark/tree/main/packages/micromark-util-resolve-all
+- micromark-util-subtokenize@1.1.0 | License: MIT | https://github.com/micromark/micromark/tree/main/packages/micromark-util-subtokenize
+- punycode.js@2.3.1 | License: MIT | https://github.com/mathiasbynens/punycode.js
+- simple-mind-map@0.14.0-fix.3 | License: MIT | https://github.com/wanglin2/mind-map
+- uc.micro@2.1.0 | License: MIT | markdown-it/uc.micro
+- unist-util-stringify-position@3.0.3 | License: MIT | syntax-tree/unist-util-stringify-position
+- uuid@9.0.1 | License: MIT | https://github.com/uuidjs/uuid
+
+--------------------------------------------------------------------------------
+3. REPRESENTATIVE LICENSE TEXTS FOR TRANSITIVE PACKAGES
+--------------------------------------------------------------------------------
+
+>>> d3-ease v3.0.2 (BSD-3-Clause)
+Copyright 2010-2026 Mike Bostock
+Copyright 2001 Robert Penner
+All rights reserved.
+
+Redistribution and use in source and binary forms, with or without modification,
+are permitted provided that the following conditions are met:
+
+* Redistributions of source code must retain the above copyright notice, this
+  list of conditions and the following disclaimer.
+
+* Redistributions in binary form must reproduce the above copyright notice,
+  this list of conditions and the following disclaimer in the documentation
+  and/or other materials provided with the distribution.
+
+* Neither the name of the author nor the names of contributors may be used to
+  endorse or promote products derived from this software without specific prior
+  written permission.
+
+THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS" AND
+ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED
+WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE
+DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT OWNER OR CONTRIBUTORS BE LIABLE FOR
+ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES
+(INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES;
+LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON
+ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT
+(INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS
+SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+
+--------------------------------------------------------------------------------
+
+>>> entities v4.5.0 (BSD-2-Clause)
+Copyright (c) Felix Böhm
+All rights reserved.
+
+Redistribution and use in source and binary forms, with or without modification, are permitted provided that the following conditions are met:
+
+Redistributions of source code must retain the above copyright notice, this list of conditions and the following disclaimer.
+
+Redistributions in binary form must reproduce the above copyright notice, this list of conditions and the following disclaimer in the documentation and/or other materials provided with the distribution.
+
+THIS IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS" AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT HOLDER OR CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS,
+EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+
+--------------------------------------------------------------------------------
+
+>>> markdown-it v14.4.0 (MIT)
+Copyright (c) 2014 Vitaly Puzrin, Alex Kocharin.
+
+Permission is hereby granted, free of charge, to any person
+obtaining a copy of this software and associated documentation
+files (the "Software"), to deal in the Software without
+restriction, including without limitation the rights to use,
+copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the
+Software is furnished to do so, subject to the following
+conditions:
+
+The above copyright notice and this permission notice shall be
+included in all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES
+OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND
+NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT
+HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR
+OTHER DEALINGS IN THE SOFTWARE.
+
+--------------------------------------------------------------------------------
+
+>>> @svgdotjs/svg.js v3.2.0 (MIT)
+Copyright (c) 2012-2018 Wout Fierens
+https://svgdotjs.github.io/
+
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of this software and associated documentation files (the
+"Software"), to deal in the Software without restriction, including
+without limitation the rights to use, copy, modify, merge, publish,
+distribute, sublicense, and/or sell copies of the Software, and to
+permit persons to whom the Software is furnished to do so, subject to
+the following conditions:
+
+The above copyright notice and this permission notice shall be
+included in all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND
+NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE
+LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION
+OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION
+WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+
+--------------------------------------------------------------------------------

@@ -1,6 +1,13 @@
-# MAX AI Studio — 5 Live Cloud MCPs + 1 OSS (30 Tools) & 15 Chinese AI Kits & Services
+# MAX AI Studio — 4 Free Local Browser Demos, 5 Live Cloud MCPs + 1 OSS (30 Tools) & Offline AI Kits
 
-> 5 live Model Context Protocol (MCP) servers on Apify Store & Official MCP Registry 5/5 (25 live deterministic cloud tools across 5 Standby MCP endpoints with 1-click public examples), 1 open-source self-hostable MCP (`leadforge-mcp`, 5 tools, Apify Store queued), and 15 zero-dependency Chinese AI productivity kits & custom services for AI agents (Claude, Codex, Cursor, ChatGPT), n8n/Make workflows, creators, and businesses.
+> 4 free zero-backend interactive browser demos (100% local execution, zero cloud upload), 5 live Model Context Protocol (MCP) servers on Apify Store & Official MCP Registry 5/5 (25 live deterministic cloud tools across 5 Standby MCP endpoints with 1-click public examples), 1 open-source self-hostable MCP (`leadforge-mcp`, 5 tools, Apify Store queued), 6 verified zero-install air-gapped offline desktop kits (Batch 1 & Batch 2), and 15 zero-dependency Chinese AI productivity kits & custom services for AI agents (Claude, Codex, Cursor, ChatGPT), n8n/Make workflows, creators, and businesses.
+
+## 4 Free Interactive Zero-Backend Browser Demos (100% Local · 0 Cloud Upload)
+
+- [ImgShield Studio — EXIF/GPS Privacy Scrubber, Watermark & Image Compressor](https://maudie0308.github.io/max-ai-studio/demos/img-shield/): 100% local single-file browser utility (`piexifjs`, `compressorjs`, `upng-js`, `cropperjs`, `fflate`). Losslessly inspects and strips hidden GPS coordinates & camera EXIF metadata with 0-residual verification, applies anti-leak diagonal Chinese/English ID watermarks, and batch-compresses/crops PNG/JPEG/WebP to target KB limits. Cloud API upgrade: [ImageForge MCP](https://apify.com/juicy_attic/imageforge-mcp). Licenses: https://maudie0308.github.io/max-ai-studio/demos/img-shield/THIRD_PARTY_LICENSES.txt
+- [TOON Saver & Code-to-LLM Packer](https://maudie0308.github.io/max-ai-studio/demos/toon-saver/): 100% local browser workspace (`@toon-format/toon`, `gpt-tokenizer`, `mammoth`, `turndown`, `fflate`). Drag local code repos, Word (`.docx`), and HTML into clean LLM XML/Markdown prompts with automatic API-key/secret/IP/email redaction, live offline `o200k_base` & `cl100k_base` BPE token counting, and bidirectional lossless TOON tabular compression reducing JSON/CSV LLM token costs by 30%–60%. Cloud MCP automation upgrade: [5 Live Apify Cloud MCPs](https://maudie0308.github.io/max-ai-studio/#mcp). Licenses: https://maudie0308.github.io/max-ai-studio/demos/toon-saver/THIRD_PARTY_LICENSES.txt
+- [MindDiagram Workbench — AI Outline to MindMap & Mermaid Studio](https://maudie0308.github.io/max-ai-studio/demos/mind-diagram/): 100% local 3-in-1 diagramming studio combining visual MindMap (6 layouts, 6 themes), AI Markdown outline to interactive Markmap, and AI Mermaid flowcharts/sequence/architecture diagrams with 18 built-in templates and HD SVG / 2x PNG / workspace ZIP export. Automated report upgrade: [DocForge MCP](https://apify.com/juicy_attic/docforge-mcp). Licenses: https://maudie0308.github.io/max-ai-studio/demos/mind-diagram/THIRD_PARTY_LICENSES.txt
+- [PDF Privacy Studio — Local PDF Merge, Chinese Watermark & Metadata Scrubber](https://maudie0308.github.io/max-ai-studio/demos/pdf-privacy/): 100% local 6-module desktop-grade PDF workstation (`pdf-lib`, local `PDF.js` + CJK CMaps, `fflate`). Visual page thumbnail merge/drag-reorder/rotate, page-range split to ZIP, 1.5x–3x HD PDF-to-image & long-image stitcher, A4 invoice 2-up PDF builder, anti-garble Chinese diagonal watermark with 5 compliance presets, and deep Author/Producer/XMP metadata scrubbing. Cloud API/MCP upgrades: [DocForge MCP](https://apify.com/juicy_attic/docforge-mcp) & [DataForge MCP](https://apify.com/juicy_attic/dataforge-mcp). Licenses: https://maudie0308.github.io/max-ai-studio/demos/pdf-privacy/THIRD_PARTY_LICENSES.txt
 
 ## 5 Live Paid Cloud MCP Servers (Apify Store & Official MCP Registry 5/5 — Streamable HTTP + REST + Batch · Pay-Per-Event)
 
@@ -29,6 +36,15 @@ Official MCP Registry Catalog: https://registry.modelcontextprotocol.io/v0.1/ser
   }
 }
 ```
+
+## 6 Verified Zero-Install Offline Desktop Kits (Batch 1 & Batch 2 · Air-Gapped Mac/Win ZIP Suites)
+
+- #01 PDF Privacy Studio Pro v1.0 (`全能本地PDF隐私工坊 Pro`, ¥29.9 / $12): 6-module offline PDF suite (merge/reorder, range split ZIP, 3x HD PDF-to-image/long-image, A4 2-up invoice builder, anti-garble Chinese watermark, metadata scrub). Live demo: https://maudie0308.github.io/max-ai-studio/demos/pdf-privacy/
+- #02 MindDiagram Workbench v1.0 (`秒图·中文思维导图与流程图离线工作台`, ¥29.9 / $12): 3-in-1 offline MindMap (6 layouts, 6 themes), AI Markdown-to-Markmap, and Mermaid studio with 18 templates & HD SVG/2x PNG export. Live demo: https://maudie0308.github.io/max-ai-studio/demos/mind-diagram/
+- #03 ImgShield Studio v1.0 (`图盾·批量压图、证件水印与隐私擦除工坊`, ¥19.9 / $9): Single-file offline EXIF/GPS scrubber, diagonal ID watermark studio, and target-KB batch compressor/cropper. Live demo: https://maudie0308.github.io/max-ai-studio/demos/img-shield/
+- #04 SmartBI Dashboard Studio v1.0 (`智数看板·离线CSV/Excel商业BI与交互透视工作台`, ¥39.9 / $15): Air-gapped CSV (auto GBK/GB18030/UTF-8) & multi-sheet Excel BI workstation with 5 KPI cards, 4 linked interactive cross-filtering charts, 6 executive themes & HD export.
+- #05 Code-to-LLM & TOON Saver Pro v1.0 (`喂码器 Pro·项目代码/文档打包与TOON省钱压缩工坊`, ¥29.9 / $12): Offline repo/DOCX/HTML LLM context packer with auto secret redaction, exact offline `o200k`/`cl100k` BPE tokenizer, and lossless TOON tabular compression saving 30%–60% on API bills. Live demo: https://maudie0308.github.io/max-ai-studio/demos/toon-saver/
+- #06 Markdown-to-Editable-PPTX Slide Studio v1.0 (`笔映幻灯·Markdown秒变可编辑PPTX与交互演说稿工坊`, ¥39.9 / $15): Air-gapped split-pane Markdown deck studio with 8 Chinese visual themes, local KaTeX math & 26-language syntax highlighting, fullscreen presenter mode, and native editable `.pptx` + standalone offline HTML export.
 
 ## 15 Live Chinese AI Productivity Kits & Custom Services (Zero Cloud Upload · Pure Python 3 Stdlib + Rapid Custom Delivery)
 

@@ -1,0 +1,606 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PDF Privacy Studio — Free Local PDF Merge, Split, Chinese Watermark &amp; Metadata Scrubber | PDF 隐私工坊 Pro · MAX AI Studio</title>
+  <meta name="description" content="100% local zero-upload browser PDF studio: visual merge &amp; rotate, page-range split to ZIP, HD PDF-to-image, A4 invoice 2-up PDF builder, crisp Chinese diagonal watermark, and deep metadata scrubber." />
+  <link rel="canonical" href="https://maudie0308.github.io/max-ai-studio/demos/pdf-privacy/" />
+  <meta property="og:title" content="PDF Privacy Studio — 100% Local PDF Merge, Watermark &amp; Metadata Scrubber | MAX AI Studio" />
+  <meta property="og:description" content="Merge, split, convert to HD images, stamp Chinese diagonal watermarks, and scrub PDF privacy metadata 100% locally in your browser — 0 bytes uploaded." />
+  <meta property="og:url" content="https://maudie0308.github.io/max-ai-studio/demos/pdf-privacy/" />
+  <meta property="og:image" content="https://maudie0308.github.io/max-ai-studio/assets/og-cover.png" />
+  <meta property="og:type" content="website" />
+  <link rel="stylesheet" href="./styles.css" />
+  <style>body{display:flex;flex-direction:column;height:100vh;overflow:hidden}.app-shell{flex:1;min-height:0;height:auto!important}.max-demo-bar{flex-shrink:0;background:linear-gradient(90deg,#0b1020 0%,#172554 55%,#064e3b 100%);border-bottom:1px solid rgba(56,189,248,.32);color:#e2e8f0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;font-size:12px;line-height:1.4;padding:5px 14px;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;z-index:60}.max-demo-left,.max-demo-right{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.max-demo-home{color:#fff;font-weight:750;text-decoration:none;display:inline-flex;align-items:center;gap:5px;padding:2px 9px;border-radius:6px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.16)}.max-demo-home:hover{background:rgba(255,255,255,.18)}.max-demo-badge{background:rgba(16,185,129,.18);border:1px solid rgba(52,211,153,.4);color:#6ee7b7;font-weight:700;padding:2px 8px;border-radius:999px;font-size:11px;white-space:nowrap}.max-demo-copy{color:#cbd5e1;font-size:12px}.max-demo-link{color:#e2e8f0;text-decoration:none;font-weight:650;padding:2px 9px;border-radius:6px;border:1px solid rgba(148,163,184,.28);background:rgba(15,23,42,.65);white-space:nowrap;transition:.15s}.max-demo-link:hover{border-color:#38bdf8;color:#fff}.max-demo-cta{background:linear-gradient(135deg,#059669,#10b981);border-color:transparent;color:#022c22;font-weight:800}.max-demo-cta:hover{filter:brightness(1.08);color:#022c22}.max-demo-cyan{background:linear-gradient(135deg,#0284c7,#38bdf8);border-color:transparent;color:#082f49;font-weight:800}.max-demo-cyan:hover{filter:brightness(1.08);color:#082f49}.max-demo-gold{background:linear-gradient(135deg,#f59e0b,#fbbf24);border-color:transparent;color:#1c1917;font-weight:800}.max-demo-gold:hover{filter:brightness(1.06);color:#1c1917}.max-demo-lic{color:#94a3b8;text-decoration:underline;font-size:11.5px;white-space:nowrap}.max-demo-lic:hover{color:#e2e8f0}</style>
+</head>
+<body>
+  <div id="max-studio-banner" class="max-demo-bar" role="region" aria-label="MAX AI Studio">
+    <div class="max-demo-left">
+      <a class="max-demo-home" href="https://maudie0308.github.io/max-ai-studio/">← MAX AI Studio</a>
+      <span class="max-demo-badge">FREE LOCAL DEMO · 0 BYTES UPLOADED</span>
+      <span class="max-demo-copy">Need automated PDF generation or RAG text extraction via MCP / API?</span>
+    </div>
+    <div class="max-demo-right">
+      <a class="max-demo-link max-demo-cta" href="https://apify.com/juicy_attic/docforge-mcp" target="_blank" rel="noopener">DocForge MCP ↗</a>
+      <a class="max-demo-link max-demo-cyan" href="https://apify.com/juicy_attic/dataforge-mcp" target="_blank" rel="noopener">DataForge MCP ↗</a>
+      <a class="max-demo-link" href="https://maudie0308.github.io/max-ai-studio/#mcp">All 5 MCPs</a>
+      <a class="max-demo-link max-demo-gold" href="https://paypal.me/maxmaudie0308" target="_blank" rel="noopener">Pro Kit / PayPal</a>
+      <a class="max-demo-lic" href="./THIRD_PARTY_LICENSES.txt" target="_blank" rel="noopener">Licenses</a>
+    </div>
+  </div>
+  <!-- Fallback warning if opened directly via file:// -->
+  <div id="fileProtocolBanner" class="protocol-banner hidden">
+    <span class="banner-icon">!</span>
+    <span>检测到您通过 <code>file://</code> 直接打开网页。浏览器安全策略可能会限制 PDF 渲染引擎加载，请关闭本页并双击根目录的 <strong>启动工具_Mac.command</strong> 或 <strong>启动工具_Win.bat</strong> 启动本地离线服务。</span>
+  </div>
+
+  <div class="app-shell">
+    <!-- Left Navigation Sidebar -->
+    <aside class="sidebar">
+      <div class="brand-header">
+        <div class="brand-logo" aria-hidden="true">
+          <svg viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M16 3L5 7.5V15.2C5 22.1 9.7 28.1 16 30C22.3 28.1 27 22.1 27 15.2V7.5L16 3Z" fill="url(#shieldGrad)" stroke="#34D399" stroke-width="1.5"/>
+            <path d="M11.5 16.2L14.5 19.2L20.8 12.8" stroke="#ECFDF5" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+            <defs>
+              <linearGradient id="shieldGrad" x1="5" y1="3" x2="27" y2="30" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#10B981"/>
+                <stop offset="1" stop-color="#065F46"/>
+              </linearGradient>
+            </defs>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <div class="brand-title">PDF 隐私工坊 <span class="pro-tag">Pro</span></div>
+          <div class="brand-sub">离线桌面级工作台 · v1.0</div>
+        </div>
+      </div>
+
+      <div class="nav-section-label">六大核心隐私模块</div>
+      <nav class="nav-list" id="navList" role="tablist">
+        <button class="nav-item active" data-tab="merge" role="tab" aria-selected="true">
+          <span class="nav-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="9" rx="1.5"/><rect x="3" y="15" width="18" height="6" rx="1.5"/></svg>
+          </span>
+          <span class="nav-meta">
+            <span class="nav-title">合并与页面编排</span>
+            <span class="nav-desc">缩略图拖拽 · 旋转 · 删除</span>
+          </span>
+        </button>
+
+        <button class="nav-item" data-tab="split" role="tab" aria-selected="false">
+          <span class="nav-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M16 3h5v5"/><path d="M8 3H3v5"/><path d="M12 22v-8.3a4 4 0 0 0-1.172-2.872L3 3"/><path d="m15 9 6-6"/></svg>
+          </span>
+          <span class="nav-meta">
+            <span class="nav-title">按页码拆分提取</span>
+            <span class="nav-desc">区间提取 · 逐页拆 ZIP</span>
+          </span>
+        </button>
+
+        <button class="nav-item" data-tab="to-image" role="tab" aria-selected="false">
+          <span class="nav-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+          </span>
+          <span class="nav-meta">
+            <span class="nav-title">PDF 转高清图片</span>
+            <span class="nav-desc">1.5x–3x · 长图 / ZIP</span>
+          </span>
+        </button>
+
+        <button class="nav-item" data-tab="img-to-pdf" role="tab" aria-selected="false">
+          <span class="nav-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M9 15h6"/><path d="M12 12v6"/></svg>
+          </span>
+          <span class="nav-meta">
+            <span class="nav-title">多图/发票合 A4 PDF</span>
+            <span class="nav-desc">报销双拼 · 证件照排版</span>
+          </span>
+        </button>
+
+        <button class="nav-item" data-tab="watermark" role="tab" aria-selected="false">
+          <span class="nav-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
+          </span>
+          <span class="nav-meta">
+            <span class="nav-title">中文斜纹防盗水印</span>
+            <span class="nav-desc">防乱码栅格 · 一键预设</span>
+          </span>
+          <span class="nav-badge">热</span>
+        </button>
+
+        <button class="nav-item" data-tab="privacy" role="tab" aria-selected="false">
+          <span class="nav-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/><path d="m3 3 18 18"/></svg>
+          </span>
+          <span class="nav-meta">
+            <span class="nav-title">隐私元数据体检擦除</span>
+            <span class="nav-desc">作者/软件扫描 · 一键清空</span>
+          </span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="privacy-card">
+          <div class="privacy-card-head">
+            <span class="pulse-dot"></span>
+            <strong>本地沙盒零上传承诺</strong>
+          </div>
+          <p>所有 PDF 仅在您的浏览器内存中处理，<strong>0 字节云端上传</strong>，断开网络亦可流畅运行。</p>
+          <div class="privacy-metrics">
+            <span>外网请求: <strong>0</strong></span>
+            <span>页数限制: <strong>无限制</strong></span>
+          </div>
+        </div>
+        <button id="openLicenseModalBtn" class="ghost-link-btn" type="button">
+          查看开源组件与合规声明
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <div class="main-area">
+      <!-- Top Bar -->
+      <header class="topbar">
+        <div class="topbar-left">
+          <h1 id="activeModuleTitle">合并与可视化页面编排</h1>
+          <p id="activeModuleSubtitle">拖入多份 PDF，实时渲染页面缩略图，支持自由拖拽排序、单页旋转、删页并导出干净新文档</p>
+        </div>
+        <div class="topbar-right">
+          <div class="offline-pill" title="全部引擎已预置本地 ./vendor/ 目录，无任何第三方外链请求">
+            <span class="pulse-dot"></span>
+            <span>拔网线也能用 · 文件绝不上传云端</span>
+          </div>
+          <button id="loadDemoBtn" class="btn btn-secondary btn-sm" type="button" title="在内存中即时生成演示用中文 PDF 以便立即体验当前模块">
+            <svg viewBox="0 0 20 20" fill="currentColor" width="15" height="15"><path d="M10 3a1 1 0 0 1 1 1v4h4a1 1 0 1 1 0 2h-4v4a1 1 0 1 1-2 0v-4H5a1 1 0 1 1 0-2h4V4a1 1 0 0 1 1-1Z"/></svg>
+            载入内置演示文件
+          </button>
+        </div>
+      </header>
+
+      <!-- Scrollable Module Container -->
+      <main class="workspace-body">
+
+        <!-- ==================== MODULE 1: MERGE & ORGANIZE ==================== -->
+        <section id="panel-merge" class="module-panel active">
+          <div class="dropzone" id="mergeDropzone">
+            <input type="file" id="mergeFileInput" accept=".pdf,application/pdf" multiple hidden />
+            <div class="dropzone-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+            </div>
+            <div class="dropzone-title">拖入多份 PDF 文件到此处，或 <span class="accent-text">点击选择文件</span></div>
+            <div class="dropzone-hint">支持同时导入多份合同、附件、扫描件 · 全部页面将在本地即时渲染缩略图</div>
+          </div>
+
+          <div id="mergeWorkspace" class="panel-content hidden">
+            <div class="toolbar-card">
+              <div class="toolbar-row">
+                <div class="source-chips" id="mergeSourceChips"></div>
+                <div class="toolbar-actions">
+                  <button class="btn btn-secondary btn-sm" id="mergeAddMoreBtn" type="button">+ 追加 PDF</button>
+                  <button class="btn btn-secondary btn-sm" id="mergeRotateAllBtn" type="button">全部右旋 90°</button>
+                  <button class="btn btn-secondary btn-sm" id="mergeReverseBtn" type="button">倒序重排</button>
+                  <button class="btn btn-secondary btn-sm" id="mergeRestoreBtn" type="button">恢复删页</button>
+                  <button class="btn btn-danger-ghost btn-sm" id="mergeClearBtn" type="button">清空</button>
+                </div>
+              </div>
+              <div class="toolbar-row export-bar">
+                <div class="inline-field">
+                  <label for="mergeOutputName">导出文件名</label>
+                  <input type="text" id="mergeOutputName" class="input-text" value="合并编排文档_隐私工坊.pdf" />
+                </div>
+                <label class="checkbox-label">
+                  <input type="checkbox" id="mergeScrubMeta" checked />
+                  <span>导出时同步擦除原文档隐私元数据</span>
+                </label>
+                <div class="export-right">
+                  <span class="stat-pill" id="mergePageCountBadge">共 0 页</span>
+                  <button class="btn btn-primary" id="mergeExportBtn" type="button">合并并下载新 PDF</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="hint-strip">
+              <span>操作提示：直接拖动任意页面卡片可自由调整顺序，也可点击卡片下方「前移 / 后移 / 旋转 / 删除」精细编排。</span>
+            </div>
+            <div class="thumb-grid" id="mergeThumbGrid"></div>
+          </div>
+        </section>
+
+        <!-- ==================== MODULE 2: SPLIT & EXTRACT ==================== -->
+        <section id="panel-split" class="module-panel">
+          <div class="dropzone" id="splitDropzone">
+            <input type="file" id="splitFileInput" accept=".pdf,application/pdf" hidden />
+            <div class="dropzone-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M16 3h5v5"/><path d="M8 3H3v5"/><path d="M12 22v-8.3a4 4 0 0 0-1.172-2.872L3 3"/><path d="m15 9 6-6"/></svg>
+            </div>
+            <div class="dropzone-title">拖入需要拆分的 PDF 文件，或 <span class="accent-text">点击选择文件</span></div>
+            <div class="dropzone-hint">支持按自定义页码区间提取（如 1-3,5）或按单页/固定页数批量拆分为 ZIP</div>
+          </div>
+
+          <div id="splitWorkspace" class="panel-content hidden">
+            <div class="file-summary-bar" id="splitFileSummary"></div>
+
+            <div class="split-modes-grid">
+              <!-- Mode A: Custom Range Extract -->
+              <div class="card-box">
+                <div class="card-title">模式 A：按自定义页码提取为新 PDF</div>
+                <p class="card-desc">输入页码区间或直接点击下方缩略图勾选目标页，按顺序合并输出为 1 份精简 PDF。</p>
+                <div class="field-group">
+                  <label for="splitRangeInput">目标页码区间（英文逗号分隔，支持连字符）</label>
+                  <input type="text" id="splitRangeInput" class="input-text" placeholder="例如：1-3, 5, 7-9" />
+                </div>
+                <div class="quick-chips" id="splitQuickChips">
+                  <button type="button" class="chip-btn" data-preset="all">全部页</button>
+                  <button type="button" class="chip-btn" data-preset="odd">仅奇数页</button>
+                  <button type="button" class="chip-btn" data-preset="even">仅偶数页</button>
+                  <button type="button" class="chip-btn" data-preset="first-half">前半部分</button>
+                  <button type="button" class="chip-btn" data-preset="second-half">后半部分</button>
+                  <button type="button" class="chip-btn" data-preset="first">仅第 1 页</button>
+                </div>
+                <div class="range-preview-info" id="splitRangeInfo">等待输入页码区间...</div>
+                <button class="btn btn-primary full-width" id="splitExtractBtn" type="button">提取选中页面为新 PDF</button>
+              </div>
+
+              <!-- Mode B: Batch Split to ZIP -->
+              <div class="card-box">
+                <div class="card-title">模式 B：批量拆分为独立 PDF 并打包 ZIP</div>
+                <p class="card-desc">自动按每页或固定页数切割成多份独立 PDF 文件，经本地压缩引擎一键打包为 .zip 下载。</p>
+                <div class="field-group">
+                  <label for="splitChunkSize">每份拆分文件包含页数（填 1 即逐页拆分）</label>
+                  <div class="chunk-row">
+                    <input type="number" id="splitChunkSize" class="input-text" value="1" min="1" max="500" />
+                    <span class="chunk-hint" id="splitChunkHint">将生成 0 份独立 PDF</span>
+                  </div>
+                </div>
+                <div class="callout-mini">
+                  采用内置 fflate 高速纯前端压缩，无需安装解压软件插件，文件名自动带中文页码编号（如 第01页.pdf）。
+                </div>
+                <button class="btn btn-emerald-outline full-width" id="splitZipAllBtn" type="button">一键拆分为独立 PDF 压缩包 (.zip)</button>
+              </div>
+            </div>
+
+            <div class="section-subhead">
+              <span>可视化页码选择器（点击缩略图快捷增删提取页）</span>
+              <button class="btn btn-danger-ghost btn-sm" id="splitClearBtn" type="button">更换文件</button>
+            </div>
+            <div class="thumb-grid compact-grid" id="splitThumbGrid"></div>
+          </div>
+        </section>
+
+        <!-- ==================== MODULE 3: PDF TO HD IMAGES ==================== -->
+        <section id="panel-to-image" class="module-panel">
+          <div class="dropzone" id="toImgDropzone">
+            <input type="file" id="toImgFileInput" accept=".pdf,application/pdf" hidden />
+            <div class="dropzone-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+            </div>
+            <div class="dropzone-title">拖入 PDF 批量转换为高清图片或长图，或 <span class="accent-text">点击选择文件</span></div>
+            <div class="dropzone-hint">支持 1.5x / 2x / 3x 超清渲染倍率 · 导出无损 PNG / 轻量 JPG · 支持逐页 ZIP 与单张拼接长图</div>
+          </div>
+
+          <div id="toImgWorkspace" class="panel-content hidden">
+            <div class="file-summary-bar" id="toImgFileSummary"></div>
+
+            <div class="toolbar-card">
+              <div class="controls-grid-4">
+                <div class="field-group">
+                  <label for="toImgScale">清晰度渲染倍率</label>
+                  <select id="toImgScale" class="input-select">
+                    <option value="1.5">1.5x 标清办公（约 108 DPI）</option>
+                    <option value="2" selected>2.0x 高清推荐（约 144 DPI）</option>
+                    <option value="3">3.0x 超清印刷（约 216 DPI）</option>
+                  </select>
+                </div>
+                <div class="field-group">
+                  <label for="toImgFormat">输出图片格式</label>
+                  <select id="toImgFormat" class="input-select">
+                    <option value="image/png" selected>PNG（无损超清文字）</option>
+                    <option value="image/jpeg">JPG（体积小巧易分享）</option>
+                  </select>
+                </div>
+                <div class="field-group">
+                  <label for="toImgRange">导出页码范围（留空则全部）</label>
+                  <input type="text" id="toImgRange" class="input-text" placeholder="全部页面，或如 1-3,5" />
+                </div>
+                <div class="field-group" id="toImgQualityWrap">
+                  <label for="toImgQuality">JPG 画质：<span id="toImgQualityVal">92%</span></label>
+                  <input type="range" id="toImgQuality" min="65" max="100" value="92" />
+                </div>
+              </div>
+              <div class="toolbar-row export-bar">
+                <div class="toolbar-actions">
+                  <button class="btn btn-primary" id="toImgRenderBtn" type="button">渲染高清预览图</button>
+                  <button class="btn btn-emerald-outline" id="toImgZipBtn" type="button">批量打包高清图 (.zip)</button>
+                  <button class="btn btn-secondary" id="toImgLongBtn" type="button">一键拼接为高清长图</button>
+                </div>
+                <button class="btn btn-danger-ghost btn-sm" id="toImgClearBtn" type="button">更换文件</button>
+              </div>
+            </div>
+
+            <div id="toImgProgress" class="progress-bar-wrap hidden">
+              <div class="progress-track"><div class="progress-fill" id="toImgProgressFill"></div></div>
+              <span id="toImgProgressText">正在本地渲染...</span>
+            </div>
+
+            <div class="rendered-img-grid" id="toImgGrid"></div>
+          </div>
+        </section>
+
+        <!-- ==================== MODULE 4: IMAGES / INVOICES TO A4 PDF ==================== -->
+        <section id="panel-img-to-pdf" class="module-panel">
+          <div class="dropzone" id="img2PdfDropzone">
+            <input type="file" id="img2PdfFileInput" accept="image/png,image/jpeg,image/webp" multiple hidden />
+            <div class="dropzone-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M9 15h6"/><path d="M12 12v6"/></svg>
+            </div>
+            <div class="dropzone-title">拖入多张发票、凭证、证件或截图，或 <span class="accent-text">点击批量选择图片</span></div>
+            <div class="dropzone-hint">支持 PNG / JPG / WebP · 自动等比适配标准 A4 纸张 · 支持财务报销单页双拼省纸模式</div>
+          </div>
+
+          <div id="img2PdfWorkspace" class="panel-content hidden">
+            <div class="toolbar-card">
+              <div class="controls-grid-4">
+                <div class="field-group">
+                  <label for="img2PdfPageSize">目标纸张版式</label>
+                  <select id="img2PdfPageSize" class="input-select">
+                    <option value="a4-portrait" selected>标准 A4 竖版 (210×297mm)</option>
+                    <option value="a4-landscape">标准 A4 横版 (297×210mm)</option>
+                    <option value="fit-image">自适应原图尺寸（零白边）</option>
+                  </select>
+                </div>
+                <div class="field-group">
+                  <label for="img2PdfLayout">每页排布方式</label>
+                  <select id="img2PdfLayout" class="input-select">
+                    <option value="single" selected>每页 1 张图（居中高清）</option>
+                    <option value="double">发票双拼（每页上下 2 张省纸）</option>
+                  </select>
+                </div>
+                <div class="field-group">
+                  <label for="img2PdfMargin">纸张页边距</label>
+                  <select id="img2PdfMargin" class="input-select">
+                    <option value="0">无边距 (0 mm)</option>
+                    <option value="22">窄边距 (8 mm)</option>
+                    <option value="42" selected>标准办公边距 (15 mm)</option>
+                    <option value="70">宽留白边距 (25 mm)</option>
+                  </select>
+                </div>
+                <div class="field-group">
+                  <label for="img2PdfOutputName">导出 PDF 文件名</label>
+                  <input type="text" id="img2PdfOutputName" class="input-text" value="报销发票合集_A4标准.pdf" />
+                </div>
+              </div>
+              <div class="toolbar-row export-bar">
+                <div class="toolbar-actions">
+                  <button class="btn btn-secondary btn-sm" id="img2PdfAddMoreBtn" type="button">+ 继续添加图片</button>
+                  <button class="btn btn-danger-ghost btn-sm" id="img2PdfClearBtn" type="button">清空列表</button>
+                </div>
+                <div class="export-right">
+                  <span class="stat-pill" id="img2PdfCountBadge">已导入 0 张图</span>
+                  <button class="btn btn-primary" id="img2PdfExportBtn" type="button">一键合成标准 A4 PDF</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="thumb-grid" id="img2PdfGrid"></div>
+          </div>
+        </section>
+
+        <!-- ==================== MODULE 5: CHINESE DIAGONAL WATERMARK ==================== -->
+        <section id="panel-watermark" class="module-panel">
+          <div class="dropzone" id="wmDropzone">
+            <input type="file" id="wmFileInput" accept=".pdf,application/pdf" hidden />
+            <div class="dropzone-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
+            </div>
+            <div class="dropzone-title">拖入合同、证件或标书 PDF 添加中文防盗水印，或 <span class="accent-text">点击选择文件</span></div>
+            <div class="dropzone-hint">采用高分辨率 Canvas 矢量栅格叠加技术，100% 杜绝中文乱码与字体缺失，实时所见即所得</div>
+          </div>
+
+          <div id="wmWorkspace" class="panel-content hidden">
+            <div class="wm-studio-layout">
+              <!-- Left Visual Stage: Live Watermark Preview + Real Thumbnails Strip -->
+              <div class="wm-stage">
+                <div class="stage-header">
+                  <div class="stage-file-info">
+                    <span class="badge-emerald">实时预览</span>
+                    <strong id="wmFileName">未加载文件</strong>
+                    <span class="muted-meta" id="wmFileMeta"></span>
+                  </div>
+                  <div class="stage-nav">
+                    <button class="btn btn-secondary btn-xs" id="wmPrevPageBtn" type="button">上一页</button>
+                    <span class="page-indicator" id="wmPageIndicator">第 1 / 1 页</span>
+                    <button class="btn btn-secondary btn-xs" id="wmNextPageBtn" type="button">下一页</button>
+                    <button class="btn btn-danger-ghost btn-xs" id="wmClearBtn" type="button">换文件</button>
+                  </div>
+                </div>
+
+                <div class="wm-preview-frame">
+                  <div class="wm-canvas-stack" id="wmCanvasStack">
+                    <canvas id="wmBaseCanvas"></canvas>
+                    <canvas id="wmOverlayCanvas"></canvas>
+                  </div>
+                </div>
+
+                <div class="wm-thumb-strip-wrap">
+                  <div class="strip-label">文档页面缩略图（点击切换预览任意页，水印将同步覆盖全部页面）</div>
+                  <div class="wm-thumb-strip" id="wmThumbStrip"></div>
+                </div>
+              </div>
+
+              <!-- Right Control Panel -->
+              <div class="wm-controls-card">
+                <div class="card-title">中文防盗水印参数控制台</div>
+
+                <div class="field-group">
+                  <label>职场高频场景一键预设</label>
+                  <div class="preset-list" id="wmPresets">
+                    <button type="button" class="preset-pill active" data-text="仅供入职办理使用，他用无效">入职办理防盗</button>
+                    <button type="button" class="preset-pill" data-text="仅供租房合同核验，他用无效">租房核验专用</button>
+                    <button type="button" class="preset-pill" data-text="内部机密文档，严禁外传">内部机密严禁外传</button>
+                    <button type="button" class="preset-pill" data-text="仅供银行贷款审核，复印无效">贷款审核专用</button>
+                    <button type="button" class="preset-pill" data-text="仅供招投标评审使用，严禁转载">招投标评审专用</button>
+                  </div>
+                </div>
+
+                <div class="field-group">
+                  <label for="wmTextInput">自定义中文水印内容</label>
+                  <input type="text" id="wmTextInput" class="input-text" value="仅供入职办理使用，他用无效" maxlength="60" />
+                </div>
+
+                <label class="checkbox-label compact-check">
+                  <input type="checkbox" id="wmAppendDate" />
+                  <span>在水印末尾自动附加今日日期</span>
+                </label>
+
+                <div class="field-group">
+                  <label>水印配色</label>
+                  <div class="color-row">
+                    <button type="button" class="color-swatch active" data-color="#DC2626" style="background:#DC2626" title="警示红"></button>
+                    <button type="button" class="color-swatch" data-color="#475569" style="background:#475569" title="商务灰"></button>
+                    <button type="button" class="color-swatch" data-color="#059669" style="background:#059669" title="隐私翠"></button>
+                    <button type="button" class="color-swatch" data-color="#2563EB" style="background:#2563EB" title="权威蓝"></button>
+                    <button type="button" class="color-swatch" data-color="#0F172A" style="background:#0F172A" title="深墨黑"></button>
+                    <input type="color" id="wmColorPicker" value="#DC2626" class="color-picker-native" title="自定义任意颜色" />
+                  </div>
+                </div>
+
+                <div class="slider-group">
+                  <div class="slider-head"><label for="wmOpacity">不透明度</label><span id="wmOpacityVal">24%</span></div>
+                  <input type="range" id="wmOpacity" min="6" max="65" value="24" />
+                </div>
+
+                <div class="slider-group">
+                  <div class="slider-head"><label for="wmFontSize">水印字号</label><span id="wmFontSizeVal">20 px</span></div>
+                  <input type="range" id="wmFontSize" min="12" max="42" value="20" />
+                </div>
+
+                <div class="slider-group">
+                  <div class="slider-head"><label for="wmAngle">斜纹角度</label><span id="wmAngleVal">-30°</span></div>
+                  <input type="range" id="wmAngle" min="-60" max="60" value="-30" />
+                </div>
+
+                <div class="field-group">
+                  <label for="wmDensity">平铺防裁密度</label>
+                  <select id="wmDensity" class="input-select">
+                    <option value="sparse">稀疏平铺（2×3 温和提示）</option>
+                    <option value="medium" selected>适中平铺（3×4 推荐默认）</option>
+                    <option value="dense">高密防裁（4×6 强防盗版）</option>
+                    <option value="center">单行居中醒目大章</option>
+                  </select>
+                </div>
+
+                <label class="checkbox-label compact-check">
+                  <input type="checkbox" id="wmScrubMeta" checked />
+                  <span>导出时同步擦除 PDF 隐藏元数据</span>
+                </label>
+
+                <button class="btn btn-primary full-width btn-lg" id="wmExportBtn" type="button">
+                  生成并下载防盗水印 PDF
+                </button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== MODULE 6: PRIVACY METADATA INSPECTOR & SCRUBBER ==================== -->
+        <section id="panel-privacy" class="module-panel">
+          <div class="dropzone" id="privacyDropzone">
+            <input type="file" id="privacyFileInput" accept=".pdf,application/pdf" hidden />
+            <div class="dropzone-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/><path d="m3 3 18 18"/></svg>
+            </div>
+            <div class="dropzone-title">拖入任意 PDF 深度扫描隐藏隐私元数据，或 <span class="accent-text">点击选择文件</span></div>
+            <div class="dropzone-hint">自动揪出隐藏的作者真实姓名、制作软件、关键词、创建修改时间与 XMP 扩展流，一键彻底抹除</div>
+          </div>
+
+          <div id="privacyWorkspace" class="panel-content hidden">
+            <div class="privacy-score-banner" id="privacyScoreBanner">
+              <div class="score-left">
+                <div class="score-ring" id="privacyScoreRing">--</div>
+                <div>
+                  <div class="score-headline" id="privacyHeadline">正在体检...</div>
+                  <div class="score-subline" id="privacySubline"></div>
+                </div>
+              </div>
+              <div class="score-actions">
+                <button class="btn btn-primary btn-lg" id="privacyScrubBtn" type="button">一键彻底擦除全部隐私元数据并导出</button>
+                <button class="btn btn-danger-ghost btn-sm" id="privacyClearBtn" type="button">更换文件</button>
+              </div>
+            </div>
+
+            <div class="card-box">
+              <div class="card-title">PDF 隐藏元数据字段体检明细</div>
+              <table class="meta-table">
+                <thead>
+                  <tr>
+                    <th style="width: 24%;">元数据字段</th>
+                    <th style="width: 52%;">当前检测到的隐藏内容</th>
+                    <th style="width: 24%;">隐私风险评估</th>
+                  </tr>
+                </thead>
+                <tbody id="privacyMetaTableBody"></tbody>
+              </table>
+            </div>
+
+            <div id="privacyAfterCard" class="card-box after-card hidden">
+              <div class="after-header">
+                <span class="badge-emerald">擦除验证通过 · 隐私评分 100/100</span>
+                <strong id="privacyAfterSummary">已抹除全部敏感元数据并经二次解析校验</strong>
+              </div>
+              <p class="card-desc">导出文件已彻底删除 Info 信息字典全部键值与 XMP 扩展元数据流，重新解析确认残留敏感项为 <strong>0 项</strong>。</p>
+              <button class="btn btn-emerald-outline" id="privacyRedownloadBtn" type="button">再次下载清洁版 PDF</button>
+            </div>
+          </div>
+        </section>
+
+      </main>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toastContainer" class="toast-container" aria-live="polite"></div>
+
+  <!-- Open Source & Offline Privacy Modal -->
+  <div id="licenseModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="licenseModalTitle">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h2 id="licenseModalTitle">本地隐私承诺与开源合规声明</h2>
+        <button id="closeLicenseModalBtn" class="icon-close-btn" type="button" aria-label="关闭">✕</button>
+      </div>
+      <div class="modal-body">
+        <p><strong>100% 本地离线运行保障：</strong>本工具全部运行逻辑与第三方开源引擎均已预打包在本地 <code>app/vendor/</code> 目录，运行期间不连接任何云端服务器，不上传、不留存任何用户文档。</p>
+        <div class="license-list">
+          <div class="license-item">
+            <div><strong>pdf-lib</strong> (MIT License)</div>
+            <div class="muted-meta">本地 PDF 合并、页码重排、拆分、PNG 水印嵌入与元数据底层擦除引擎</div>
+          </div>
+          <div class="license-item">
+            <div><strong>Mozilla PDF.js / pdfjs-dist</strong> (Apache-2.0 License + BSD-3-Clause CMap)</div>
+            <div class="muted-meta">本地高精度 PDF 页面缩略图、水印实时预览与高清转图渲染引擎</div>
+          </div>
+          <div class="license-item">
+            <div><strong>fflate</strong> (MIT License)</div>
+            <div class="muted-meta">浏览器端零依赖高速 ZIP 压缩引擎（用于拆分与高清图批量打包）</div>
+          </div>
+        </div>
+        <p class="muted-meta">完整版权声明与开源协议原文请参阅交付包根目录下的 <code>THIRD_PARTY_LICENSES.txt</code>。</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Non-module file:// check -->
+  <script>
+    if (window.location.protocol === 'file:') {
+      var b = document.getElementById('fileProtocolBanner');
+      if (b) b.classList.remove('hidden');
+    }
+  </script>
+
+  <!-- Strictly local offline vendor bundles (ZERO CDN / ZERO external requests) -->
+  <script src="./vendor/pdf-lib.min.js"></script>
+  <script src="./vendor/fflate.min.js"></script>
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
